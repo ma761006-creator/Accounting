@@ -1635,6 +1635,19 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   assert.match(env.replies[0], /已記帳/);
   assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '晚餐').length, 1);
 
+  // 下載帳本：網頁記的、LINE 記的都在，同一則訊息的多筆各自有編號
+  env.post({ type: 'text', id: 'L2', text: '加油 1200、停車 60' });
+  const pulled = call({ action: 'webPull', token: 'family-secret', since: '2026-01-01' });
+  assert.strictEqual(pulled.ok, true);
+  const keys = pulled.entries.map((x) => x.key);
+  assert.ok(keys.includes('web:offline_1_ab'), keys.join(','));
+  assert.strictEqual(new Set(keys).size, keys.length);
+  const fuel = pulled.entries.filter((x) => x.item === '加油' || x.item === '停車');
+  assert.strictEqual(fuel.length, 2);
+  assert.notStrictEqual(fuel[0].key, fuel[1].key);
+  assert.strictEqual(call({ action: 'webPull', token: 'nope' }).ok, false);
+  assert.strictEqual(call({ action: 'webPull', token: 'family-secret', since: '2099-01-01' }).entries.length, 0);
+
   // 沒設定密碼時一律拒絕
   const env2 = createEnv([], RULES);
   env2.context.setup();

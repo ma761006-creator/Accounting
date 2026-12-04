@@ -2429,6 +2429,7 @@ function formatWishes_(today) {
  * 和 LINE Webhook 共用 doPost：body 有 action 才是網頁同步，LINE 的事件不受影響。
  *   { action: 'webPing', token }                 → 測試連線與密碼
  *   { action: 'webSync', token, entries: [...] } → 寫入帳本，回傳已同步的 id
+ *   { action: 'webPull', token, since }         → 下載帳本 since（YYYY-MM-DD）之後的帳，手機用來雙向同步
  *
  * 安全：指令碼屬性 WEB_SYNC_TOKEN 是同步密碼，沒設定時一律拒絕。網址和密碼都只存在家人手機上，不放進程式碼。
  * 防重複：每筆帶網頁產生的 id，寫入時訊息 ID 欄存成「web:<id>」；同一個 id 再送一次會略過，網路斷線重送也不會記兩次。
@@ -2437,9 +2438,10 @@ function formatWishes_(today) {
 var WEB_SYNC_TOKEN_PROP = 'WEB_SYNC_TOKEN';
 var WEB_SYNC_SOURCE = '網頁記帳';
 var WEB_SYNC_MAX = 200;
+var WEB_PULL_MAX = 5000;
 
 function isWebSyncRequest_(body) {
-  return !!body && (body.action === 'webSync' || body.action === 'webPing');
+  return !!body && (body.action === 'webSync' || body.action === 'webPing' || body.action === 'webPull');
 }
 
 function jsonOutput_(obj) {
@@ -2451,6 +2453,7 @@ function handleWebSync_(body) {
   if (!token) return { ok: false, error: '尚未設定同步密碼：請在 Apps Script 指令碼屬性新增 WEB_SYNC_TOKEN' };
   if (String(body.token || '') !== String(token)) return { ok: false, error: '同步密碼不正確' };
   if (body.action === 'webPing') return { ok: true, message: '連線成功' };
+  if (body.action === 'webPull') return pullWebEntries_(body.since);
 
   var entries = Array.isArray(body.entries) ? body.entries.slice(0, WEB_SYNC_MAX) : [];
   if (!entries.length) return { ok: true, synced: [], skipped: [] };
@@ -2536,6 +2539,43 @@ function writeWebEntries_(entries) {
     console.warn('購物清單更新失敗：' + (err.message || err));
   }
   return { ok: true, synced: synced, written: written.length, skipped: skipped };
+}
+
+/**
+ * 下載帳本給手機：since 之後（含）的每一筆，最多 WEB_PULL_MAX 筆（取最新的）。
+ * key 是每筆的固定編號：有訊息 ID 就用訊息 ID（網頁記的是「web:<id>」，LINE、固定支出各有自己的），
+ * 沒有的（例如直接在試算表輸入的）用記錄時間＋內容組一個，同一列每次下載都一樣。
+ */
+function pullWebEntries_(since) {
+  var start = /^\d{4}-\d{2}-\d{2}$/.test(String(since || '')) ? String(since) : Utilities.formatDate(new Date(), TIMEZONE, 'yyyy') + '-01-01';
+  var rows = readRows_().filter(function (r) {
+    return r[COL.date] >= start && Number(r[COL.amount]) > 0;
+  });
+  var truncated = rows.length > WEB_PULL_MAX;
+  if (truncated) rows = rows.slice(-WEB_PULL_MAX);
+  var seen = {};
+  var entries = rows.map(function (r) {
+    var recordedAt = r[COL.createdAt] instanceof Date
+      ? Utilities.formatDate(r[COL.createdAt], TIMEZONE, 'yyyy-MM-dd HH:mm:ss')
+      : String(r[COL.createdAt] || '');
+    var key = String(r[COL.messageId] || '').trim();
+    if (!key) key = 'row:' + recordedAt + '|' + r[COL.date] + '|' + r[COL.item] + '|' + r[COL.amount];
+    // 同一則訊息記了好幾筆（例如照片裡的多個品項）：加上序號區分
+    var n = (seen[key] = (seen[key] || 0) + 1);
+    if (n > 1) key += '#' + n;
+    return {
+      key: key,
+      recordedAt: recordedAt,
+      date: r[COL.date],
+      category: String(r[COL.category] || ''),
+      item: String(r[COL.item] || ''),
+      amount: Math.round(Number(r[COL.amount]) || 0),
+      recorder: String(r[COL.recorder] || ''),
+      note: String(r[COL.note] || ''),
+      source: String(r[COL.source] || '')
+    };
+  });
+  return { ok: true, since: start, entries: entries, truncated: truncated };
 }
 
 // ===== Modify.gs =====
