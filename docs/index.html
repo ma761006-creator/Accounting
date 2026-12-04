@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="家庭記帳" />
   <script>
-    // 版面偏好（轉盤版／經典版）：記在這支手機，打開 App 時直接進上次選的版面
+    // 版面偏好（新版／經典版）：記在這支手機，打開 App 時直接進上次選的版面
     try { if (localStorage.getItem('family_ui_version') === 'classic') location.replace('classic.html'); } catch (e) {}
   </script>
   <title>家庭記帳</title>
@@ -425,8 +425,43 @@
     }
 
     /* 細項：轉盤上方一排可橫滑的按鈕，點一下就跳鍵盤 */
+    .strip-label {
+      align-self: stretch;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 2px 6px;
+    }
+    .cat-strip {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .cat-pill:active { transform: scale(0.96); }
+    .cat-pill .cat-dot { width: 8px; height: 8px; }
+    .cat-pill.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
     .sub-chips {
-      display: none !important;
       width: 100%;
       display: flex;
       gap: 8px;
@@ -450,7 +485,9 @@
       white-space: nowrap;
     }
     .sub-chip:active { transform: scale(0.96); background: var(--surface-soft); }
-    .sub-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .sub-chip { font-size: 15px; padding: 11px 16px; }
+    .sub-chip.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    [data-theme="dark"] .sub-chip.active { color: #0b0f17; }
     .sub-chip.custom { color: var(--text-muted); border-style: dashed; }
 
     .wheel-box {
@@ -1457,10 +1494,10 @@
 
         <!-- Wheel Stage: Spin Category -> Stop to Confirm -> Pop Out Outer Sub-item Ring -->
         <div class="wheel-stage" id="wheelStage">
+          <div class="strip-label">種類（左右滑）</div>
+          <div class="cat-strip" id="catStrip" aria-label="種類"></div>
+          <div class="strip-label">細項（點一下就輸入金額）</div>
           <div class="sub-chips" id="subChips" aria-label="細項"></div>
-          <div class="wheel-box">
-            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 300" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
-          </div>
         </div>
 
         <!-- Stage 3: Minimal Inline Keypad -->
@@ -2195,8 +2232,31 @@
 
       function renderWheel() {
         if (inputStage === 'keypad') return;
-        fanBuiltKey = '';
-        fanRender();
+        renderCatStrip();
+        renderSubChips();
+      }
+
+      // ==================== 橫條式：上排種類、下排細項 ====================
+      function renderCatStrip() {
+        const box = document.getElementById('catStrip');
+        if (!box) return;
+        const list = getCatList(entryType);
+        if (box.getAttribute('data-for') !== entryType) {
+          box.setAttribute('data-for', entryType);
+          box.innerHTML = list.map(function (c) {
+            return '<button type="button" class="cat-pill" data-cat="' + escapeHtml(c.id) + '"><span class="cat-dot" style="background:' + escapeHtml(c.color) + '"></span>' + escapeHtml(c.name) + '</button>';
+          }).join('');
+        }
+        const pills = box.querySelectorAll('.cat-pill');
+        for (let i = 0; i < pills.length; i++) {
+          const on = pills[i].getAttribute('data-cat') === selectedCategoryId;
+          pills[i].classList.toggle('active', on);
+          if (on) {
+            // 選到的種類捲到看得見的位置
+            const pr = pills[i].offsetLeft, pw = pills[i].offsetWidth;
+            if (pr < box.scrollLeft || pr + pw > box.scrollLeft + box.clientWidth) box.scrollLeft = Math.max(0, pr - 24);
+          }
+        }
       }
 
       // ==================== CORNER FAN WHEEL（角落扇形轉盤） ====================
@@ -2584,12 +2644,10 @@
           ws.style.display = 'flex';
           ks.classList.remove('active');
           subRingOpen = false;
-          fanStop();
-          fanSyncFromSelection();
           document.getElementById('categoryFieldBtn').classList.add('active');
           document.getElementById('subitemFieldBtn').classList.remove('active');
           renderTopFields();
-          fanRender();
+          renderCatStrip();
         }
       }
 
@@ -3882,7 +3940,21 @@
       }
 
       function bindEvents() {
-        setupFanPointerEvents();
+        document.getElementById('catStrip').addEventListener('click', function (e) {
+          const pill = e.target.closest('.cat-pill');
+          if (!pill) return;
+          const id = pill.getAttribute('data-cat');
+          ensureAudio();
+          playMechanicalTick(false);
+          if (id !== selectedCategoryId) {
+            selectedCategoryId = id;
+            selectedSubItem = '';
+          }
+          renderTopFields();
+          renderCatStrip();
+          const subBox = document.getElementById('subChips');
+          if (subBox) subBox.scrollLeft = 0;
+        });
 
         document.getElementById('soundToggleBtn').addEventListener('click', function () {
           settings.sound = !settings.sound; saveData(); applySettings();
