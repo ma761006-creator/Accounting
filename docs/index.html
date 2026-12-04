@@ -7,6 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="家庭記帳" />
+  <script>
+    // 版面偏好（轉盤版／經典版）：記在這支手機，打開 App 時直接進上次選的版面
+    try { if (localStorage.getItem('family_ui_version') === 'classic') location.replace('classic.html'); } catch (e) {}
+  </script>
   <title>家庭記帳</title>
   <meta name="description" content="家庭記帳：轉盤記帳、離線也能記，連上網路和家庭帳本試算表雙向同步" />
   <link rel="manifest" href="manifest.json" />
@@ -157,6 +161,8 @@
     }
 
     .unsynced-dot-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
       border: none;
       background: var(--warning-soft);
       color: var(--warning);
@@ -176,6 +182,7 @@
     }
 
     .mini-text-btn {
+      white-space: nowrap;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
@@ -1375,6 +1382,7 @@
         <button type="button" class="unsynced-dot-btn" id="unsyncedQuickBtn" style="display:none;">待匯出 0</button>
       </div>
       <div class="top-actions">
+        <button type="button" class="mini-text-btn" id="classicSwitchBtn" title="切換到經典版（格子選分類）">經典版</button>
         <button type="button" class="mini-text-btn active" id="soundToggleBtn">音效</button>
         <button type="button" class="mini-text-btn" id="handToggleBtn">右手</button>
         <button type="button" class="mini-text-btn" id="themeToggleBtn">夜間</button>
@@ -3752,6 +3760,11 @@
 
         document.getElementById('copyTsvBtn').addEventListener('click', copyForGoogleSheets);
         document.getElementById('syncNowBtn').addEventListener('click', function () { syncNow(true); });
+        document.getElementById('classicSwitchBtn').addEventListener('click', function () {
+          saveData();
+          try { localStorage.setItem('family_ui_version', 'classic'); } catch (e) {}
+          location.href = 'classic.html';
+        });
         document.getElementById('syncSettingsBtn').addEventListener('click', openSyncSettings);
         document.getElementById('addRecurringBtn').addEventListener('click', function () { openRecurringSheet(null); });
         window.addEventListener('online', function () { scheduleSync(1000); });
