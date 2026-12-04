@@ -2430,6 +2430,9 @@ function formatWishes_(today) {
  *   { action: 'webPing', token }                 → 測試連線與密碼
  *   { action: 'webSync', token, entries: [...] } → 寫入帳本，回傳已同步的 id
  *   { action: 'webPull', token, since }         → 下載帳本 since（YYYY-MM-DD）之後的帳，手機用來雙向同步
+ *   { action: 'webRecurringList', token }        → 固定支出／固定收入清單
+ *   { action: 'webRecurringSave', token, row, originalName, item } → 修改（有 row）或新增一項
+ *   { action: 'webRecurringDelete', token, row, name }              → 刪除一項
  *
  * 安全：指令碼屬性 WEB_SYNC_TOKEN 是同步密碼，沒設定時一律拒絕。網址和密碼都只存在家人手機上，不放進程式碼。
  * 防重複：每筆帶網頁產生的 id，寫入時訊息 ID 欄存成「web:<id>」；同一個 id 再送一次會略過，網路斷線重送也不會記兩次。
@@ -2441,7 +2444,7 @@ var WEB_SYNC_MAX = 200;
 var WEB_PULL_MAX = 5000;
 
 function isWebSyncRequest_(body) {
-  return !!body && (body.action === 'webSync' || body.action === 'webPing' || body.action === 'webPull');
+  return !!body && /^web(Sync|Ping|Pull|RecurringList|RecurringSave|RecurringDelete)$/.test(String(body.action || ''));
 }
 
 function jsonOutput_(obj) {
@@ -2454,6 +2457,9 @@ function handleWebSync_(body) {
   if (String(body.token || '') !== String(token)) return { ok: false, error: '同步密碼不正確' };
   if (body.action === 'webPing') return { ok: true, message: '連線成功' };
   if (body.action === 'webPull') return pullWebEntries_(body.since);
+  if (body.action === 'webRecurringList') return { ok: true, items: webRecurringItems_() };
+  if (body.action === 'webRecurringSave') return withLock_(function () { return saveWebRecurring_(body); });
+  if (body.action === 'webRecurringDelete') return withLock_(function () { return deleteWebRecurring_(body); });
 
   var entries = Array.isArray(body.entries) ? body.entries.slice(0, WEB_SYNC_MAX) : [];
   if (!entries.length) return { ok: true, synced: [], skipped: [] };
@@ -2576,6 +2582,80 @@ function pullWebEntries_(since) {
     };
   });
   return { ok: true, since: start, entries: entries, truncated: truncated };
+}
+
+// ===== 固定支出／固定收入：手機直接修改 =====
+
+function webRecurringSheet_() {
+  var today = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd');
+  ensureRecurringSheet_(today);
+  var sheet = getSpreadsheet_().getSheetByName(RECURRING_SHEET_NAME);
+  if (String(sheet.getRange(1, RCOL.owner + 1).getValue() || '') === '') sheet.getRange(1, RCOL.owner + 1).setValue('成員');
+  return sheet;
+}
+
+/** 清單，每項帶列號（row），修改、刪除時用來找回同一列。 */
+function webRecurringItems_() {
+  var sheet = webRecurringSheet_();
+  var last = sheet.getLastRow();
+  if (last < 2) return [];
+  var items = [];
+  sheet.getRange(2, 1, last - 1, RECURRING_HEADERS.length).getValues().forEach(function (r, i) {
+    var item = readRecurringRow_(r);
+    if (!item) return;
+    item.row = i + 2;
+    // 金額空白＝不固定（只提醒）
+    item.amount = String(r[RCOL.amount]).trim() === '' ? null : item.amount;
+    items.push(item);
+  });
+  return items;
+}
+
+/** 確認 row 那一列還是原本那一項（避免別人同時改過、刪過而改錯列）。 */
+function webRecurringRowMatches_(sheet, row, name) {
+  row = Math.round(Number(row));
+  if (!(row >= 2 && row <= sheet.getLastRow())) return false;
+  return String(sheet.getRange(row, RCOL.name + 1).getValue()).trim() === String(name || '').trim();
+}
+
+function saveWebRecurring_(body) {
+  var it = body.item || {};
+  var name = String(it.name || '').trim().slice(0, 40);
+  if (!name) return { ok: false, error: '請填名稱' };
+  var category = String(it.category || '其他');
+  if (CATEGORIES.indexOf(category) < 0 && category !== INCOME_CATEGORY) return { ok: false, error: '分類不正確' };
+  var amount = it.amount === null || it.amount === '' || it.amount === undefined ? '' : Math.round(Number(it.amount));
+  if (amount !== '' && !(amount > 0 && amount <= 100000000)) return { ok: false, error: '金額不正確（不固定請留空）' };
+  var day = Math.round(Number(it.day));
+  if (!(day >= 1 && day <= 31)) return { ok: false, error: '扣款日要是 1～31' };
+  var every = Math.round(Number(it.every)) || 1;
+  if (!(every >= 1 && every <= 12)) return { ok: false, error: '週期要是 1～12 個月' };
+  var owner = String(it.owner || '').trim().slice(0, 30);
+  if (owner === '全家' || owner === FAMILY_RECORDER) owner = '';
+  var today = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd');
+  var next = /^\d{4}-\d{2}-\d{2}$/.test(String(it.next || '')) ? String(it.next) : firstDueDate_(today, day);
+  if (next < today) return { ok: false, error: '下次扣款日不能早於今天' };
+
+  var sheet = webRecurringSheet_();
+  var values = [name, amount, category, day, every, next, '是', owner];
+  if (body.row) {
+    if (!webRecurringRowMatches_(sheet, body.row, body.originalName)) {
+      return { ok: false, error: '這一項剛被改過或刪掉了，請重新整理清單再改' };
+    }
+    sheet.getRange(Math.round(Number(body.row)), 1, 1, RECURRING_HEADERS.length).setValues([values]);
+  } else {
+    sheet.appendRow(values);
+  }
+  return { ok: true, items: webRecurringItems_() };
+}
+
+function deleteWebRecurring_(body) {
+  var sheet = webRecurringSheet_();
+  if (!webRecurringRowMatches_(sheet, body.row, body.name)) {
+    return { ok: false, error: '這一項剛被改過或刪掉了，請重新整理清單' };
+  }
+  sheet.deleteRow(Math.round(Number(body.row)));
+  return { ok: true, items: webRecurringItems_() };
 }
 
 // ===== Modify.gs =====

@@ -1648,6 +1648,24 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   assert.strictEqual(call({ action: 'webPull', token: 'nope' }).ok, false);
   assert.strictEqual(call({ action: 'webPull', token: 'family-secret', since: '2099-01-01' }).entries.length, 0);
 
+  // 固定支出：手機直接新增、修改、刪除
+  const today = env.context.Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
+  const next = env.context.addDays_(today, 10);
+  let rl = call({ action: 'webRecurringList', token: 'family-secret' });
+  assert.strictEqual(rl.ok, true);
+  const before = rl.items.length;
+  let sv = call({ action: 'webRecurringSave', token: 'family-secret', item: { name: '水費', amount: '', category: '其他', day: 11, every: 2, next: next, owner: '爸爸' } });
+  assert.strictEqual(sv.ok, true, sv.error);
+  const water = sv.items.find((x) => x.name === '水費');
+  assert.deepStrictEqual([water.amount, water.every, water.day, water.next, water.owner], [null, 2, 11, next, '爸爸']);
+  sv = call({ action: 'webRecurringSave', token: 'family-secret', row: water.row, originalName: '水費', item: { name: '水費', amount: 535, category: '其他', day: 11, every: 2, next: next, owner: '' } });
+  assert.strictEqual(sv.items.find((x) => x.name === '水費').amount, 535);
+  assert.match(call({ action: 'webRecurringSave', token: 'family-secret', row: water.row, originalName: '電費', item: { name: 'x', category: '其他', day: 1, every: 1 } }).error, /剛被改過/);
+  assert.match(call({ action: 'webRecurringSave', token: 'family-secret', item: { name: 'y', category: '其他', day: 40, every: 1 } }).error, /1～31/);
+  assert.strictEqual(call({ action: 'webRecurringSave', token: 'x', item: {} }).ok, false);
+  const del = call({ action: 'webRecurringDelete', token: 'family-secret', row: water.row, name: '水費' });
+  assert.strictEqual(del.items.length, before);
+
   // 沒設定密碼時一律拒絕
   const env2 = createEnv([], RULES);
   env2.context.setup();
