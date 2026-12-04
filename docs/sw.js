@@ -1,11 +1,12 @@
 // 家庭單手記帳 PWA：把網頁存在手機上，沒網路也能開啟記帳。
 // 只快取本站的網頁檔案；同步到試算表（POST 到 script.google.com）一律走網路，不會被快取。
 // 更新網頁後把 VERSION 加一，手機下次開啟就會換成新版。
-const VERSION = 'v3';
+const VERSION = 'v5';
 const CACHE = 'family-ledger-' + VERSION;
 const SHELL = [
   './',
   './index.html',
+  './classic.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -36,10 +37,12 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          // 轉盤版（index）和經典版（classic）各自快取
+          const key = url.pathname.endsWith('classic.html') ? './classic.html' : './index.html';
+          caches.open(CACHE).then((cache) => cache.put(key, copy));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(url.pathname.endsWith('classic.html') ? './classic.html' : './index.html'))
     );
     return;
   }
