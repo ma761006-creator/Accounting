@@ -784,7 +784,9 @@ test('不同家人的固定收支是不同筆，同名也不會互相覆蓋', ()
   assert.deepStrictEqual(rows(), ['62000|媽媽', '85000|爸爸']);
 
   // 自動記收入：記錄人是各自的家人，查詢時固定收支仍歸在全家
-  const msgs = env.context.processRecurring_('2026-11-10');
+  // 用今天往後 40 天：兩筆（5 號、10 號）一定都到期，測試不依賴執行的日期
+  const today = env.context.Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
+  const msgs = env.context.processRecurring_(env.context.addDays_(today, 40));
   assert.ok(msgs.some((m) => /薪水（爸爸） \$85,000/.test(m)), msgs.join('\n'));
   assert.ok(msgs.some((m) => /薪水（媽媽） \$62,000/.test(m)), msgs.join('\n'));
 
