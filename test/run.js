@@ -1598,6 +1598,14 @@ test('多筆黏在一起沒有分隔也能拆開', () => {
   assert.strictEqual(g('飲料3杯150'), '飲料3杯150');
 });
 
+test('舊帳本（10 欄）會補上「支付方式」欄標題', () => {
+  const env = createEnv([], Object.assign({}, RULES, { WEB_SYNC_TOKEN: 'family-secret' }));
+  env.context.setup();
+  env.rows[0].length = 10;
+  env.context.getLedgerSheet_();
+  assert.strictEqual(env.rows[0][10], '支付方式');
+});
+
 test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 LINE', () => {
   const env = createEnv([], Object.assign({}, RULES, { WEB_SYNC_TOKEN: 'family-secret' }));
   env.context.setup();
@@ -1607,7 +1615,7 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   assert.strictEqual(call({ action: 'webPing', token: 'family-secret' }).ok, true);
 
   const entries = [
-    { id: 'offline_1_ab', date: '2026-11-30', category: '餐飲', item: '午餐', amount: 120, recorder: '媽媽', note: '', recordedAt: '2026-11-30 12:01:02' },
+    { id: 'offline_1_ab', date: '2026-11-30', category: '餐飲', item: '午餐', amount: 120, recorder: '媽媽', note: '', payment: '信用卡', recordedAt: '2026-11-30 12:01:02' },
     { id: 'offline_2_cd', date: '2026-11-30', category: '收入', item: '薪水', amount: 50000, recorder: '爸爸' },
     { id: 'offline_3_ef', date: '2026-11-30', category: '不存在', item: 'x', amount: 10 },
     { id: 'bad id!', date: '2026-11-30', category: '餐飲', item: 'x', amount: 10 }
@@ -1618,7 +1626,7 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   const webRows = () => env.rows.slice(1).filter((r) => r[7] === '網頁記帳');
   assert.strictEqual(webRows().length, 2);
   const lunch = webRows().find((r) => r[3] === '午餐');
-  assert.deepStrictEqual([lunch[0], lunch[2], lunch[4], lunch[5], lunch[9]], ['2026-11-30 12:01:02', '餐飲', 120, '媽媽', 'web:offline_1_ab']);
+  assert.deepStrictEqual([lunch[0], lunch[2], lunch[4], lunch[5], lunch[9], lunch[10]], ['2026-11-30 12:01:02', '餐飲', 120, '媽媽', 'web:offline_1_ab', '信用卡']);
 
   // 回應沒收到又重送：不會多寫
   const again = call({ action: 'webSync', token: 'family-secret', entries: entries.slice(0, 2) });
@@ -1641,10 +1649,25 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   assert.strictEqual(pulled.ok, true);
   const keys = pulled.entries.map((x) => x.key);
   assert.ok(keys.includes('web:offline_1_ab'), keys.join(','));
+  assert.strictEqual(pulled.entries.find((x) => x.key === 'web:offline_1_ab').payment, '信用卡');
   assert.strictEqual(new Set(keys).size, keys.length);
   const fuel = pulled.entries.filter((x) => x.item === '加油' || x.item === '停車');
   assert.strictEqual(fuel.length, 2);
   assert.notStrictEqual(fuel[0].key, fuel[1].key);
+  // 手機刪除：日期或金額不符不刪；對得上就刪掉那一列；再刪一次（已經不在）也算成功
+  const delKey = fuel.find((x) => x.item === '停車').key;
+  const fuelRow = fuel.find((x) => x.item === '停車');
+  assert.strictEqual(call({ action: 'webDelete', token: 'family-secret', key: delKey, date: fuelRow.date, amount: 999 }).ok, false);
+  assert.strictEqual(call({ action: 'webDelete', token: 'nope', key: delKey, date: fuelRow.date, amount: 60 }).ok, false);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '停車').length, 1);
+  const delRes = call({ action: 'webDelete', token: 'family-secret', key: delKey, date: fuelRow.date, amount: 60 });
+  assert.deepStrictEqual([delRes.ok, delRes.deleted], [true, true]);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '停車').length, 0);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '加油').length, 1);
+  assert.deepStrictEqual(call({ action: 'webDelete', token: 'family-secret', key: delKey, date: fuelRow.date, amount: 60 }), { ok: true, deleted: false });
+  const delWeb = call({ action: 'webDelete', token: 'family-secret', key: 'web:offline_1_ab', date: '2026-11-30', amount: 120 });
+  assert.strictEqual(delWeb.deleted, true);
+  assert.strictEqual(webRows().length, 1);
   assert.strictEqual(call({ action: 'webPull', token: 'nope' }).ok, false);
   assert.strictEqual(call({ action: 'webPull', token: 'family-secret', since: '2099-01-01' }).entries.length, 0);
 

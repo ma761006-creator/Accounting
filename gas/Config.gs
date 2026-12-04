@@ -33,7 +33,7 @@ var CLAUDE_MODEL = 'claude-haiku-5-5';
 
 var SHEET_NAME = '帳本';
 
-var HEADERS = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID'];
+var HEADERS = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID', '支付方式'];
 
 // HEADERS 中各欄的位置（從 0 開始）
 var COL = {
@@ -46,7 +46,8 @@ var COL = {
   note: 6,
   source: 7,
   userId: 8,
-  messageId: 9
+  messageId: 9,
+  payment: 10
 };
 
 var TIMEZONE = 'Asia/Taipei';

@@ -37,7 +37,7 @@ var CLAUDE_MODEL = 'claude-haiku-5-5';
 
 var SHEET_NAME = '帳本';
 
-var HEADERS = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID'];
+var HEADERS = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID', '支付方式'];
 
 // HEADERS 中各欄的位置（從 0 開始）
 var COL = {
@@ -50,7 +50,8 @@ var COL = {
   note: 6,
   source: 7,
   userId: 8,
-  messageId: 9
+  messageId: 9,
+  payment: 10
 };
 
 var TIMEZONE = 'Asia/Taipei';
@@ -87,6 +88,9 @@ function getLedgerSheet_() {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
+  } else if (String(sheet.getRange(1, COL.payment + 1).getValue() || '') === '') {
+    // 舊帳本補上「支付方式」欄標題（網頁記帳會填現金、信用卡等）
+    sheet.getRange(1, COL.payment + 1).setValue(HEADERS[COL.payment]);
   }
   return sheet;
 }
@@ -2430,6 +2434,7 @@ function formatWishes_(today) {
  *   { action: 'webPing', token }                 → 測試連線與密碼
  *   { action: 'webSync', token, entries: [...] } → 寫入帳本，回傳已同步的 id
  *   { action: 'webPull', token, since }         → 下載帳本 since（YYYY-MM-DD）之後的帳，手機用來雙向同步
+ *   { action: 'webDelete', token, key, date, amount } → 刪除帳本裡的一筆（key 是 webPull 給的編號，日期、金額要對得上）
  *   { action: 'webRecurringList', token }        → 固定支出／固定收入清單
  *   { action: 'webRecurringSave', token, row, originalName, item } → 修改（有 row）或新增一項
  *   { action: 'webRecurringDelete', token, row, name }              → 刪除一項
@@ -2444,7 +2449,7 @@ var WEB_SYNC_MAX = 200;
 var WEB_PULL_MAX = 5000;
 
 function isWebSyncRequest_(body) {
-  return !!body && /^web(Sync|Ping|Pull|RecurringList|RecurringSave|RecurringDelete)$/.test(String(body.action || ''));
+  return !!body && /^web(Sync|Ping|Pull|Delete|RecurringList|RecurringSave|RecurringDelete)$/.test(String(body.action || ''));
 }
 
 function jsonOutput_(obj) {
@@ -2457,6 +2462,7 @@ function handleWebSync_(body) {
   if (String(body.token || '') !== String(token)) return { ok: false, error: '同步密碼不正確' };
   if (body.action === 'webPing') return { ok: true, message: '連線成功' };
   if (body.action === 'webPull') return pullWebEntries_(body.since);
+  if (body.action === 'webDelete') return withLock_(function () { return deleteWebEntry_(body); });
   if (body.action === 'webRecurringList') return { ok: true, items: webRecurringItems_() };
   if (body.action === 'webRecurringSave') return withLock_(function () { return saveWebRecurring_(body); });
   if (body.action === 'webRecurringDelete') return withLock_(function () { return deleteWebRecurring_(body); });
@@ -2488,6 +2494,7 @@ function validateWebEntry_(e) {
     amount: amount,
     recorder: String(e.recorder || '').trim().slice(0, 30) || '網頁',
     note: String(e.note || '').trim().slice(0, 200),
+    payment: String(e.payment || '').trim().slice(0, 20),
     recordedAt: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(String(e.recordedAt || '')) ? String(e.recordedAt) : ''
   };
 }
@@ -2533,6 +2540,7 @@ function writeWebEntries_(entries) {
     row[COL.source] = WEB_SYNC_SOURCE;
     row[COL.userId] = '';
     row[COL.messageId] = "'" + messageId;
+    row[COL.payment] = e.payment;
     sheet.appendRow(row);
     existing[messageId] = true;
     synced.push(e.id);
@@ -2552,25 +2560,43 @@ function writeWebEntries_(entries) {
  * key 是每筆的固定編號：有訊息 ID 就用訊息 ID（網頁記的是「web:<id>」，LINE、固定支出各有自己的），
  * 沒有的（例如直接在試算表輸入的）用記錄時間＋內容組一個，同一列每次下載都一樣。
  */
-function pullWebEntries_(since) {
-  var start = /^\d{4}-\d{2}-\d{2}$/.test(String(since || '')) ? String(since) : Utilities.formatDate(new Date(), TIMEZONE, 'yyyy') + '-01-01';
-  var rows = readRows_().filter(function (r) {
-    return r[COL.date] >= start && Number(r[COL.amount]) > 0;
-  });
-  var truncated = rows.length > WEB_PULL_MAX;
-  if (truncated) rows = rows.slice(-WEB_PULL_MAX);
+function rowRecordedAt_(r) {
+  return r[COL.createdAt] instanceof Date
+    ? Utilities.formatDate(r[COL.createdAt], TIMEZONE, 'yyyy-MM-dd HH:mm:ss')
+    : String(r[COL.createdAt] || '');
+}
+
+/**
+ * 帳本每一列（金額大於 0）的固定編號，回傳 [{ key, index, row }]，index 是 readRows_ 裡的位置（列號 = index + 2）。
+ * 下載和刪除用同一套編號，手機刪除時才找得到同一列。
+ */
+function ledgerKeyedRows_() {
   var seen = {};
-  var entries = rows.map(function (r) {
-    var recordedAt = r[COL.createdAt] instanceof Date
-      ? Utilities.formatDate(r[COL.createdAt], TIMEZONE, 'yyyy-MM-dd HH:mm:ss')
-      : String(r[COL.createdAt] || '');
+  var out = [];
+  readRows_().forEach(function (r, index) {
+    if (!(Number(r[COL.amount]) > 0)) return;
     var key = String(r[COL.messageId] || '').trim();
-    if (!key) key = 'row:' + recordedAt + '|' + r[COL.date] + '|' + r[COL.item] + '|' + r[COL.amount];
+    if (!key) key = 'row:' + rowRecordedAt_(r) + '|' + r[COL.date] + '|' + r[COL.item] + '|' + r[COL.amount];
     // 同一則訊息記了好幾筆（例如照片裡的多個品項）：加上序號區分
     var n = (seen[key] = (seen[key] || 0) + 1);
     if (n > 1) key += '#' + n;
+    out.push({ key: key, index: index, row: r });
+  });
+  return out;
+}
+
+function pullWebEntries_(since) {
+  var start = /^\d{4}-\d{2}-\d{2}$/.test(String(since || '')) ? String(since) : Utilities.formatDate(new Date(), TIMEZONE, 'yyyy') + '-01-01';
+  var keyed = ledgerKeyedRows_().filter(function (k) {
+    return k.row[COL.date] >= start;
+  });
+  var truncated = keyed.length > WEB_PULL_MAX;
+  if (truncated) keyed = keyed.slice(-WEB_PULL_MAX);
+  var entries = keyed.map(function (k) {
+    var r = k.row;
+    var recordedAt = rowRecordedAt_(r);
     return {
-      key: key,
+      key: k.key,
       recordedAt: recordedAt,
       date: r[COL.date],
       category: String(r[COL.category] || ''),
@@ -2578,10 +2604,33 @@ function pullWebEntries_(since) {
       amount: Math.round(Number(r[COL.amount]) || 0),
       recorder: String(r[COL.recorder] || ''),
       note: String(r[COL.note] || ''),
-      source: String(r[COL.source] || '')
+      source: String(r[COL.source] || ''),
+      payment: String(r[COL.payment] || '')
     };
   });
   return { ok: true, since: start, entries: entries, truncated: truncated };
+}
+
+/**
+ * 手機刪除一筆已同步的帳：用 key 找到那一列，日期和金額也要一樣才刪（避免刪錯）。
+ * 找不到（例如已經在 LINE 或試算表刪掉了）也算成功，手機照樣刪掉。
+ */
+function deleteWebEntry_(body) {
+  var key = String(body.key || '');
+  if (!key) return { ok: false, error: '缺少編號' };
+  var hit = null;
+  ledgerKeyedRows_().some(function (k) {
+    if (k.key !== key) return false;
+    hit = k;
+    return true;
+  });
+  if (!hit) return { ok: true, deleted: false };
+  var r = hit.row;
+  if (String(r[COL.date]) !== String(body.date || '') || Math.round(Number(r[COL.amount])) !== Math.round(Number(body.amount))) {
+    return { ok: false, error: '試算表裡這筆的日期或金額不一樣，請先按「立即同步」再刪' };
+  }
+  getLedgerSheet_().deleteRow(hit.index + 2);
+  return { ok: true, deleted: true };
 }
 
 // ===== 固定支出／固定收入：手機直接修改 =====
