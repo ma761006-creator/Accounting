@@ -95,7 +95,13 @@ function createEnv(claudeReplies, extraProps, sourceFiles) {
       }
     },
     LockService: { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }) },
-    ContentService: { createTextOutput: (t) => ({ text: t }) },
+    ContentService: {
+      MimeType: { JSON: 'application/json' },
+      createTextOutput: (t) => {
+        const out = { text: t, setMimeType: (m) => { out.mimeType = m; return out; } };
+        return out;
+      }
+    },
     Utilities: {
       formatDate: (d, tz, fmt) => {
         const parts = Object.fromEntries(
@@ -163,7 +169,7 @@ function createEnv(claudeReplies, extraProps, sourceFiles) {
 
   const dir = path.join(__dirname, '..', 'gas');
   // 依 README 教學的建立順序載入（Code.gs 最先），確認全域變數不會依賴尚未載入的檔案
-  const files = sourceFiles || ['Code.gs', 'Config.gs', 'Claude.gs', 'Line.gs', 'Sheet.gs', 'Parser.gs', 'Gemini.gs', 'Rules.gs', 'Recurring.gs', 'Analysis.gs', 'Plan.gs', 'Budget.gs', 'Shopping.gs', 'Modify.gs']
+  const files = sourceFiles || ['Code.gs', 'Config.gs', 'Claude.gs', 'Line.gs', 'Sheet.gs', 'Parser.gs', 'Gemini.gs', 'Rules.gs', 'Recurring.gs', 'Analysis.gs', 'Plan.gs', 'Budget.gs', 'Shopping.gs', 'WebSync.gs', 'Modify.gs']
     .map((f) => path.join(dir, f));
   files.forEach((f) => {
     vm.runInContext(fs.readFileSync(f, 'utf8'), context, { filename: path.basename(f) });
@@ -1590,6 +1596,50 @@ test('多筆黏在一起沒有分隔也能拆開', () => {
   assert.strictEqual(g('7-11咖啡 50'), '7-11咖啡 50');
   assert.strictEqual(g('牛奶2瓶 120'), '牛奶2瓶 120');
   assert.strictEqual(g('飲料3杯150'), '飲料3杯150');
+});
+
+test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 LINE', () => {
+  const env = createEnv([], Object.assign({}, RULES, { WEB_SYNC_TOKEN: 'family-secret' }));
+  env.context.setup();
+  const call = (body) => JSON.parse(env.context.doPost({ postData: { contents: JSON.stringify(body) } }).text);
+
+  assert.deepStrictEqual(call({ action: 'webPing', token: 'wrong' }), { ok: false, error: '同步密碼不正確' });
+  assert.strictEqual(call({ action: 'webPing', token: 'family-secret' }).ok, true);
+
+  const entries = [
+    { id: 'offline_1_ab', date: '2026-11-30', category: '餐飲', item: '午餐', amount: 120, recorder: '媽媽', note: '', recordedAt: '2026-11-30 12:01:02' },
+    { id: 'offline_2_cd', date: '2026-11-30', category: '收入', item: '薪水', amount: 50000, recorder: '爸爸' },
+    { id: 'offline_3_ef', date: '2026-11-30', category: '不存在', item: 'x', amount: 10 },
+    { id: 'bad id!', date: '2026-11-30', category: '餐飲', item: 'x', amount: 10 }
+  ];
+  const res = call({ action: 'webSync', token: 'family-secret', entries });
+  assert.deepStrictEqual(res.synced, ['offline_1_ab', 'offline_2_cd']);
+  assert.strictEqual(res.skipped.length, 2);
+  const webRows = () => env.rows.slice(1).filter((r) => r[7] === '網頁記帳');
+  assert.strictEqual(webRows().length, 2);
+  const lunch = webRows().find((r) => r[3] === '午餐');
+  assert.deepStrictEqual([lunch[0], lunch[2], lunch[4], lunch[5], lunch[9]], ['2026-11-30 12:01:02', '餐飲', 120, '媽媽', 'web:offline_1_ab']);
+
+  // 回應沒收到又重送：不會多寫
+  const again = call({ action: 'webSync', token: 'family-secret', entries: entries.slice(0, 2) });
+  assert.deepStrictEqual(again.synced, ['offline_1_ab', 'offline_2_cd']);
+  assert.strictEqual(again.written, 0);
+  assert.strictEqual(webRows().length, 2);
+
+  // 密碼錯不會寫
+  call({ action: 'webSync', token: 'x', entries: [{ id: 'z1', date: '2026-11-30', category: '餐飲', item: 'y', amount: 5 }] });
+  assert.strictEqual(webRows().length, 2);
+
+  // LINE 照常記帳，而且查得到網頁記的帳
+  env.post({ type: 'text', id: 'L1', text: '晚餐 200' });
+  assert.match(env.replies[0], /已記帳/);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '晚餐').length, 1);
+
+  // 沒設定密碼時一律拒絕
+  const env2 = createEnv([], RULES);
+  env2.context.setup();
+  const r2 = JSON.parse(env2.context.doPost({ postData: { contents: JSON.stringify({ action: 'webPing', token: '' }) } }).text);
+  assert.match(r2.error, /WEB_SYNC_TOKEN/);
 });
 
 let failed = 0;

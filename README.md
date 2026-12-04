@@ -157,6 +157,10 @@ LINE 現在不能直接在 LINE Developers 建立 Messaging API channel，要**�
 
 記帳後如果這筆讓本月花費超過預算的 80%，或已經超支，回覆裡會直接提醒。
 
+## 網頁記帳（可安裝到手機的 PWA）
+
+`docs/` 是「家庭單手記帳」網頁：沒網路也能記，連上網路自動寫進帳本（`gas/WebSync.gs`，和 LINE Webhook 共用網址，用指令碼屬性 `WEB_SYNC_TOKEN` 當同步密碼，同一筆重送不會重複）。開啟 GitHub Pages、手機安裝與同步設定見 [docs/網頁記帳安裝.md](docs/網頁記帳安裝.md)。
+
 ## 購物規劃
 
 | 傳什麼 | 作用 |

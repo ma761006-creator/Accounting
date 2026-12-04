@@ -1,0 +1,114 @@
+/**
+ * 網頁記帳（docs/ 的 PWA）同步：網頁把離線記的帳 POST 到同一個網頁應用程式網址，直接寫進帳本。
+ *
+ * 和 LINE Webhook 共用 doPost：body 有 action 才是網頁同步，LINE 的事件不受影響。
+ *   { action: 'webPing', token }                 → 測試連線與密碼
+ *   { action: 'webSync', token, entries: [...] } → 寫入帳本，回傳已同步的 id
+ *
+ * 安全：指令碼屬性 WEB_SYNC_TOKEN 是同步密碼，沒設定時一律拒絕。網址和密碼都只存在家人手機上，不放進程式碼。
+ * 防重複：每筆帶網頁產生的 id，寫入時訊息 ID 欄存成「web:<id>」；同一個 id 再送一次會略過，網路斷線重送也不會記兩次。
+ */
+
+var WEB_SYNC_TOKEN_PROP = 'WEB_SYNC_TOKEN';
+var WEB_SYNC_SOURCE = '網頁記帳';
+var WEB_SYNC_MAX = 200;
+
+function isWebSyncRequest_(body) {
+  return !!body && (body.action === 'webSync' || body.action === 'webPing');
+}
+
+function jsonOutput_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function handleWebSync_(body) {
+  var token = getProp_(WEB_SYNC_TOKEN_PROP, false);
+  if (!token) return { ok: false, error: '尚未設定同步密碼：請在 Apps Script 指令碼屬性新增 WEB_SYNC_TOKEN' };
+  if (String(body.token || '') !== String(token)) return { ok: false, error: '同步密碼不正確' };
+  if (body.action === 'webPing') return { ok: true, message: '連線成功' };
+
+  var entries = Array.isArray(body.entries) ? body.entries.slice(0, WEB_SYNC_MAX) : [];
+  if (!entries.length) return { ok: true, synced: [], skipped: [] };
+  return withLock_(function () {
+    return writeWebEntries_(entries);
+  });
+}
+
+/** 檢查一筆網頁送來的帳，合格回傳要寫入的資料，不合格回傳 { error }。 */
+function validateWebEntry_(e) {
+  if (!e || typeof e !== 'object') return { error: '格式不正確' };
+  var id = String(e.id || '');
+  if (!/^[A-Za-z0-9_\-]{1,80}$/.test(id)) return { error: 'id 不正確' };
+  var date = String(e.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(new Date(date + 'T00:00:00Z'))) return { id: id, error: '日期不正確' };
+  var category = String(e.category || '');
+  if (CATEGORIES.indexOf(category) < 0 && category !== INCOME_CATEGORY) return { id: id, error: '分類不正確：' + category };
+  var amount = Math.round(Number(e.amount));
+  if (!(amount > 0) || amount > 100000000) return { id: id, error: '金額不正確' };
+  var item = String(e.item || '').trim().slice(0, 100) || category;
+  return {
+    id: id,
+    date: date,
+    category: category,
+    item: item,
+    amount: amount,
+    recorder: String(e.recorder || '').trim().slice(0, 30) || '網頁',
+    note: String(e.note || '').trim().slice(0, 200),
+    recordedAt: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(String(e.recordedAt || '')) ? String(e.recordedAt) : ''
+  };
+}
+
+/** 帳本裡已經有的訊息 ID（只讀那一欄）。 */
+function existingMessageIds_(sheet) {
+  var lastRow = sheet.getLastRow();
+  var ids = {};
+  if (lastRow < 2) return ids;
+  sheet.getRange(2, COL.messageId + 1, lastRow - 1, 1).getValues().forEach(function (r) {
+    ids[String(r[0])] = true;
+  });
+  return ids;
+}
+
+function writeWebEntries_(entries) {
+  var sheet = getLedgerSheet_();
+  var existing = existingMessageIds_(sheet);
+  var now = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+  var synced = [];
+  var skipped = [];
+  var written = [];
+  entries.forEach(function (raw) {
+    var e = validateWebEntry_(raw);
+    if (e.error) {
+      skipped.push({ id: e.id || String((raw && raw.id) || ''), reason: e.error });
+      return;
+    }
+    var messageId = 'web:' + e.id;
+    // 之前已經寫過（例如回應沒收到又重送）：當作已同步，不再寫一次
+    if (existing[messageId]) {
+      synced.push(e.id);
+      return;
+    }
+    var row = [];
+    row[COL.createdAt] = e.recordedAt || now;
+    row[COL.date] = e.date;
+    row[COL.category] = e.category;
+    row[COL.item] = e.item;
+    row[COL.amount] = e.amount;
+    row[COL.recorder] = e.recorder;
+    row[COL.note] = e.note;
+    row[COL.source] = WEB_SYNC_SOURCE;
+    row[COL.userId] = '';
+    row[COL.messageId] = "'" + messageId;
+    sheet.appendRow(row);
+    existing[messageId] = true;
+    synced.push(e.id);
+    written.push(e);
+  });
+  // 和 LINE 記帳一樣：品項對得上購物清單的自動劃掉
+  try {
+    if (written.length) shoppingAfterRecord_(written);
+  } catch (err) {
+    console.warn('購物清單更新失敗：' + (err.message || err));
+  }
+  return { ok: true, synced: synced, written: written.length, skipped: skipped };
+}
