@@ -105,6 +105,16 @@ function recordUsage_() {
 function doPost(e) {
   var body = JSON.parse(e.postData.contents);
 
+  // 網頁記帳（docs/ 的 PWA）同步：有 action 的才是，LINE 的事件照舊往下處理
+  if (isWebSyncRequest_(body)) {
+    try {
+      return jsonOutput_(handleWebSync_(body));
+    } catch (err) {
+      console.error(err && err.stack ? err.stack : err);
+      return jsonOutput_({ ok: false, error: String((err && err.message) || err).slice(0, 200) });
+    }
+  }
+
   // 選填的簡易檢查：只處理送給自己這個機器人的事件。
   // Apps Script 讀不到 X-Line-Signature 標頭，無法驗證簽章，請勿公開 Webhook 網址。
   var botUserId = getProp_('LINE_BOT_USER_ID', false);
