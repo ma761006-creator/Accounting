@@ -63,6 +63,7 @@ function validateWebEntry_(e) {
     amount: amount,
     recorder: String(e.recorder || '').trim().slice(0, 30) || '網頁',
     note: String(e.note || '').trim().slice(0, 200),
+    payment: String(e.payment || '').trim().slice(0, 20),
     recordedAt: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(String(e.recordedAt || '')) ? String(e.recordedAt) : ''
   };
 }
@@ -108,6 +109,7 @@ function writeWebEntries_(entries) {
     row[COL.source] = WEB_SYNC_SOURCE;
     row[COL.userId] = '';
     row[COL.messageId] = "'" + messageId;
+    row[COL.payment] = e.payment;
     sheet.appendRow(row);
     existing[messageId] = true;
     synced.push(e.id);
@@ -153,7 +155,8 @@ function pullWebEntries_(since) {
       amount: Math.round(Number(r[COL.amount]) || 0),
       recorder: String(r[COL.recorder] || ''),
       note: String(r[COL.note] || ''),
-      source: String(r[COL.source] || '')
+      source: String(r[COL.source] || ''),
+      payment: String(r[COL.payment] || '')
     };
   });
   return { ok: true, since: start, entries: entries, truncated: truncated };

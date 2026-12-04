@@ -2162,6 +2162,7 @@
             amount: t.amount,
             recorder: t.recorder || '',
             note: t.note || '',
+            payment: t.payment || '',
             recordedAt: t.recordedAt || formatDateTimeStr(t.createdAt)
           };
         });
@@ -2222,6 +2223,7 @@
           amount: Number(row.amount) || 0,
           recorder: row.recorder || '',
           note: row.note || '',
+          payment: row.payment || '',
           source: row.source || '試算表',
           lineUserId: '',
           messageId: row.key,

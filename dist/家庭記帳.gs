@@ -37,7 +37,7 @@ var CLAUDE_MODEL = 'claude-haiku-5-5';
 
 var SHEET_NAME = '帳本';
 
-var HEADERS = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID'];
+var HEADERS = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID', '支付方式'];
 
 // HEADERS 中各欄的位置（從 0 開始）
 var COL = {
@@ -50,7 +50,8 @@ var COL = {
   note: 6,
   source: 7,
   userId: 8,
-  messageId: 9
+  messageId: 9,
+  payment: 10
 };
 
 var TIMEZONE = 'Asia/Taipei';
@@ -87,6 +88,9 @@ function getLedgerSheet_() {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
+  } else if (String(sheet.getRange(1, COL.payment + 1).getValue() || '') === '') {
+    // 舊帳本補上「支付方式」欄標題（網頁記帳會填現金、信用卡等）
+    sheet.getRange(1, COL.payment + 1).setValue(HEADERS[COL.payment]);
   }
   return sheet;
 }
@@ -2488,6 +2492,7 @@ function validateWebEntry_(e) {
     amount: amount,
     recorder: String(e.recorder || '').trim().slice(0, 30) || '網頁',
     note: String(e.note || '').trim().slice(0, 200),
+    payment: String(e.payment || '').trim().slice(0, 20),
     recordedAt: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(String(e.recordedAt || '')) ? String(e.recordedAt) : ''
   };
 }
@@ -2533,6 +2538,7 @@ function writeWebEntries_(entries) {
     row[COL.source] = WEB_SYNC_SOURCE;
     row[COL.userId] = '';
     row[COL.messageId] = "'" + messageId;
+    row[COL.payment] = e.payment;
     sheet.appendRow(row);
     existing[messageId] = true;
     synced.push(e.id);
@@ -2578,7 +2584,8 @@ function pullWebEntries_(since) {
       amount: Math.round(Number(r[COL.amount]) || 0),
       recorder: String(r[COL.recorder] || ''),
       note: String(r[COL.note] || ''),
-      source: String(r[COL.source] || '')
+      source: String(r[COL.source] || ''),
+      payment: String(r[COL.payment] || '')
     };
   });
   return { ok: true, since: start, entries: entries, truncated: truncated };

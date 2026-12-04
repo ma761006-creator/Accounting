@@ -1598,6 +1598,14 @@ test('多筆黏在一起沒有分隔也能拆開', () => {
   assert.strictEqual(g('飲料3杯150'), '飲料3杯150');
 });
 
+test('舊帳本（10 欄）會補上「支付方式」欄標題', () => {
+  const env = createEnv([], Object.assign({}, RULES, { WEB_SYNC_TOKEN: 'family-secret' }));
+  env.context.setup();
+  env.rows[0].length = 10;
+  env.context.getLedgerSheet_();
+  assert.strictEqual(env.rows[0][10], '支付方式');
+});
+
 test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 LINE', () => {
   const env = createEnv([], Object.assign({}, RULES, { WEB_SYNC_TOKEN: 'family-secret' }));
   env.context.setup();
@@ -1607,7 +1615,7 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   assert.strictEqual(call({ action: 'webPing', token: 'family-secret' }).ok, true);
 
   const entries = [
-    { id: 'offline_1_ab', date: '2026-11-30', category: '餐飲', item: '午餐', amount: 120, recorder: '媽媽', note: '', recordedAt: '2026-11-30 12:01:02' },
+    { id: 'offline_1_ab', date: '2026-11-30', category: '餐飲', item: '午餐', amount: 120, recorder: '媽媽', note: '', payment: '信用卡', recordedAt: '2026-11-30 12:01:02' },
     { id: 'offline_2_cd', date: '2026-11-30', category: '收入', item: '薪水', amount: 50000, recorder: '爸爸' },
     { id: 'offline_3_ef', date: '2026-11-30', category: '不存在', item: 'x', amount: 10 },
     { id: 'bad id!', date: '2026-11-30', category: '餐飲', item: 'x', amount: 10 }
@@ -1618,7 +1626,7 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   const webRows = () => env.rows.slice(1).filter((r) => r[7] === '網頁記帳');
   assert.strictEqual(webRows().length, 2);
   const lunch = webRows().find((r) => r[3] === '午餐');
-  assert.deepStrictEqual([lunch[0], lunch[2], lunch[4], lunch[5], lunch[9]], ['2026-11-30 12:01:02', '餐飲', 120, '媽媽', 'web:offline_1_ab']);
+  assert.deepStrictEqual([lunch[0], lunch[2], lunch[4], lunch[5], lunch[9], lunch[10]], ['2026-11-30 12:01:02', '餐飲', 120, '媽媽', 'web:offline_1_ab', '信用卡']);
 
   // 回應沒收到又重送：不會多寫
   const again = call({ action: 'webSync', token: 'family-secret', entries: entries.slice(0, 2) });
@@ -1641,6 +1649,7 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   assert.strictEqual(pulled.ok, true);
   const keys = pulled.entries.map((x) => x.key);
   assert.ok(keys.includes('web:offline_1_ab'), keys.join(','));
+  assert.strictEqual(pulled.entries.find((x) => x.key === 'web:offline_1_ab').payment, '信用卡');
   assert.strictEqual(new Set(keys).size, keys.length);
   const fuel = pulled.entries.filter((x) => x.item === '加油' || x.item === '停車');
   assert.strictEqual(fuel.length, 2);

@@ -20,6 +20,9 @@ function getLedgerSheet_() {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
+  } else if (String(sheet.getRange(1, COL.payment + 1).getValue() || '') === '') {
+    // 舊帳本補上「支付方式」欄標題（網頁記帳會填現金、信用卡等）
+    sheet.getRange(1, COL.payment + 1).setValue(HEADERS[COL.payment]);
   }
   return sheet;
 }

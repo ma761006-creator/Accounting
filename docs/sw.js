@@ -1,7 +1,7 @@
 // 家庭單手記帳 PWA：把網頁存在手機上，沒網路也能開啟記帳。
 // 只快取本站的網頁檔案；同步到試算表（POST 到 script.google.com）一律走網路，不會被快取。
 // 更新網頁後把 VERSION 加一，手機下次開啟就會換成新版。
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = 'family-ledger-' + VERSION;
 const SHELL = [
   './',
