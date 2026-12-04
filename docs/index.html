@@ -426,6 +426,7 @@
 
     /* 細項：轉盤上方一排可橫滑的按鈕，點一下就跳鍵盤 */
     .sub-chips {
+      display: none !important;
       width: 100%;
       display: flex;
       gap: 8px;
@@ -453,8 +454,9 @@
     .sub-chip.custom { color: var(--text-muted); border-style: dashed; }
 
     .wheel-box {
-      width: 100%;
-      max-width: 440px;
+      width: calc(100% + 36px);
+      margin: 0 -18px;
+      max-width: none;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -1457,7 +1459,7 @@
         <div class="wheel-stage" id="wheelStage">
           <div class="sub-chips" id="subChips" aria-label="細項"></div>
           <div class="wheel-box">
-            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 262" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
+            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 300" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
           </div>
         </div>
 
@@ -2193,9 +2195,258 @@
 
       function renderWheel() {
         if (inputStage === 'keypad') return;
-        buildWheelDom(false);
-        updateWheelVisuals();
+        fanBuiltKey = '';
+        fanRender();
       }
+
+      // ==================== CORNER FAN WHEEL（角落扇形轉盤） ====================
+      // 轉盤放在右下角（左手模式在左下角），只露出 1/4 圓，拇指沿弧線撥動：
+      //   內圈＝種類、外圈＝細項；斜 45 度的指示線上的那一格就是選到的。
+      //   撥動跟手 1:1，放開後吸附到最近一格；點一下某格會轉過去；點細項（或角落的「記這筆」）就跳鍵盤。
+      const FAN = { w: 380, h: 300, hubR: 58, catIn: 66, catOut: 172, subIn: 178, subOut: 294, catStep: 30, subStep: 24 };
+      let fanCatPos = 0;      // 種類的連續位置（0 = 第一個種類對準指示線）
+      let fanSubPos = 0;
+      let fanAnim = null;
+      let fanDrag = null;
+
+      function fanSide() { return settings.hand === 'left' ? -1 : 1; }
+      function fanCx() { return fanSide() === 1 ? FAN.w : 0; }
+      function fanCy() { return FAN.h; }
+      // 第 i 格的角度（0 = 正上方，順時針為正）
+      function fanItemAngle(i, pos, step) { return fanSide() * (-45 + (i - pos) * step); }
+
+      function fanWedge(r1, r2, a0, a1) {
+        return describeWedge(fanCx(), fanCy(), r1, r2, a0, a1);
+      }
+
+      function fanSyncFromSelection() {
+        const list = getCatList(entryType);
+        const ci = Math.max(0, list.findIndex(function (c) { return c.id === selectedCategoryId; }));
+        fanCatPos = ci;
+        const subs = getCurrentSubItems();
+        const si = subs.indexOf(selectedSubItem);
+        fanSubPos = si >= 0 ? si : 0;
+      }
+
+      let fanBuiltKey = '';
+      function fanBuild() {
+        const svg = document.getElementById('wheelSvg');
+        const list = getCatList(entryType);
+        const subs = getCurrentSubItems();
+        const key = entryType + '|' + selectedCategoryId + '|' + settings.hand + '|' + subs.join(',');
+        if (fanBuiltKey === key && svg.querySelector('#fanCats')) return;
+        fanBuiltKey = key;
+        const cx = fanCx(), cy = fanCy();
+        const item = function (i, label, r1, r2, step, cls, color) {
+          const mid = (r1 + r2) / 2;
+          const fs = label.length >= 4 ? 14 : (label.length === 3 ? 15 : 16);
+          return '<g class="wheel-sector fan-item ' + cls + (i % 2 ? ' alt' : '') + '" data-i="' + i + '">' +
+            '<path d="' + describeWedge(cx, cy, r1, r2, -step / 2, step / 2) + '" />' +
+            '<g class="wheel-label" data-x="' + cx + '" data-y="' + (cy - mid) + '">' +
+              (color ? '<circle cx="' + cx + '" cy="' + (cy - mid - 15) + '" r="4" fill="' + color + '" />' : '') +
+              '<text x="' + cx + '" y="' + (cy - mid + (color ? 4 : 0)) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(label) + '</text>' +
+            '</g></g>';
+        };
+        const ind = fanSide() * -45;
+        const p1 = polarToCartesian(cx, cy, FAN.hubR + 2, ind);
+        const p2 = polarToCartesian(cx, cy, FAN.subOut + 4, ind);
+        svg.setAttribute('viewBox', '0 0 ' + FAN.w + ' ' + FAN.h);
+        svg.innerHTML =
+          '<path d="' + fanWedge(FAN.catIn, FAN.subOut + 2, -180, 180) + '" fill="var(--wheel-bg)" stroke="none" />' +
+          '<g id="fanSubs">' + subs.map(function (s, i) {
+            return item(i, s === '自訂' ? '＋自訂' : s, FAN.subIn, FAN.subOut, FAN.subStep, 'sub-sector' + (s === '自訂' ? ' is-custom' : ''), '');
+          }).join('') + '</g>' +
+          '<g id="fanCats">' + list.map(function (c, i) {
+            return item(i, c.name, FAN.catIn, FAN.catOut, FAN.catStep, '', c.color);
+          }).join('') + '</g>' +
+          '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3 5" opacity="0.55" pointer-events="none" />' +
+          '<g id="fanHub" style="cursor:pointer;"><circle cx="' + cx + '" cy="' + cy + '" r="' + FAN.hubR + '" fill="var(--primary)" />' +
+          '<text x="' + (cx - fanSide() * 27) + '" y="' + (cy - 27) + '" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#fff">確定</text></g>';
+      }
+
+      function fanPlace(groupId, pos, step) {
+        const g = document.getElementById(groupId);
+        if (!g) return;
+        const cx = fanCx(), cy = fanCy();
+        const active = Math.round(pos);
+        const items = g.children;
+        for (let i = 0; i < items.length; i++) {
+          const a = fanItemAngle(i, pos, step);
+          // 扇形只看得到 0～90 度（右手是 -90～0）
+          const visible = fanSide() === 1 ? (a > -90 - step && a < step) : (a < 90 + step && a > -step);
+          items[i].style.display = visible ? '' : 'none';
+          if (!visible) continue;
+          items[i].setAttribute('transform', 'rotate(' + a.toFixed(2) + ' ' + cx + ' ' + cy + ')');
+          const lbl = items[i].querySelector('.wheel-label');
+          if (lbl) {
+            lbl.setAttribute('transform', 'rotate(' + (-a).toFixed(2) + ' ' + lbl.getAttribute('data-x') + ' ' + lbl.getAttribute('data-y') + ')');
+            // 貼著螢幕邊緣（快轉出扇形）的字先隱藏，不會只露出半個字
+            const edge = Math.abs(fanSide() * a + 45);
+            lbl.style.opacity = edge > 33 ? '0' : '1';
+          }
+          items[i].classList.toggle('active', i === active);
+        }
+      }
+
+      function fanRender() {
+        fanBuild();
+        fanPlace('fanCats', fanCatPos, FAN.catStep);
+        fanPlace('fanSubs', fanSubPos, FAN.subStep);
+      }
+
+      // 位置改變後同步「種類／細項」欄位；種類換了，外圈換成該種類的細項
+      function fanApplySelection(withTick) {
+        const list = getCatList(entryType);
+        const ci = Math.max(0, Math.min(list.length - 1, Math.round(fanCatPos)));
+        if (list[ci].id !== selectedCategoryId) {
+          selectedCategoryId = list[ci].id;
+          fanSubPos = 0;
+          selectedSubItem = '';
+          if (withTick) playMechanicalTick(false);
+          fanBuild();
+          renderTopFields();
+        }
+        const subs = getCurrentSubItems();
+        const si = Math.max(0, Math.min(subs.length - 1, Math.round(fanSubPos)));
+        const name = subs[si] === '自訂' ? '' : subs[si];
+        if (name !== selectedSubItem) {
+          selectedSubItem = name;
+          if (withTick) playMechanicalTick(false);
+          renderTopFields();
+        }
+      }
+
+      function fanStop() { if (fanAnim) { cancelAnimationFrame(fanAnim); fanAnim = null; } }
+
+      // 放開後：帶一點慣性，再吸附到最近一格（彈簧）
+      function fanSettle(ring, velocity, onDone) {
+        fanStop();
+        const count = ring === 'sub' ? getCurrentSubItems().length : getCatList(entryType).length;
+        // 只有明顯甩動才帶慣性，而且最多多滑一兩格，比較好停在想要的那格
+        let v = Math.abs(velocity || 0) < 0.004 ? 0 : Math.max(-0.006, Math.min(0.006, velocity)); // 格／毫秒
+        let last = performance.now();
+        function frame(now) {
+          const dt = Math.min(32, now - last); last = now;
+          let pos = ring === 'sub' ? fanSubPos : fanCatPos;
+          if (Math.abs(v) > 0.0015) {
+            pos += v * dt;
+            v *= Math.pow(0.8, dt / 16);
+          } else {
+            const target = Math.max(0, Math.min(count - 1, Math.round(pos)));
+            const diff = target - pos;
+            if (Math.abs(diff) < 0.004) {
+              pos = target;
+              if (ring === 'sub') fanSubPos = pos; else fanCatPos = pos;
+              fanApplySelection(true); fanRender(); fanAnim = null;
+              if (onDone) onDone();
+              return;
+            }
+            pos += diff * (1 - Math.pow(0.72, dt / 16));
+          }
+          pos = Math.max(-0.35, Math.min(count - 0.65, pos));
+          if (ring === 'sub') fanSubPos = pos; else fanCatPos = pos;
+          fanApplySelection(true); fanRender();
+          fanAnim = requestAnimationFrame(frame);
+        }
+        fanAnim = requestAnimationFrame(frame);
+      }
+
+      function fanAnimateTo(ring, target, onDone) {
+        fanStop();
+        if (ring === 'sub') fanSubPos += 0; else fanCatPos += 0;
+        let last = performance.now();
+        function frame(now) {
+          const dt = Math.min(32, now - last); last = now;
+          let pos = ring === 'sub' ? fanSubPos : fanCatPos;
+          const diff = target - pos;
+          if (Math.abs(diff) < 0.004) {
+            if (ring === 'sub') fanSubPos = target; else fanCatPos = target;
+            fanApplySelection(false); fanRender(); fanAnim = null;
+            if (onDone) onDone();
+            return;
+          }
+          pos += diff * (1 - Math.pow(0.7, dt / 16));
+          if (ring === 'sub') fanSubPos = pos; else fanCatPos = pos;
+          fanApplySelection(false); fanRender();
+          fanAnim = requestAnimationFrame(frame);
+        }
+        fanAnim = requestAnimationFrame(frame);
+      }
+
+      function fanConfirm() {
+        const subs = getCurrentSubItems();
+        const name = subs[Math.max(0, Math.min(subs.length - 1, Math.round(fanSubPos)))];
+        playConfirmChime();
+        if (name === '自訂') { openCustomSubItemSheet(); return; }
+        selectedSubItem = name;
+        renderTopFields();
+        setInputStage('keypad');
+      }
+
+      function setupFanPointerEvents() {
+        const svg = document.getElementById('wheelSvg');
+        function polar(e) {
+          const rect = svg.getBoundingClientRect();
+          const x = (e.clientX - rect.left) * FAN.w / rect.width;
+          const y = (e.clientY - rect.top) * FAN.h / rect.height;
+          const dx = x - fanCx(), dy = y - fanCy();
+          return { r: Math.hypot(dx, dy), a: Math.atan2(dy, dx) * 180 / Math.PI + 90 };
+        }
+        svg.addEventListener('pointerdown', function (e) {
+          fanStop();
+          ensureAudio();
+          const p = polar(e);
+          let ring = null;
+          if (p.r < FAN.hubR + 4) ring = 'hub';
+          else if (p.r <= FAN.catOut + 3) ring = 'cat';
+          else if (p.r <= FAN.subOut + 12) ring = 'sub';
+          if (!ring) return;
+          const itemEl = e.target.closest ? e.target.closest('.fan-item') : null;
+          fanDrag = { id: e.pointerId, ring: ring, lastA: p.a, x0: e.clientX, y0: e.clientY, moved: false,
+            tapped: itemEl ? Number(itemEl.getAttribute('data-i')) : -1, samples: [{ t: performance.now(), pos: ring === 'sub' ? fanSubPos : fanCatPos }] };
+          try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        svg.addEventListener('pointermove', function (e) {
+          if (!fanDrag || e.pointerId !== fanDrag.id || fanDrag.ring === 'hub') return;
+          if (!fanDrag.moved && Math.hypot(e.clientX - fanDrag.x0, e.clientY - fanDrag.y0) > 6) fanDrag.moved = true;
+          if (!fanDrag.moved) return;
+          const p = polar(e);
+          let d = p.a - fanDrag.lastA;
+          if (d > 180) d -= 360;
+          if (d < -180) d += 360;
+          fanDrag.lastA = p.a;
+          const step = fanDrag.ring === 'sub' ? FAN.subStep : FAN.catStep;
+          const count = fanDrag.ring === 'sub' ? getCurrentSubItems().length : getCatList(entryType).length;
+          // 格子跟著手指走（1:1），超出頭尾時變緊
+          let pos = (fanDrag.ring === 'sub' ? fanSubPos : fanCatPos) + fanSide() * d / step;
+          if (pos < 0) pos = pos * 0.5;
+          if (pos > count - 1) pos = count - 1 + (pos - (count - 1)) * 0.5;
+          if (fanDrag.ring === 'sub') fanSubPos = pos; else fanCatPos = pos;
+          const now = performance.now();
+          fanDrag.samples.push({ t: now, pos: pos });
+          while (fanDrag.samples.length > 2 && now - fanDrag.samples[0].t > 90) fanDrag.samples.shift();
+          fanApplySelection(true);
+          fanRender();
+        });
+        function end(e) {
+          if (!fanDrag || e.pointerId !== fanDrag.id) return;
+          const st = fanDrag; fanDrag = null;
+          if (st.ring === 'hub') { if (!st.moved) fanConfirm(); return; }
+          if (!st.moved) {
+            if (st.tapped < 0) { fanSettle(st.ring, 0); return; }
+            playMechanicalTick(true);
+            if (st.ring === 'sub') fanAnimateTo('sub', st.tapped, fanConfirm); // 點細項：轉過去就跳鍵盤
+            else fanAnimateTo('cat', st.tapped);
+            return;
+          }
+          const s0 = st.samples[0], s1 = st.samples[st.samples.length - 1];
+          const v = s1.t - s0.t > 8 ? (s1.pos - s0.pos) / (s1.t - s0.t) : 0;
+          fanSettle(st.ring, v);
+        }
+        svg.addEventListener('pointerup', end);
+        svg.addEventListener('pointercancel', function (e) { if (fanDrag && e.pointerId === fanDrag.id) { fanDrag = null; fanSettle('cat', 0); fanSettle('sub', 0); } });
+      }
+
 
       function syncCategoryFromWheel(withTick) {
         const list = getCatList(entryType);
@@ -2332,18 +2583,13 @@
         } else {
           ws.style.display = 'flex';
           ks.classList.remove('active');
-          subRingOpen = false; // 轉盤只選種類，細項改用上方按鈕
-          snapWheelToCategory(selectedCategoryId);
-          buildWheelDom(false);
-          if (subRingOpen) {
-            rebuildSubRingDom();
-            const subs = getCurrentSubItems();
-            snapSubWheelToName(selectedSubItem || subs[0]);
-          }
-          document.getElementById('categoryFieldBtn').classList.toggle('active', !subRingOpen);
-          document.getElementById('subitemFieldBtn').classList.toggle('active', subRingOpen);
+          subRingOpen = false;
+          fanStop();
+          fanSyncFromSelection();
+          document.getElementById('categoryFieldBtn').classList.add('active');
+          document.getElementById('subitemFieldBtn').classList.remove('active');
           renderTopFields();
-          updateWheelVisuals();
+          fanRender();
         }
       }
 
@@ -3636,7 +3882,7 @@
       }
 
       function bindEvents() {
-        setupWheelPointerEvents();
+        setupFanPointerEvents();
 
         document.getElementById('soundToggleBtn').addEventListener('click', function () {
           settings.sound = !settings.sound; saveData(); applySettings();
