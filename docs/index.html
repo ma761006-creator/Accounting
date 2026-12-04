@@ -424,6 +424,34 @@
       font-family: inherit;
     }
 
+    /* 細項：轉盤上方一排可橫滑的按鈕，點一下就跳鍵盤 */
+    .sub-chips {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-chips::-webkit-scrollbar { display: none; }
+    .sub-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .sub-chip:active { transform: scale(0.96); background: var(--surface-soft); }
+    .sub-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .sub-chip.custom { color: var(--text-muted); border-style: dashed; }
+
     .wheel-box {
       width: 100%;
       max-width: 440px;
@@ -481,7 +509,7 @@
     }
 
     .outer-ring-shell {
-      transform-origin: 190px 280px;
+      transform-origin: 190px 258px;
       transition: opacity 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
       opacity: 0;
       transform: scale(0.90);
@@ -1427,15 +1455,16 @@
 
         <!-- Wheel Stage: Spin Category -> Stop to Confirm -> Pop Out Outer Sub-item Ring -->
         <div class="wheel-stage" id="wheelStage">
+          <div class="sub-chips" id="subChips" aria-label="細項"></div>
           <div class="wheel-box">
-            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 284" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
+            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 262" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
           </div>
         </div>
 
         <!-- Stage 3: Minimal Inline Keypad -->
         <div class="inline-keypad-stage" id="inlineKeypadStage" aria-label="金額數字鍵盤">
           <div class="kp-top-row">
-            <button type="button" class="kp-back-btn" id="backToSubWheelBtn">← 重選細項</button>
+            <button type="button" class="kp-back-btn" id="backToSubWheelBtn">← 重選種類／細項</button>
             <span id="kpSummaryLabel">餐飲 · 午餐</span>
           </div>
           <div class="kp-grid" id="inlineKeypadGrid"></div>
@@ -2021,7 +2050,7 @@
 
       // Build static SVG structure ONCE per entryType / category change (NEVER during drag!)
       // 輪盤尺寸（SVG 座標）：寬 380、高 274，圓心在底部中央；外環兩側超出畫面的部分會被裁掉
-      const WHEEL = { w: 380, h: 284, cx: 190, cy: 280, rIn: 72, rCatOut: 190, rSubIn: 196, rSubOut: 272 };
+      const WHEEL = { w: 380, h: 262, cx: 190, cy: 258, rIn: 84, rCatOut: 252, rSubIn: 258, rSubOut: 262 };
 
       // 文字固定朝上，不跟著輪盤轉（轉到兩側也不會歪斜、倒過來）
       function keepLabelsUpright(group, angle) {
@@ -2065,11 +2094,11 @@
           const centerA = i * step;
           const dPath = describeWedge(cx, cy, rIn, rCatOut, centerA - step / 2, centerA + step / 2);
           const pos = polarToCartesian(cx, cy, (rIn + rCatOut) / 2 + 4, centerA);
-          const fs = it.name.length >= 4 ? '14' : (it.name.length === 3 ? '15' : '16');
+          const fs = it.name.length >= 4 ? '16' : (it.name.length === 3 ? '17' : '18');
           catHtml += '<g class="wheel-sector' + (i % 2 === 1 ? ' alt' : '') + '" data-cat-idx="' + i + '" style="cursor:pointer;">' +
             '<path d="' + dPath + '" />' +
             '<g class="wheel-label" data-x="' + pos.x.toFixed(1) + '" data-y="' + pos.y.toFixed(1) + '">' +
-              '<circle cx="' + pos.x.toFixed(1) + '" cy="' + (pos.y - 13).toFixed(1) + '" r="3.5" fill="' + it.color + '" />' +
+              '<circle cx="' + pos.x.toFixed(1) + '" cy="' + (pos.y - 15).toFixed(1) + '" r="4" fill="' + it.color + '" />' +
               '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y + 6).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(it.name) + '</text>' +
             '</g>' +
           '</g>';
@@ -2251,7 +2280,7 @@
         stopInertia();
         inertiaRing = ring || 'cat';
         // Clamp velocity so flicks feel brisk & controlled, never chaotic
-        wheelVelocity = Math.max(-1.6, Math.min(1.6, velDegPerMs || 0));
+        wheelVelocity = Math.max(-0.9, Math.min(0.9, velDegPerMs || 0));
         let lastT = performance.now();
 
         function stepFrame(nowT) {
@@ -2263,7 +2292,7 @@
           const curA = isSub ? subWheelAngle : wheelAngle;
 
           // Once velocity drops below crisp threshold, immediately spring-snap to nearest detent
-          if (Math.abs(wheelVelocity) < 0.045) {
+          if (Math.abs(wheelVelocity) < 0.08) {
             wheelVelocity = 0;
             const target = Math.round(curA / step) * step;
             animateWheelTo(inertiaRing, target);
@@ -2272,7 +2301,7 @@
 
           const delta = wheelVelocity * dt;
           // Smooth exponential friction (~0.91 per 16ms frame -> brisk, decisive stop!)
-          wheelVelocity *= Math.pow(0.91, dt / 16);
+          wheelVelocity *= Math.pow(0.86, dt / 16);
 
           if (isSub) {
             subWheelAngle += delta;
@@ -2303,7 +2332,7 @@
         } else {
           ws.style.display = 'flex';
           ks.classList.remove('active');
-          if (typeof openSub === 'boolean') subRingOpen = openSub;
+          subRingOpen = false; // 轉盤只選種類，細項改用上方按鈕
           snapWheelToCategory(selectedCategoryId);
           buildWheelDom(false);
           if (subRingOpen) {
@@ -2374,10 +2403,7 @@
 
           let ring = null;
           let tappedIdx = -1;
-          if (subRingOpen && (subEl || (pol.r >= WHEEL.rCatOut + 3 && pol.r <= WHEEL.rSubOut + 10))) {
-            ring = 'sub';
-            if (subEl) tappedIdx = parseInt(subEl.getAttribute('data-sub-idx'), 10);
-          } else if (catEl || (pol.r >= WHEEL.rIn - 2 && pol.r < WHEEL.rCatOut + 3)) {
+          if (catEl || (pol.r >= WHEEL.rIn - 2 && pol.r < WHEEL.rCatOut + 10)) {
             ring = 'cat';
             if (catEl) tappedIdx = parseInt(catEl.getAttribute('data-cat-idx'), 10);
           }
@@ -2424,7 +2450,7 @@
           if (!dragState.moved) return;
 
           // Seamless continuous gesture: if dragging inner ring and sliding outward past r=136 -> pop out outer ring & switch control to outer ring immediately!
-          if (dragState.ring === 'cat' && pol.r >= WHEEL.rCatOut) {
+          if (false) { // 單圈轉盤：不再往外滑展開細項
             // Snap category cleanly & transition thumb directly onto outer sub-item ring!
             const list = getCatList(entryType);
             const step = 360 / list.length;
@@ -2448,7 +2474,7 @@
             return;
           }
 
-          if (dragState.ring === 'sub' && pol.r < WHEEL.rCatOut - 6) {
+          if (false) { // 單圈轉盤：不再往內滑收起細項
             subRingOpen = false;
             selectedSubItem = '';
             document.getElementById('categoryFieldBtn').classList.add('active');
@@ -2524,9 +2550,8 @@
                 selectedCategoryId = chosen.id;
                 selectedSubItem = '';
                 const step = 360 / list.length;
-                animateWheelTo('cat', -idx * step, function () {
-                  confirmCategoryAndPopSubRing();
-                });
+                playMechanicalTick(true);
+                animateWheelTo('cat', -idx * step);
               }
             }
             return;
@@ -2550,7 +2575,24 @@
       }
 
       // ==================== TOP FIELDS & INLINE KEYPAD ====================
+      function renderSubChips() {
+        const box = document.getElementById('subChips');
+        if (!box) return;
+        const subs = getCurrentSubItems();
+        if (box.getAttribute('data-for') !== entryType + ':' + selectedCategoryId) {
+          box.setAttribute('data-for', entryType + ':' + selectedCategoryId);
+          box.innerHTML = subs.map(function (name) {
+            const custom = name === '自訂';
+            return '<button type="button" class="sub-chip' + (custom ? ' custom' : '') + '" data-sub="' + escapeHtml(name) + '">' + (custom ? '＋ 自訂' : escapeHtml(name)) + '</button>';
+          }).join('');
+          box.scrollLeft = 0;
+        }
+        const chips = box.querySelectorAll('.sub-chip');
+        for (let i = 0; i < chips.length; i++) chips[i].classList.toggle('active', chips[i].getAttribute('data-sub') === selectedSubItem);
+      }
+
       function renderTopFields() {
+        renderSubChips();
         const cat = getCategoryById(entryType, selectedCategoryId);
         document.getElementById('fieldCatDot').style.background = cat.color;
         document.getElementById('fieldCatName').textContent = cat.name;
@@ -3654,6 +3696,17 @@
         });
 
 
+
+        document.getElementById('subChips').addEventListener('click', function (e) {
+          const chip = e.target.closest('.sub-chip');
+          if (!chip) return;
+          const name = chip.getAttribute('data-sub');
+          playMechanicalTick(true);
+          if (name === '自訂') { openCustomSubItemSheet(); return; }
+          selectedSubItem = name;
+          renderTopFields();
+          setInputStage('keypad');
+        });
 
         document.getElementById('backToSubWheelBtn').addEventListener('click', function () {
           playMechanicalTick(false); setInputStage('wheel', true);
