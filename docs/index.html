@@ -419,7 +419,7 @@
 
     .wheel-box {
       width: 100%;
-      max-width: 404px;
+      max-width: 440px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -474,7 +474,7 @@
     }
 
     .outer-ring-shell {
-      transform-origin: 190px 198px;
+      transform-origin: 190px 280px;
       transition: opacity 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
       opacity: 0;
       transform: scale(0.90);
@@ -1419,11 +1419,8 @@
 
         <!-- Wheel Stage: Spin Category -> Stop to Confirm -> Pop Out Outer Sub-item Ring -->
         <div class="wheel-stage" id="wheelStage">
-          <div class="wheel-status-bar">
-            <span id="wheelStepHint">轉動或點擊種類，停下即於外圍跳出細項</span>
-          </div>
           <div class="wheel-box">
-            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 202" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
+            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 284" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
           </div>
         </div>
 
@@ -1985,7 +1982,7 @@
         const isSub = ring === 'sub';
         const count = isSub ? getCurrentSubItems().length : getCatList(entryType).length;
         const halfSpan = (360 / count) / 2;
-        const rArc = isSub ? 193 : 131;
+        const rArc = isSub ? WHEEL.rSubOut + 1 : WHEEL.rCatOut + 1;
 
         function tick(nowT) {
           if (dwellRing !== ring) return;
@@ -1994,7 +1991,7 @@
           const arc = document.getElementById('dwellProgressArc');
           if (arc) {
             const curEnd = -halfSpan + (halfSpan * 2) * pct;
-            arc.setAttribute('d', describeArcStroke(190, 198, rArc, -halfSpan, curEnd));
+            arc.setAttribute('d', describeArcStroke(WHEEL.cx, WHEEL.cy, rArc, -halfSpan, curEnd));
             arc.setAttribute('opacity', '0.95');
           }
           if (pct >= 1) {
@@ -2015,10 +2012,33 @@
       }
 
       // Build static SVG structure ONCE per entryType / category change (NEVER during drag!)
+      // 輪盤尺寸（SVG 座標）：寬 380、高 274，圓心在底部中央；外環兩側超出畫面的部分會被裁掉
+      const WHEEL = { w: 380, h: 284, cx: 190, cy: 280, rIn: 72, rCatOut: 190, rSubIn: 196, rSubOut: 272 };
+
+      // 文字固定朝上，不跟著輪盤轉（轉到兩側也不會歪斜、倒過來）
+      function keepLabelsUpright(group, angle) {
+        if (!group) return;
+        const labels = group.querySelectorAll('.wheel-label');
+        for (let i = 0; i < labels.length; i++) {
+          const x = labels[i].getAttribute('data-x');
+          const y = labels[i].getAttribute('data-y');
+          labels[i].setAttribute('transform', 'rotate(' + (-angle).toFixed(2) + ' ' + x + ' ' + y + ')');
+          // 轉到畫面兩側的字往內對齊，不會被切掉一半；完全轉出畫面的才隱藏
+          const dx = Number(x) - WHEEL.cx, dy = Number(y) - WHEEL.cy;
+          const rad = angle * Math.PI / 180;
+          const sx = WHEEL.cx + dx * Math.cos(rad) - dy * Math.sin(rad);
+          const sy = WHEEL.cy + dx * Math.sin(rad) + dy * Math.cos(rad);
+          const text = labels[i].querySelector('text');
+          if (text) text.setAttribute('text-anchor', sx > WHEEL.w - 50 ? 'end' : (sx < 50 ? 'start' : 'middle'));
+          const hidden = sx < 4 || sx > WHEEL.w - 4 || sy > WHEEL.cy - 6;
+          labels[i].style.opacity = hidden ? '0' : '1';
+        }
+      }
+
       function buildWheelDom(forceRebuild) {
         const svg = document.getElementById('wheelSvg');
-        const cx = 190, cy = 198;
-        const rIn = 48, rCatOut = 130, rSubIn = 136, rSubOut = 192;
+        const cx = WHEEL.cx, cy = WHEEL.cy;
+        const rIn = WHEEL.rIn, rCatOut = WHEEL.rCatOut, rSubIn = WHEEL.rSubIn, rSubOut = WHEEL.rSubOut;
 
         if (!forceRebuild && builtEntryType === entryType && svg.querySelector('#catRingGroup')) {
           if (builtCatIdForSub !== selectedCategoryId) {
@@ -2036,12 +2056,14 @@
           const it = list[i];
           const centerA = i * step;
           const dPath = describeWedge(cx, cy, rIn, rCatOut, centerA - step / 2, centerA + step / 2);
-          const pos = polarToCartesian(cx, cy, (rIn + rCatOut) / 2 + 2, centerA);
-          const fs = it.name.length >= 4 ? '11' : (it.name.length === 3 ? '12' : '13');
+          const pos = polarToCartesian(cx, cy, (rIn + rCatOut) / 2 + 4, centerA);
+          const fs = it.name.length >= 4 ? '14' : (it.name.length === 3 ? '15' : '16');
           catHtml += '<g class="wheel-sector' + (i % 2 === 1 ? ' alt' : '') + '" data-cat-idx="' + i + '" style="cursor:pointer;">' +
             '<path d="' + dPath + '" />' +
-            '<circle cx="' + pos.x.toFixed(1) + '" cy="' + (pos.y - 10).toFixed(1) + '" r="3" fill="' + it.color + '" />' +
-            '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y + 6).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(it.name) + '</text>' +
+            '<g class="wheel-label" data-x="' + pos.x.toFixed(1) + '" data-y="' + pos.y.toFixed(1) + '">' +
+              '<circle cx="' + pos.x.toFixed(1) + '" cy="' + (pos.y - 13).toFixed(1) + '" r="3.5" fill="' + it.color + '" />' +
+              '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y + 6).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(it.name) + '</text>' +
+            '</g>' +
           '</g>';
         }
 
@@ -2053,12 +2075,12 @@
           '<g id="outerRingShell" class="outer-ring-shell">' +
             '<path d="' + describeWedge(cx, cy, rSubIn, rSubOut + 1.5, -90, 90) + '" fill="var(--wheel-bg)" stroke="var(--wheel-stroke)" stroke-width="1.3" />' +
             '<g clip-path="url(#outerSubClip)"><g id="subRingGroup"></g></g>' +
-            '<polygon points="190,' + (cy - rSubOut + 2) + ' 185,' + (cy - rSubOut - 5) + ' 195,' + (cy - rSubOut - 5) + '" fill="var(--primary)" />' +
+            '<polygon points="' + cx + ',' + (cy - rSubOut + 3) + ' ' + (cx - 6) + ',' + (cy - rSubOut - 5) + ' ' + (cx + 6) + ',' + (cy - rSubOut - 5) + '" fill="var(--primary)" />' +
           '</g>' +
           '<path d="' + describeWedge(cx, cy, rIn, rCatOut + 2, -90, 90) + '" fill="var(--wheel-bg)" stroke="var(--wheel-stroke)" stroke-width="1.3" />' +
           '<g clip-path="url(#innerCatClip)"><g id="catRingGroup">' + catHtml + '</g></g>' +
           '<path id="dwellProgressArc" d="" fill="none" stroke="var(--primary)" stroke-width="3.2" stroke-linecap="round" opacity="0" />' +
-          '<polygon points="190,' + (cy - rCatOut + 3) + ' 185,' + (cy - rCatOut - 6) + ' 195,' + (cy - rCatOut - 6) + '" fill="var(--primary)" />' +
+          '<polygon points="' + cx + ',' + (cy - rCatOut + 4) + ' ' + (cx - 6) + ',' + (cy - rCatOut - 6) + ' ' + (cx + 6) + ',' + (cy - rCatOut - 6) + '" fill="var(--primary)" />' +
           '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rIn - 2) + '" fill="var(--bg)" stroke="var(--wheel-stroke)" stroke-width="1.2" />';
 
         lastCatActiveIdx = -1;
@@ -2069,7 +2091,7 @@
         const subGroup = document.getElementById('subRingGroup');
         if (!subGroup) return;
         builtCatIdForSub = selectedCategoryId;
-        const cx = 190, cy = 198, rSubIn = 136, rSubOut = 192;
+        const cx = WHEEL.cx, cy = WHEEL.cy, rSubIn = WHEEL.rSubIn, rSubOut = WHEEL.rSubOut;
         const subs = getCurrentSubItems();
         const subStep = 360 / subs.length;
 
@@ -2079,10 +2101,12 @@
           const centerA = j * subStep;
           const dPath = describeWedge(cx, cy, rSubIn, rSubOut, centerA - subStep / 2, centerA + subStep / 2);
           const pos = polarToCartesian(cx, cy, (rSubIn + rSubOut) / 2, centerA);
-          const fs = label.length >= 4 ? '10.5' : (label.length === 3 ? '11.5' : '12.5');
+          const fs = label.length >= 4 ? '13' : (label.length === 3 ? '14' : '15');
           subHtml += '<g class="wheel-sector sub-sector' + (j % 2 === 1 ? ' alt' : '') + (label === '自訂' ? ' is-custom' : '') + '" data-sub-idx="' + j + '" style="cursor:pointer;">' +
             '<path d="' + dPath + '" />' +
-            '<text x="' + pos.x.toFixed(1) + '" y="' + pos.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(label) + '</text>' +
+            '<g class="wheel-label" data-x="' + pos.x.toFixed(1) + '" data-y="' + pos.y.toFixed(1) + '">' +
+              '<text x="' + pos.x.toFixed(1) + '" y="' + pos.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(label) + '</text>' +
+            '</g>' +
           '</g>';
         }
         subGroup.innerHTML = subHtml;
@@ -2096,7 +2120,8 @@
         const outerShell = document.getElementById('outerRingShell');
         if (!catGroup) return;
 
-        catGroup.setAttribute('transform', 'rotate(' + wheelAngle.toFixed(2) + ' 190 198)');
+        catGroup.setAttribute('transform', 'rotate(' + wheelAngle.toFixed(2) + ' ' + WHEEL.cx + ' ' + WHEEL.cy + ')');
+        keepLabelsUpright(catGroup, wheelAngle);
         const activeCat = getActiveCategoryIndex();
         if (activeCat !== lastCatActiveIdx) {
           const nodes = catGroup.children;
@@ -2109,7 +2134,8 @@
 
         if (subGroup && subRingOpen) {
           if (builtCatIdForSub !== selectedCategoryId) rebuildSubRingDom();
-          subGroup.setAttribute('transform', 'rotate(' + subWheelAngle.toFixed(2) + ' 190 198)');
+          subGroup.setAttribute('transform', 'rotate(' + subWheelAngle.toFixed(2) + ' ' + WHEEL.cx + ' ' + WHEEL.cy + ')');
+          keepLabelsUpright(subGroup, subWheelAngle);
           const activeSub = getActiveSubIndex();
           if (activeSub !== lastSubActiveIdx) {
             const sNodes = subGroup.children;
@@ -2320,12 +2346,12 @@
           const rect = svg.getBoundingClientRect();
           if (!rect.width || !rect.height) return { r: 0, angle: 0 };
           // Direct scale mapping (immune to SVG CTM & CSS transform quirks!)
-          const scaleX = 380 / rect.width;
-          const scaleY = 202 / rect.height;
+          const scaleX = WHEEL.w / rect.width;
+          const scaleY = WHEEL.h / rect.height;
           const px = (clientX - rect.left) * scaleX;
           const py = (clientY - rect.top) * scaleY;
-          const dx = px - 190;
-          const dy = py - 198;
+          const dx = px - WHEEL.cx;
+          const dy = py - WHEEL.cy;
           let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
           if (angle > 180) angle -= 360;
           return { r: Math.hypot(dx, dy), angle: angle };
@@ -2344,17 +2370,17 @@
           stopInertia();
           ensureAudio();
           const pol = getPolar(e.clientX, e.clientY);
-          if (pol.r < 46) return;
+          if (pol.r < WHEEL.rIn - 2) return;
 
           const subEl = e.target && e.target.closest ? e.target.closest('[data-sub-idx]') : null;
           const catEl = e.target && e.target.closest ? e.target.closest('[data-cat-idx]') : null;
 
           let ring = null;
           let tappedIdx = -1;
-          if (subRingOpen && (subEl || (pol.r >= 133 && pol.r <= 202))) {
+          if (subRingOpen && (subEl || (pol.r >= WHEEL.rCatOut + 3 && pol.r <= WHEEL.rSubOut + 10))) {
             ring = 'sub';
             if (subEl) tappedIdx = parseInt(subEl.getAttribute('data-sub-idx'), 10);
-          } else if (catEl || (pol.r >= 46 && pol.r < 133)) {
+          } else if (catEl || (pol.r >= WHEEL.rIn - 2 && pol.r < WHEEL.rCatOut + 3)) {
             ring = 'cat';
             if (catEl) tappedIdx = parseInt(catEl.getAttribute('data-cat-idx'), 10);
           }
@@ -2423,7 +2449,7 @@
 
           if (!dragState.moved && Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 5) {
             dragState.moved = true;
-            if (dragState.ring === 'cat' && subRingOpen && pol.r < 133) {
+            if (dragState.ring === 'cat' && subRingOpen && pol.r < WHEEL.rCatOut + 3) {
               subRingOpen = false;
               document.getElementById('categoryFieldBtn').classList.add('active');
               document.getElementById('subitemFieldBtn').classList.remove('active');
@@ -2432,7 +2458,7 @@
           if (!dragState.moved) return;
 
           // Seamless continuous gesture: if dragging inner ring and sliding outward past r=136 -> pop out outer ring & switch control to outer ring immediately!
-          if (dragState.ring === 'cat' && pol.r >= 136) {
+          if (dragState.ring === 'cat' && pol.r >= WHEEL.rSubIn) {
             // Snap category cleanly & transition thumb directly onto outer sub-item ring!
             const list = getCatList(entryType);
             const step = 360 / list.length;
