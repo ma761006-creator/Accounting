@@ -2054,7 +2054,9 @@
           renderEntryDisplay();
           renderHistory();
           renderStats();
-          showToast('已刪除記錄');
+          showToast(tx.synced && syncConfigured()
+            ? '只刪了手機上的；已同步的帳請在 LINE 或試算表刪除，不然下次同步會再出現'
+            : '已刪除記錄');
         });
         document.getElementById('saveTxBtn').addEventListener('click', function () {
           const newAmt = parseInt(document.getElementById('editAmount').value, 10);
@@ -2136,8 +2138,16 @@
           .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); })
           .slice(0, 200);
         if (!pending.length) {
-          if (manual) showToast('全部都已同步');
-          renderSyncStatus();
+          // 沒有要上傳的：只把試算表的帳抓回手機
+          syncing = true;
+          renderSyncStatus('從試算表下載中…');
+          pullFromSheet()
+            .then(function (n) { if (manual) showToast('已和試算表同步（共 ' + n + ' 筆）'); })
+            .catch(function (err) {
+              renderSyncStatus('下載失敗：' + (err && err.message ? err.message : err));
+              if (manual) showToast('下載失敗：' + (err && err.message ? err.message : err));
+            })
+            .then(function () { syncing = false; });
           return;
         }
         syncing = true;
@@ -2166,16 +2176,13 @@
               if (done[entries[i].id]) { t.synced = true; delete t.syncError; count++; }
               else if (reasons[entries[i].id]) t.syncError = reasons[entries[i].id];
             });
-            settings.lastSyncAt = formatDateTimeStr(Date.now()).slice(5, 16);
             saveData();
-            renderEntryDisplay();
-            if (activeTab === 'history') renderHistory();
-            if (activeTab === 'stats') renderStats();
-            renderSyncStatus();
             const skipped = (res.skipped || []).length;
             if (manual || skipped) {
               showToast('已同步 ' + count + ' 筆到試算表' + (skipped ? '，' + skipped + ' 筆格式不符沒寫入' : ''));
             }
+            // 上傳完再把試算表的帳抓回來（含 LINE、固定支出記的）
+            return pullFromSheet();
           })
           .catch(function (err) {
             renderSyncStatus('自動同步失敗：' + (err && err.message ? err.message : err) + '（資料仍在手機上）');
@@ -2187,6 +2194,65 @@
             const sent = {};
             pending.forEach(function (t) { sent[t.id] = true; });
             if (navigator.onLine && transactions.some(function (t) { return !t.synced && !t.syncError && !sent[t.id]; })) scheduleSync(4000);
+          });
+      }
+
+      /** 試算表的一筆 → App 的記錄（已同步）。 */
+      function sheetRowToTx(row, i) {
+        const isIncome = row.category === '收入';
+        let categoryId = 'other';
+        if (isIncome) {
+          const matchedIn = INCOME_ITEMS.find(function (c) { return String(row.item).indexOf(c.name) !== -1; });
+          categoryId = matchedIn ? matchedIn.id : 'other_in';
+        } else {
+          const matchedEx = EXPENSE_CATEGORIES.find(function (c) { return c.name === row.category; });
+          categoryId = matchedEx ? matchedEx.id : 'other';
+        }
+        // 手機記過的那筆（web:<id>）沿用原本的 id，其他用試算表的編號
+        const id = /^web:/.test(row.key) ? row.key.slice(4) : 'sheet:' + row.key;
+        const ts = Date.parse(String(row.recordedAt || '').replace(' ', 'T'));
+        return {
+          id: id,
+          recordedAt: row.recordedAt || '',
+          date: row.date,
+          type: isIncome ? 'income' : 'expense',
+          categoryId: categoryId,
+          item: row.item || row.category,
+          amount: Number(row.amount) || 0,
+          recorder: row.recorder || '',
+          note: row.note || '',
+          source: row.source || '試算表',
+          lineUserId: '',
+          messageId: row.key,
+          synced: true,
+          createdAt: isNaN(ts) ? Date.now() - i : ts
+        };
+      }
+
+      /**
+       * 從試算表下載去年 1/1 以後的帳。試算表是正本：這段期間手機上「已同步」的記錄整批換成試算表的內容
+       * （LINE 或試算表改過、刪過的也會跟著變），還沒同步的手機記錄保留不動。回傳下載的筆數。
+       */
+      function pullFromSheet() {
+        const since = (new Date().getFullYear() - 1) + '-01-01';
+        return postToSheet({ action: 'webPull', token: settings.syncToken, since: since })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error((res && res.error) || '下載失敗');
+            const rows = res.entries || [];
+            const fromSheet = rows.map(sheetRowToTx);
+            const keep = transactions.filter(function (t) {
+              return !t.synced || String(t.date) < (res.since || since);
+            });
+            const keepIds = {};
+            keep.forEach(function (t) { keepIds[t.id] = true; });
+            transactions = keep.concat(fromSheet.filter(function (t) { return !keepIds[t.id]; }));
+            settings.lastSyncAt = formatDateTimeStr(Date.now()).slice(5, 16);
+            saveData();
+            renderEntryDisplay();
+            if (activeTab === 'history') renderHistory();
+            if (activeTab === 'stats') renderStats();
+            renderSyncStatus();
+            return rows.length;
           });
       }
 
