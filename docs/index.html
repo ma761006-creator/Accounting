@@ -3,42 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#f6f3ec" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="家庭單手記帳" />
-  <meta name="description" content="家庭單手記帳：離線也能記，連上網路自動同步到家庭帳本試算表" />
+  <meta name="apple-mobile-web-app-title" content="家庭記帳" />
+  <title>家庭記帳</title>
+  <meta name="description" content="家庭記帳：轉盤記帳、離線也能記，連上網路和家庭帳本試算表雙向同步" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <title>家庭單手記帳 — 離線記帳＆試算表同步版</title>
   <style>
+    /* ==================== THEME B: WASHI PAPER (DAY DEFAULT) ==================== */
     :root {
-      --bg: #f3f5f7;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --surface-elevated: #ffffff;
-      --border: #e5e9ef;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --text-subtle: #94a3b8;
-      --primary: #0f766e;
-      --primary-hover: #0d645d;
-      --primary-soft: #e6f4f1;
-      --expense: #e11d48;
-      --expense-soft: #ffe4e6;
-      --income: #059669;
-      --income-soft: #d1fae5;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --info: #2563eb;
-      --info-soft: #dbeafe;
-      --key-bg: #ffffff;
-      --key-op-bg: #f1f5f9;
-      --key-active: #e2e8f0;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-sheet: 0 -10px 30px rgba(15, 23, 42, 0.16);
+      --bg: #f6f3ec;
+      --surface: #faf8f3;
+      --surface-soft: #efeae0;
+      --surface-elevated: #fffdf9;
+      --border: #dfd8ca;
+      --text: #292524;
+      --text-muted: #78716c;
+      --text-subtle: #a8a29e;
+      --primary: #c26d48;
+      --primary-hover: #a85a38;
+      --primary-soft: #f0e4d8;
+      --expense: #c26d48;
+      --expense-soft: #f5e2d8;
+      --income: #4d7c6f;
+      --income-soft: #dfece7;
+      --warning: #b45309;
+      --warning-soft: #f7ebd2;
+      --info: #546e8a;
+      --info-soft: #e3eaf1;
+      --wheel-bg: #faf7f1;
+      --wheel-cell: #faf7f1;
+      --wheel-cell-alt: #f2ede3;
+      --wheel-active: #e8ddd0;
+      --wheel-stroke: #d8d0c0;
+      --shadow-sm: 0 1px 2px rgba(41, 37, 36, 0.05);
+      --shadow-md: 0 10px 28px rgba(41, 37, 36, 0.08);
+      --shadow-sheet: 0 -10px 30px rgba(41, 37, 36, 0.14);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -46,32 +49,35 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
     }
 
+    /* ==================== THEME A: OBSIDIAN PRECISION (NIGHT) ==================== */
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c2e;
-      --surface-soft: #1a253b;
-      --surface-elevated: #1e293b;
-      --border: #26344d;
-      --text: #f1f5f9;
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-soft: #161f30;
+      --surface-elevated: #141d2e;
+      --border: #1e293b;
+      --text: #f8fafc;
       --text-muted: #94a3b8;
       --text-subtle: #64748b;
-      --primary: #14b8a6;
-      --primary-hover: #0d9488;
-      --primary-soft: rgba(20, 184, 166, 0.15);
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.14);
       --expense: #fb7185;
-      --expense-soft: rgba(251, 113, 133, 0.16);
+      --expense-soft: rgba(251, 113, 133, 0.15);
       --income: #34d399;
-      --income-soft: rgba(52, 211, 153, 0.16);
+      --income-soft: rgba(52, 211, 153, 0.15);
       --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.16);
+      --warning-soft: rgba(251, 191, 36, 0.15);
       --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.16);
-      --key-bg: #1a253b;
-      --key-op-bg: #23314c;
-      --key-active: #314466;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
-      --shadow-sheet: 0 -12px 32px rgba(0, 0, 0, 0.55);
+      --info-soft: rgba(96, 165, 250, 0.15);
+      --wheel-bg: #0f1724;
+      --wheel-cell: #111927;
+      --wheel-cell-alt: #162033;
+      --wheel-active: #1e2c44;
+      --wheel-stroke: #243249;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --shadow-sheet: 0 -12px 34px rgba(0, 0, 0, 0.6);
     }
 
     * {
@@ -100,7 +106,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       height: 100dvh;
       min-height: 580px;
       background: var(--bg);
@@ -113,76 +119,53 @@
     @media (min-width: 520px) {
       body {
         padding: 14px 12px;
-        background: radial-gradient(circle at top, rgba(15, 118, 110, 0.12), transparent 55%), var(--bg);
+        background: var(--surface-soft);
       }
       .app-shell {
         height: calc(100dvh - 28px);
-        max-height: 860px;
-        border-radius: 28px;
+        max-height: 840px;
+        border-radius: 30px;
         border: 1px solid var(--border);
         box-shadow: var(--shadow-md);
       }
     }
 
-    /* Top Header */
+    /* Minimal Top Bar */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 14px 8px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      padding: 12px 18px 8px;
+      background: var(--bg);
       flex-shrink: 0;
       gap: 8px;
     }
 
-    .brand-group {
+    .top-summary-inline {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
       min-width: 0;
     }
 
-    .brand-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .top-summary-inline strong {
+      color: var(--text);
+      font-weight: 700;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-
-    .offline-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .unsynced-dot-btn {
+      border: none;
+      background: var(--warning-soft);
+      color: var(--warning);
       font-size: 11px;
-      color: var(--primary);
-      font-weight: 600;
-      margin-top: 1px;
-    }
-
-    .offline-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--income);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .top-actions {
@@ -192,34 +175,29 @@
       flex-shrink: 0;
     }
 
-    .icon-pill-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
+    .mini-text-btn {
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
       font-family: inherit;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .icon-pill-btn:active {
+    .mini-text-btn.active {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .mini-text-btn:active {
       transform: scale(0.95);
     }
 
-    .icon-pill-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Main Content Views */
+    /* Views */
     .views-wrap {
       flex: 1;
       min-height: 0;
@@ -241,342 +219,331 @@
       display: flex;
     }
 
-    /* ==================== VIEW 1: QUICK ADD (ONE-HANDED) ==================== */
+    /* ==================== VIEW 1: ULTRA-MINIMAL QUICK ADD ==================== */
     .add-view {
       justify-content: space-between;
+      padding: 0 18px;
     }
 
-    .add-top-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-muted);
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .summary-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .summary-chip strong {
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .summary-chip.expense strong {
-      color: var(--expense);
-    }
-
-    .unsynced-badge {
-      background: var(--warning-soft);
-      color: var(--warning);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-    }
-
-    /* Amount & Controls Area */
-    .entry-display-area {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 8px 14px 6px;
+    .hero-entry {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .type-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2.5px;
-      gap: 2px;
+      text-align: center;
+      padding-top: 12px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .seg-btn {
+    .meta-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .meta-link {
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 12.5px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .seg-btn.active-expense {
-      background: var(--expense);
-      color: #fff;
-    }
-
-    .seg-btn.active-income {
-      background: var(--income);
-      color: #fff;
-    }
-
-    .meta-pills {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .meta-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
       font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 999px;
+      padding: 3px 6px;
+      border-radius: 8px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       font-family: inherit;
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
-    .meta-btn:active {
-      transform: scale(0.96);
-    }
-
-    .amount-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 10px 14px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .amount-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .selected-cat-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .meta-link:active {
       background: var(--surface-soft);
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      flex-shrink: 0;
     }
 
-    .cat-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .amount-readout-wrap {
-      text-align: right;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .expr-preview {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      min-height: 15px;
-      font-variant-numeric: tabular-nums;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .amount-value {
-      font-size: 30px;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .amount-value.is-expense {
+    .meta-link.type-expense {
       color: var(--expense);
     }
 
-    .amount-value.is-income {
+    .meta-link.type-income {
       color: var(--income);
     }
 
-    .note-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-top: 1px dashed var(--border);
-      padding-top: 7px;
-    }
-
-    .note-input {
-      flex: 1;
-      min-width: 0;
+    .amount-trigger {
       border: none;
       background: transparent;
-      color: var(--text);
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
-      padding: 2px 0;
-    }
-
-    .note-input::placeholder {
-      color: var(--text-subtle);
-    }
-
-    .quick-notes {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 1px;
-      scrollbar-width: none;
-    }
-
-    .quick-notes::-webkit-scrollbar {
-      display: none;
-    }
-
-    .quick-note-chip {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-family: inherit;
-    }
-
-    .quick-note-chip:active {
-      transform: scale(0.95);
-    }
-
-    .quick-note-chip.selected {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Thumb-Zone Category Grid (5 cols x 2 rows = 10 categories) */
-    .category-dock {
-      padding: 7px 10px 5px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-
-    .category-grid.income-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .cat-btn {
-      border: 1.5px solid transparent;
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 6px 2px;
+      padding: 4px 12px;
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
       font-family: inherit;
     }
 
-    .cat-btn:active {
-      transform: scale(0.95);
+    .amount-trigger:active {
+      background: var(--surface-soft);
     }
 
-    .cat-btn.selected {
-      background: var(--primary-soft);
+    .expr-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-num {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .amount-num.is-income {
+      color: var(--income);
+    }
+
+    /* Clickable Dual Fields (種類 & 細項) */
+    .field-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .tap-field {
+      border-radius: 13px;
+      padding: 10px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tap-field:active {
+      transform: scale(0.98);
+    }
+
+    .tap-field.active {
       border-color: var(--primary);
-      color: var(--primary);
+      background: var(--surface-elevated);
     }
 
-    .cat-btn svg {
-      width: 17px;
-      height: 17px;
+    .tap-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
     }
 
-    .cat-btn span {
-      font-size: 10.5px;
+    .tap-val {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1;
+      color: var(--text);
+    }
+
+    .tap-val-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* Thumb-Zone Keypad */
-    .keypad-wrap {
-      padding: 6px 10px 8px;
-      background: var(--surface);
-      flex-shrink: 0;
+    .tap-val-left.placeholder {
+      color: var(--text-subtle);
+      font-weight: 500;
     }
 
-    .keypad-grid {
+    .cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .chev {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    /* ==================== COMPACT SINGLE-RING SEMICIRCLE WHEEL ==================== */
+    .wheel-stage {
+      flex: 1;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 0;
+      user-select: none;
+    }
+
+    .wheel-status-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .step-action-link {
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .wheel-box {
+      width: 100%;
+      max-width: 404px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .wheel-sector path {
+      fill: var(--wheel-cell);
+      stroke: var(--wheel-stroke);
+      stroke-width: 1.2;
+      transition: fill 0.1s ease, stroke 0.1s ease;
+    }
+
+    .wheel-sector.alt path {
+      fill: var(--wheel-cell-alt);
+    }
+
+    .wheel-sector text {
+      fill: var(--text-muted);
+      font-weight: 600;
+      pointer-events: none;
+      transition: fill 0.1s ease;
+    }
+
+    .wheel-sector.active path {
+      fill: var(--wheel-active);
+      stroke: var(--primary);
+      stroke-width: 1.7;
+    }
+
+    .wheel-sector.active text {
+      fill: var(--text);
+      font-weight: 800;
+    }
+
+    .wheel-sector.sub-sector text {
+      fill: var(--text);
+    }
+
+    .wheel-sector.sub-sector.active path {
+      fill: var(--primary-soft);
+      stroke: var(--primary);
+      stroke-width: 1.7;
+    }
+
+    .wheel-sector.sub-sector.active text {
+      fill: var(--primary);
+      font-weight: 800;
+    }
+
+    .wheel-sector.sub-sector.is-custom text {
+      fill: var(--text-subtle);
+    }
+
+    .outer-ring-shell {
+      transform-origin: 190px 198px;
+      transition: opacity 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+      opacity: 0;
+      transform: scale(0.90);
+      pointer-events: none;
+    }
+
+    .outer-ring-shell.open {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .wheel-svg:active {
+      cursor: grabbing;
+    }
+
+    /* ==================== STEP 3: MINIMAL INLINE KEYPAD ==================== */
+    .inline-keypad-stage {
+      display: none;
+      flex: 1;
+      min-height: 210px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8px 0 14px;
+      gap: 8px;
+    }
+
+    .inline-keypad-stage.active {
+      display: flex;
+    }
+
+    .kp-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kp-back-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .kp-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 7px;
     }
 
-    .key-btn {
-      height: 46px;
+    .kp-btn {
+      height: 48px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--key-bg);
+      background: var(--surface);
       color: var(--text);
       font-size: 19px;
       font-weight: 700;
@@ -585,46 +552,46 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-family: inherit;
       user-select: none;
       transition: transform 0.08s ease, background 0.1s ease;
-      font-family: inherit;
     }
 
-    .key-btn:active {
-      transform: scale(0.94);
-      background: var(--key-active);
+    .kp-btn:active {
+      transform: scale(0.95);
+      background: var(--surface-soft);
     }
 
-    .key-btn.op {
-      background: var(--key-op-bg);
+    .kp-btn.op {
+      background: var(--surface-soft);
       color: var(--text-muted);
       font-size: 16px;
     }
 
-    .key-btn.submit {
+    .kp-btn.submit {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
       font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
 
-    .key-btn.submit:active {
-      background: var(--primary-hover);
+    [data-theme="dark"] .kp-btn.submit {
+      color: #0b0f17;
     }
 
-    .key-btn.submit.income-mode {
+    .kp-btn.submit.income-mode {
       background: var(--income);
       border-color: var(--income);
+      color: #ffffff;
     }
 
-    /* ==================== VIEW 2: HISTORY ==================== */
+    /* ==================== VIEW 2 & 3: HISTORY & STATS ==================== */
     .scroll-body {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 12px 14px 20px;
+      padding: 8px 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -637,14 +604,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 8px 10px;
+      padding: 7px 10px;
       flex-shrink: 0;
     }
 
     .month-nav-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
@@ -652,51 +619,15 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       font-family: inherit;
-    }
-
-    .month-nav-btn:active {
-      transform: scale(0.94);
     }
 
     .month-label {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-    }
-
-    .filter-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex-shrink: 0;
-    }
-
-    .filter-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-family: inherit;
-    }
-
-    .filter-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
     }
 
     .search-box {
@@ -720,22 +651,192 @@
       font-family: inherit;
     }
 
+    .hist-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .filter-pill.active {
+      color: #0b0f17;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .mode-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .mode-tab-btn.active {
+      color: #0b0f17;
+    }
+
+    /* Calendar View */
+    .cal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-cell {
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border-color: var(--primary);
+    }
+
+    .cal-cell.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .cal-cell.selected {
+      color: #0b0f17;
+    }
+
+    .cal-day-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-day-amt {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--expense);
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-cell.selected .cal-day-amt {
+      color: inherit;
+    }
+
+    .cal-day-inc {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--income);
+    }
+
+    .cal-selected-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Transaction List */
     .day-group {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
     }
 
     .day-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
+      padding: 7px 12px;
       background: var(--surface-soft);
       border-bottom: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 700;
     }
@@ -756,13 +857,8 @@
       font-family: inherit;
     }
 
-    .tx-item:last-child {
-      border-bottom: none;
-    }
-
-    .tx-item:active {
-      background: var(--surface-soft);
-    }
+    .tx-item:last-child { border-bottom: none; }
+    .tx-item:active { background: var(--surface-soft); }
 
     .tx-left {
       display: flex;
@@ -770,17 +866,6 @@
       gap: 10px;
       min-width: 0;
       flex: 1;
-    }
-
-    .tx-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #fff;
     }
 
     .tx-info {
@@ -793,34 +878,31 @@
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .tx-tag {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 1.5px 6px;
       border-radius: 999px;
       background: var(--surface-soft);
       color: var(--text-muted);
-      border: 1px solid var(--border);
     }
 
     .tx-tag.unsynced {
       background: var(--warning-soft);
       color: var(--warning);
-      border-color: transparent;
     }
 
     .tx-tag.tuition {
       background: var(--info-soft);
       color: var(--info);
-      border-color: transparent;
     }
 
     .tx-note {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -835,15 +917,10 @@
       flex-shrink: 0;
     }
 
-    .tx-amount.expense {
-      color: var(--expense);
-    }
+    .tx-amount.expense { color: var(--expense); }
+    .tx-amount.income { color: var(--income); }
 
-    .tx-amount.income {
-      color: var(--income);
-    }
-
-    /* ==================== VIEW 3: STATS & SYNC EXPORT ==================== */
+    /* Stats */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -855,12 +932,11 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 10px;
-      box-shadow: var(--shadow-sm);
     }
 
     .kpi-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
@@ -892,7 +968,6 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 13px;
-      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -905,23 +980,16 @@
       gap: 8px;
     }
 
-    .panel-title {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .panel-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .panel-title { font-size: 13.5px; font-weight: 800; }
+    .panel-sub { font-size: 11.5px; color: var(--text-muted); }
 
     .link-btn {
       border: none;
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
@@ -929,10 +997,9 @@
 
     .budget-bar-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
       overflow: hidden;
     }
 
@@ -943,18 +1010,13 @@
       transition: width 0.25s ease;
     }
 
-    .budget-bar-fill.warn {
-      background: var(--warning);
-    }
-
-    .budget-bar-fill.over {
-      background: var(--expense);
-    }
+    .budget-bar-fill.warn { background: var(--warning); }
+    .budget-bar-fill.over { background: var(--expense); }
 
     .budget-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -962,12 +1024,12 @@
     .donut-wrap {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .donut-svg-box {
-      width: 128px;
-      height: 128px;
+      width: 120px;
+      height: 120px;
       flex-shrink: 0;
       position: relative;
     }
@@ -981,27 +1043,18 @@
       justify-content: center;
       text-align: center;
       pointer-events: none;
-      padding: 14px;
+      padding: 12px;
     }
 
-    .donut-center-label {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .donut-center-val {
-      font-size: 13.5px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
+    .donut-center-label { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .donut-center-val { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     .legend-list {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .legend-row {
@@ -1010,22 +1063,89 @@
       justify-content: space-between;
       gap: 6px;
       font-size: 12px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
     }
 
-    .legend-name {
+    .legend-row:active, .legend-row:hover { background: var(--surface-soft); }
+    .legend-name { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .legend-val { font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: 700; flex-shrink: 0; }
+
+    .rank-list, .drill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drill-list {
+      max-height: 46vh;
+      overflow-y: auto;
+    }
+
+    .rank-item {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      min-width: 0;
-      font-weight: 600;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
     }
 
-    .legend-val {
-      font-variant-numeric: tabular-nums;
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rank-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--surface);
       color: var(--text-muted);
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
+
+    .rank-badge.top1 {
+      background: var(--expense-soft);
+      color: var(--expense);
+    }
+
+    .rank-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+    .mom-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mom-pill.up { background: var(--expense-soft); color: var(--expense); }
+    .mom-pill.down { background: var(--income-soft); color: var(--income); }
 
     .action-grid {
       display: grid;
@@ -1037,30 +1157,22 @@
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 10px 10px;
-      border-radius: 12px;
+      padding: 9px 10px;
+      border-radius: 11px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
       font-family: inherit;
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.97);
     }
 
     .btn-danger {
       border: 1px solid var(--expense-soft);
       background: var(--expense-soft);
       color: var(--expense);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 10px 10px;
-      border-radius: 12px;
+      padding: 9px 10px;
+      border-radius: 11px;
       cursor: pointer;
       font-family: inherit;
     }
@@ -1068,25 +1180,24 @@
     .btn-primary {
       border: none;
       background: var(--primary);
-      color: #fff;
-      font-size: 13.5px;
+      color: #ffffff;
+      font-size: 13px;
       font-weight: 700;
-      padding: 11px 14px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      border-radius: 11px;
       cursor: pointer;
       font-family: inherit;
     }
 
-    .btn-primary:active {
-      background: var(--primary-hover);
+    [data-theme="dark"] .btn-primary {
+      color: #0b0f17;
     }
 
-    /* Empty State */
     .empty-state {
       background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 18px;
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -1096,18 +1207,18 @@
 
     .empty-state p {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* Bottom Navigation */
+    /* Clean Text Bottom Nav */
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 5px 8px calc(5px + var(--safe-bottom));
+      padding: 8px 12px calc(10px + var(--safe-bottom));
       flex-shrink: 0;
       gap: 6px;
     }
@@ -1117,15 +1228,11 @@
       background: transparent;
       color: var(--text-muted);
       padding: 6px 4px;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .nav-btn.active {
@@ -1133,47 +1240,35 @@
       background: var(--primary-soft);
     }
 
-    .nav-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .nav-btn span {
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    /* Bottom Sheet Modal (Thumb-Friendly) */
+    /* Bottom Sheet */
     .sheet-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(11, 15, 23, 0.48);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 40;
     }
 
-    .sheet-backdrop.open {
-      display: flex;
-    }
+    .sheet-backdrop.open { display: flex; }
 
     .sheet-card {
       width: 100%;
       background: var(--surface-elevated);
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
-      padding: 12px 16px calc(16px + var(--safe-bottom));
+      padding: 12px 18px calc(16px + var(--safe-bottom));
       box-shadow: var(--shadow-sheet);
       display: flex;
       flex-direction: column;
       gap: 11px;
-      max-height: 84%;
+      max-height: 82%;
       overflow-y: auto;
     }
 
     .sheet-handle {
-      width: 40px;
+      width: 36px;
       height: 4px;
       border-radius: 999px;
       background: var(--border);
@@ -1181,7 +1276,7 @@
     }
 
     .sheet-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       margin: 0;
       display: flex;
@@ -1196,7 +1291,7 @@
     }
 
     .form-field label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -1208,7 +1303,7 @@
       color: var(--text);
       font-size: 14.5px;
       padding: 9px 12px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-family: inherit;
       outline: none;
     }
@@ -1223,30 +1318,25 @@
     /* Toast */
     .toast {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 70px;
-      background: #0f172a;
-      color: #ffffff;
-      border-radius: 14px;
+      left: 16px;
+      right: 16px;
+      bottom: 64px;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 12px;
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: var(--shadow-md);
       z-index: 50;
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    [data-theme="dark"] .toast {
-      background: #e2e8f0;
-      color: #0f172a;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
     .toast.show {
@@ -1258,97 +1348,92 @@
     .toast-undo {
       border: none;
       background: var(--primary);
-      color: #fff;
-      font-size: 12px;
+      color: #ffffff;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
     }
 
-    .hidden-input {
-      display: none;
+    [data-theme="dark"] .toast-undo {
+      color: #0b0f17;
     }
+
+    .hidden-input { display: none; }
   </style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <!-- Top Bar -->
+    <!-- Minimal Top Bar -->
     <header class="top-bar">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
-            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">家庭單手記帳</span>
-          <span class="offline-pill"><span class="offline-dot"></span><span id="storageStatusText">離線本機 · 試算表相容</span></span>
-        </div>
+      <div class="top-summary-inline">
+        <span>今日 <strong id="todayExpenseText">$0</strong></span>
+        <span>·</span>
+        <span>本月 <strong id="monthExpenseText">$0</strong></span>
+        <button type="button" class="unsynced-dot-btn" id="unsyncedQuickBtn" style="display:none;">待匯出 0</button>
       </div>
       <div class="top-actions">
-        <button type="button" class="icon-pill-btn" id="handToggleBtn" title="切換左手或右手鍵盤配置">
-          <span id="handModeLabel">右手</span>
-        </button>
-        <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="切換深淺色主題" aria-label="切換深淺色主題">
-          <span id="themeIcon">🌙</span>
-        </button>
+        <button type="button" class="mini-text-btn active" id="soundToggleBtn">音效</button>
+        <button type="button" class="mini-text-btn" id="handToggleBtn">右手</button>
+        <button type="button" class="mini-text-btn" id="themeToggleBtn">夜間</button>
       </div>
     </header>
 
     <main class="views-wrap">
-      <!-- ==================== VIEW 1: QUICK ADD ==================== -->
+      <!-- ==================== VIEW 1: MINIMAL WHEEL ADD ==================== -->
       <section class="view add-view active" id="view-add" aria-label="快速記帳">
-        <div class="add-top-summary">
-          <span class="summary-chip expense">今日 <strong id="todayExpenseText">NT$ 0</strong></span>
-          <span class="summary-chip">本月日常 <strong id="monthExpenseText">NT$ 0</strong></span>
-          <button type="button" class="unsynced-badge" id="unsyncedQuickBtn" style="display:none;" title="前往統計頁匯出待同步資料">待匯出 0 筆</button>
-        </div>
-
-        <div class="entry-display-area">
-          <div class="type-row">
-            <div class="segmented" role="tablist" aria-label="收支類型">
-              <button type="button" class="seg-btn active-expense" id="typeExpenseBtn">支出</button>
-              <button type="button" class="seg-btn" id="typeIncomeBtn">收入</button>
-            </div>
-            <div class="meta-pills">
-              <button type="button" class="meta-btn" id="dateQuickBtn" title="選擇消費日期">
-                <span id="dateQuickLabel">今天</span>
-              </button>
-              <button type="button" class="meta-btn" id="recorderBtn" title="切換或編輯記錄人">
-                <span id="recorderLabel">爸爸</span>
-              </button>
-            </div>
+        <div class="hero-entry">
+          <div class="meta-strip">
+            <button type="button" class="meta-link type-expense" id="typeToggleBtn" title="切換支出或收入">支出</button>
+            <span>·</span>
+            <button type="button" class="meta-link" id="dateQuickBtn" title="選擇消費日期">今天 12/04</button>
+            <span>·</span>
+            <button type="button" class="meta-link" id="recorderBtn" title="切換記錄人">爸爸</button>
           </div>
 
-          <div class="amount-card">
-            <div class="amount-line">
-              <div class="selected-cat-badge" id="selectedCatBadge">
-                <span class="cat-dot" id="selectedCatDot"></span>
-                <span id="selectedCatName">餐飲</span>
-              </div>
-              <div class="amount-readout-wrap">
-                <div class="expr-preview" id="exprPreview"></div>
-                <div class="amount-value is-expense" id="amountDisplay">NT$ 0</div>
-              </div>
-            </div>
-            <div class="note-row">
-              <input type="text" class="note-input" id="itemInput" placeholder="品項（如午餐、捷運，或點下方標籤）" maxlength="40" />
-            </div>
-            <div class="quick-notes" id="quickNotesRow"></div>
+          <button type="button" class="amount-trigger" id="amountTriggerBtn" title="點此直接開啟鍵盤輸入金額">
+            <span class="expr-line" id="exprPreview"></span>
+            <span class="amount-num" id="amountDisplay">0</span>
+          </button>
+
+          <!-- Clickable Category & Sub-item Dual Fields -->
+          <div class="field-pair">
+            <button type="button" class="tap-field active" id="categoryFieldBtn">
+              <span class="tap-label">種類</span>
+              <span class="tap-val">
+                <span class="tap-val-left"><span class="cat-dot" id="fieldCatDot"></span><span id="fieldCatName">餐飲</span></span>
+                <span class="chev">▾</span>
+              </span>
+            </button>
+            <button type="button" class="tap-field" id="subitemFieldBtn">
+              <span class="tap-label">細項</span>
+              <span class="tap-val">
+                <span class="tap-val-left placeholder" id="fieldSubName">點選或轉盤選擇</span>
+                <span class="chev">▾</span>
+              </span>
+            </button>
           </div>
         </div>
 
-        <!-- Thumb-Zone Category Grid (10 categories aligned with Google Sheet) -->
-        <div class="category-dock">
-          <div class="category-grid" id="categoryGrid"></div>
+        <!-- Wheel Stage: Spin Category -> Stop to Confirm -> Pop Out Outer Sub-item Ring -->
+        <div class="wheel-stage" id="wheelStage">
+          <div class="wheel-status-bar">
+            <span id="wheelStepHint">轉動或點擊種類，停下即於外圍跳出細項</span>
+          </div>
+          <div class="wheel-box">
+            <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 380 202" preserveAspectRatio="xMidYMax meet" aria-label="居中半圓輪盤：停下確認並於外圍跳出細項"></svg>
+          </div>
         </div>
 
-        <!-- Thumb-Zone Numeric Keypad -->
-        <div class="keypad-wrap">
-          <div class="keypad-grid" id="keypadGrid"></div>
+        <!-- Stage 3: Minimal Inline Keypad -->
+        <div class="inline-keypad-stage" id="inlineKeypadStage" aria-label="金額數字鍵盤">
+          <div class="kp-top-row">
+            <button type="button" class="kp-back-btn" id="backToSubWheelBtn">← 重選細項</button>
+            <span id="kpSummaryLabel">餐飲 · 午餐</span>
+          </div>
+          <div class="kp-grid" id="inlineKeypadGrid"></div>
         </div>
       </section>
 
@@ -1362,25 +1447,29 @@
           </div>
 
           <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input type="search" id="historySearch" placeholder="搜尋品項、分類、記錄人或備註..." />
+            <input type="search" id="historySearch" placeholder="搜尋細項、種類、記錄人或備註..." />
           </div>
 
-          <div class="filter-strip" id="historyFilterStrip">
-            <button type="button" class="filter-pill active" data-filter="all">全部</button>
-            <button type="button" class="filter-pill" data-filter="expense">僅支出</button>
-            <button type="button" class="filter-pill" data-filter="income">僅收入</button>
-            <button type="button" class="filter-pill" data-filter="unsynced">待匯出</button>
+          <div class="hist-mode-row">
+            <div class="filter-strip" id="historyFilterStrip">
+              <button type="button" class="filter-pill active" data-filter="all">全部</button>
+              <button type="button" class="filter-pill" data-filter="expense">支出</button>
+              <button type="button" class="filter-pill" data-filter="income">收入</button>
+              <button type="button" class="filter-pill" data-filter="unsynced">待匯出</button>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="檢視模式">
+              <button type="button" class="mode-tab-btn active" id="histModeListBtn">清單</button>
+              <button type="button" class="mode-tab-btn" id="histModeCalBtn">月曆</button>
+            </div>
           </div>
 
+          <div id="historyCalendarContainer" style="display:none;"></div>
           <div id="historyListContainer"></div>
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: STATS & SHEET SYNC EXPORT ==================== -->
-      <section class="view" id="view-stats" aria-label="統計與試算表同步">
+      <!-- ==================== VIEW 3: STATS & SHEET SYNC ==================== -->
+      <section class="view" id="view-stats" aria-label="統計與備份">
         <div class="scroll-body">
           <div class="month-bar">
             <button type="button" class="month-nav-btn" id="statsPrevMonth" aria-label="上個月">‹</button>
@@ -1391,75 +1480,103 @@
           <div class="kpi-grid">
             <div class="kpi-card">
               <div class="kpi-label">本月支出</div>
-              <div class="kpi-val" style="color:var(--expense);" id="kpiExpense">NT$ 0</div>
+              <div class="kpi-val" style="color:var(--expense);" id="kpiExpense">$0</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">本月收入</div>
-              <div class="kpi-val" style="color:var(--income);" id="kpiIncome">NT$ 0</div>
+              <div class="kpi-val" style="color:var(--income);" id="kpiIncome">$0</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">本月結餘</div>
-              <div class="kpi-val" id="kpiNet">NT$ 0</div>
+              <div class="kpi-val" id="kpiNet">$0</div>
             </div>
           </div>
 
           <div class="info-banner" id="tuitionBanner" style="display:none;">
             <span>學費另計（不計入本月日常支出）</span>
-            <strong id="tuitionAmountText">NT$ 0</strong>
+            <strong id="tuitionAmountText">$0</strong>
           </div>
 
-          <!-- Monthly Budget (Excludes 固定支出 & 學費) -->
           <div class="card-panel">
             <div class="panel-head">
               <div>
                 <span class="panel-title">每月日常預算</span>
-                <div class="panel-sub">比照帳本規則：排除固定支出與學費</div>
+                <div class="panel-sub">排除固定支出與學費</div>
               </div>
-              <button type="button" class="link-btn" id="editBudgetBtn">設定預算</button>
+              <button type="button" class="link-btn" id="editBudgetBtn">設定</button>
             </div>
             <div class="budget-bar-track">
               <div class="budget-bar-fill" id="budgetBarFill" style="width: 0%;"></div>
             </div>
             <div class="budget-meta">
-              <span id="budgetUsedLabel">已用 NT$ 0</span>
-              <span id="budgetLimitLabel">預算 NT$ 20,000</span>
+              <span id="budgetUsedLabel">日常已用 $0</span>
+              <span id="budgetLimitLabel">預算 $20,000</span>
             </div>
           </div>
 
-          <!-- Category Donut -->
           <div class="card-panel">
             <div class="panel-head">
-              <span class="panel-title">支出分類佔比（不含學費）</span>
-              <span class="panel-sub" id="avgDailyLabel">日均 NT$ 0</span>
+              <div>
+                <span class="panel-title">支出分類佔比（點擊鑽取明細）</span>
+                <div class="panel-sub" id="avgDailyLabel">日均 $0</div>
+              </div>
             </div>
             <div id="donutSection"></div>
           </div>
 
-          <!-- 7-Day Bar Chart -->
+          <div class="card-panel">
+            <div class="panel-head">
+              <span class="panel-title">本月最高單筆 Top 5</span>
+              <span class="panel-sub">點擊可編輯</span>
+            </div>
+            <div id="top5Section"></div>
+          </div>
+
+          <div class="card-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-title">近 6 個月收支趨勢</span>
+                <div class="panel-sub">綠：收入 · 紅／橘：日常支出</div>
+              </div>
+              <span class="mom-pill" id="momDeltaBadge">較上月 —</span>
+            </div>
+            <div id="sixMonthChartSection"></div>
+          </div>
+
           <div class="card-panel">
             <div class="panel-head">
               <span class="panel-title">近 7 日支出趨勢</span>
-              <span class="panel-sub">單位：NT$</span>
+              <span class="panel-sub">單位：TWD</span>
             </div>
             <div id="barChartSection"></div>
           </div>
 
-          <!-- Google Sheet Sync Export & Offline Backup -->
           <div class="card-panel">
             <div class="panel-head">
               <div>
-                <span class="panel-title">試算表同步輸出與離線備份</span>
-                <div class="panel-sub" id="syncStatusSub">對應《家庭帳本》「帳本」10 欄位格式</div>
+                <span class="panel-title">固定支出／固定收入</span>
+                <div class="panel-sub" id="recurringSub">連上網路後從試算表讀取</div>
+              </div>
+              <button type="button" class="link-btn" id="addRecurringBtn">新增</button>
+            </div>
+            <div id="recurringSection" class="rank-list"></div>
+          </div>
+
+          <div class="card-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-title">《家庭帳本》同步與離線備份</span>
+                <div class="panel-sub">和試算表雙向同步 · 離線先存手機</div>
               </div>
               <span class="panel-sub" id="totalCountLabel">共 0 筆</span>
             </div>
 
-            <div class="panel-sub" id="autoSyncStatus" style="margin:4px 0 10px;">自動同步：尚未設定</div>
+            <div class="panel-sub" id="autoSyncStatus">自動同步：尚未設定</div>
             <div class="action-grid">
-              <button type="button" class="btn-primary" id="syncNowBtn">🔄 立即同步到試算表</button>
-              <button type="button" class="btn-secondary" id="syncSettingsBtn">⚙️ 同步設定</button>
+              <button type="button" class="btn-primary" id="syncNowBtn">立即同步</button>
+              <button type="button" class="btn-secondary" id="syncSettingsBtn">同步設定</button>
             </div>
-            <button type="button" class="btn-secondary" id="copyTsvBtn">複製待同步列（直接貼回 Google 試算表）</button>
+            <button type="button" class="btn-secondary" id="copyTsvBtn">複製待同步列（貼回 Google 試算表）</button>
 
             <div class="action-grid">
               <button type="button" class="btn-secondary" id="exportUnsyncedCsvBtn">匯出待同步 CSV</button>
@@ -1477,29 +1594,14 @@
       </section>
     </main>
 
-    <!-- Bottom Navigation -->
+    <!-- Minimal Text Bottom Nav -->
     <nav class="bottom-nav" aria-label="主要導覽">
-      <button type="button" class="nav-btn active" data-tab="add" id="navAdd">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/>
-        </svg>
-        <span>記一筆</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="history" id="navHistory">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>
-        </svg>
-        <span>明細</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="stats" id="navStats">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>
-        </svg>
-        <span>統計</span>
-      </button>
+      <button type="button" class="nav-btn active" data-tab="add" id="navAdd">記帳</button>
+      <button type="button" class="nav-btn" data-tab="history" id="navHistory">明細</button>
+      <button type="button" class="nav-btn" data-tab="stats" id="navStats">統計</button>
     </nav>
 
-    <!-- Reusable Bottom Sheet Modal -->
+    <!-- Bottom Sheet Modal -->
     <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
       <div class="sheet-card" id="sheetCard" role="dialog" aria-modal="true">
         <div class="sheet-handle"></div>
@@ -1507,7 +1609,7 @@
       </div>
     </div>
 
-    <!-- Toast Notification -->
+    <!-- Toast -->
     <div class="toast" id="toastBox" role="status" aria-live="polite">
       <span id="toastMessage">已記錄</span>
       <button type="button" class="toast-undo" id="toastUndoBtn" style="display:none;">復原</button>
@@ -1521,26 +1623,25 @@
       const STORAGE_KEY = 'family_onehand_ledger_v2';
       const SETTINGS_KEY = 'family_onehand_settings_v2';
 
-      // Exact 10 expense categories + income aligned with 《家庭帳本》
+      // Pure text + Morandi color dots (Zero Emoji) aligned with 《家庭帳本》
       const EXPENSE_CATEGORIES = [
-        { id: 'food', name: '餐飲', color: '#f97316', notes: ['早餐', '午餐', '晚餐', '冰咖啡', '飲料', '宵夜', '買菜'], icon: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
-        { id: 'transport', name: '交通', color: '#3b82f6', notes: ['捷運', '公車', '加油', '停車', '計程車'], icon: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>' },
-        { id: 'daily', name: '日用品', color: '#14b8a6', notes: ['全聯', '衛生紙', '超商', '藥妝', '生活用品'], icon: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
-        { id: 'health', name: '醫療', color: '#ef4444', notes: ['掛號費', '中醫', '復健', '藥局', '保健品'], icon: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>' },
-        { id: 'childcare', name: '育兒', color: '#ec4899', notes: ['尿布', '奶粉', '童書', '玩具', '托育'], icon: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>' },
-        { id: 'travel', name: '旅遊', color: '#0ea5e9', notes: ['高鐵', '住宿', '門票', '伴手禮'], icon: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' },
-        { id: 'fun', name: '娛樂', color: '#eab308', notes: ['電影', '聚餐', '串流訂閱', '遊戲'], icon: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>' },
-        { id: 'pet', name: '寵物', color: '#a855f7', notes: ['飼料', '零食', '貓砂', '美容'], icon: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>' },
-        { id: 'tuition', name: '學費', color: '#2563eb', notes: ['學分費', '學費', '課程', '教科書'], icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>' },
-        { id: 'other', name: '其他', color: '#64748b', notes: ['服飾', '理髮', '水電費', '健身房', '定期定額'], icon: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>' }
+        { id: 'food', name: '餐飲', color: '#c26d48', notes: ['早餐', '午餐', '晚餐', '冰咖啡', '飲料', '宵夜', '買菜'] },
+        { id: 'transport', name: '交通', color: '#5e807f', notes: ['捷運', '公車', '加油', '停車', '計程車', '高鐵'] },
+        { id: 'daily', name: '日用品', color: '#6b8e6b', notes: ['全聯', '超商', '衛生紙', '藥妝', '生活用品'] },
+        { id: 'health', name: '醫療', color: '#b85c5c', notes: ['掛號費', '中醫', '復健', '藥局', '保健品'] },
+        { id: 'childcare', name: '育兒', color: '#c07a8a', notes: ['尿布', '奶粉', '童書', '玩具', '托育'] },
+        { id: 'travel', name: '旅遊', color: '#5b7fa6', notes: ['住宿', '高鐵', '門票', '伴手禮', '租車'] },
+        { id: 'fun', name: '娛樂', color: '#b89446', notes: ['電影', '聚餐', '串流訂閱', '遊戲', '展覽'] },
+        { id: 'pet', name: '寵物', color: '#8c6d9c', notes: ['飼料', '零食', '貓砂', '美容', '獸醫'] },
+        { id: 'tuition', name: '學費', color: '#546e8a', notes: ['學分費', '學費', '課程', '教科書'] },
+        { id: 'other', name: '其他', color: '#8a817c', notes: ['服飾', '理髮', '水電費', '健身房', '定期定額'] }
       ];
 
-      // Income items all export with 分類 = "收入"
       const INCOME_ITEMS = [
-        { id: 'salary', name: '薪水', color: '#059669', notes: ['薪水', '月薪', '兼職'], icon: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
-        { id: 'bonus', name: '獎金', color: '#0ea5e9', notes: ['績效獎金', '發票中獎', '回饋金'], icon: '<path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>' },
-        { id: 'invest', name: '投資', color: '#8b5cf6', notes: ['股息', 'ETF配息', '利息'], icon: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
-        { id: 'other_in', name: '其他收入', color: '#64748b', notes: ['代墊歸還', '二手出售', '退費'], icon: '<circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/>' }
+        { id: 'salary', name: '薪水', color: '#4d7c6f', notes: ['月薪', '兼職', '接案'] },
+        { id: 'bonus', name: '獎金', color: '#5b7fa6', notes: ['績效獎金', '發票中獎', '回饋金'] },
+        { id: 'invest', name: '投資', color: '#8c6d9c', notes: ['股息', 'ETF配息', '利息'] },
+        { id: 'other_in', name: '其他收入', color: '#8a817c', notes: ['代墊歸還', '二手出售', '退費'] }
       ];
 
       // State
@@ -1548,7 +1649,8 @@
       let transactions = [];
       let settings = {
         hand: 'right',
-        theme: 'light',
+        theme: 'light', // 'light' = Washi B, 'dark' = Obsidian A
+        sound: true,
         monthlyBudget: 20000,
         recorders: ['爸爸', '媽媽', '🏠 全家'],
         recorderIdx: 0
@@ -1557,21 +1659,33 @@
       let activeTab = 'add';
       let entryType = 'expense';
       let selectedCategoryId = 'food';
+      let selectedSubItem = '';
       let entryDate = getTodayStr();
       let expr = '';
       let lastAddedId = null;
+
+      // Flow: 'wheel' (Category ring -> stop = confirm & pop out outer sub-item ring) -> 'keypad'
+      let inputStage = 'wheel';
+      let subRingOpen = false;
+      let wheelAngle = 0;
+      let subWheelAngle = 0;
+      let wheelVelocity = 0;
+      let inertiaRing = 'cat'; // 'cat' | 'sub' 
+      let inertiaRaf = null;
+      let dragState = null;
+      let audioCtx = null;
 
       const now = new Date();
       let viewYear = now.getFullYear();
       let viewMonth = now.getMonth() + 1;
       let historyFilter = 'all';
       let historyQuery = '';
+      let historyViewMode = 'list';
+      let selectedCalDate = '';
       let toastTimer = null;
 
       // Helpers
-      function getTodayStr() {
-        return formatDateStr(new Date());
-      }
+      function getTodayStr() { return formatDateStr(new Date()); }
 
       function formatDateStr(d) {
         const y = d.getFullYear();
@@ -1589,7 +1703,7 @@
 
       function formatMoney(n) {
         const num = Number(n) || 0;
-        return 'NT$ ' + Math.round(num).toLocaleString('zh-TW');
+        return '$' + Math.round(num).toLocaleString('zh-TW');
       }
 
       function getCatList(type) {
@@ -1624,7 +1738,67 @@
           .replace(/"/g, '&quot;');
       }
 
-      // Storage with try/catch fallback
+      function normAngle(deg) {
+        let a = deg % 360;
+        if (a < 0) a += 360;
+        return a;
+      }
+
+      // Offline Mechanical Tick & Chime (Web Audio + Haptic Vibrate)
+      function ensureAudio() {
+        if (!settings.sound) return null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playMechanicalTick(isStrong) {
+        try { if (navigator.vibrate) navigator.vibrate(isStrong ? 11 : 6); } catch (e) {}
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(isStrong ? 1850 : 1400, t);
+          osc.frequency.exponentialRampToValueAtTime(isStrong ? 640 : 460, t + 0.015);
+          gain.gain.setValueAtTime(isStrong ? 0.07 : 0.04, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.017);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.019);
+        } catch (e) {}
+      }
+
+      function playConfirmChime() {
+        try { if (navigator.vibrate) navigator.vibrate([12, 26, 16]); } catch (e) {}
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime;
+          const freqs = [880, 1318.5];
+          for (let i = 0; i < freqs.length; i++) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freqs[i], t + i * 0.055);
+            gain.gain.setValueAtTime(0.055, t + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.13);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t + i * 0.055);
+            osc.stop(t + i * 0.055 + 0.14);
+          }
+        } catch (e) {}
+      }
+
+      // Storage
       function loadData() {
         try {
           const rawTx = window.localStorage.getItem(STORAGE_KEY);
@@ -1646,7 +1820,6 @@
         } catch (e) {
           storageAvailable = false;
         }
-        document.getElementById('storageStatusText').textContent = storageAvailable ? '離線本機 · 試算表相容' : '暫存模式（離線）';
       }
 
       function saveData() {
@@ -1656,11 +1829,9 @@
           window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
         } catch (e) {
           storageAvailable = false;
-          document.getElementById('storageStatusText').textContent = '暫存模式（離線）';
         }
       }
 
-      // Safe Arithmetic Evaluator (+ and - only)
       function evaluateExpr(str) {
         if (!str) return 0;
         const cleaned = str.replace(/[^0-9+\-]/g, '');
@@ -1675,7 +1846,7 @@
         return Math.max(0, total);
       }
 
-      // Toast
+      // Toast & Sheet
       function showToast(msg, undoCallback) {
         const box = document.getElementById('toastBox');
         const msgEl = document.getElementById('toastMessage');
@@ -1683,10 +1854,7 @@
         msgEl.textContent = msg;
         if (undoCallback) {
           undoBtn.style.display = 'inline-block';
-          undoBtn.onclick = function () {
-            undoCallback();
-            hideToast();
-          };
+          undoBtn.onclick = function () { undoCallback(); hideToast(); };
         } else {
           undoBtn.style.display = 'none';
           undoBtn.onclick = null;
@@ -1700,11 +1868,9 @@
         document.getElementById('toastBox').classList.remove('show');
       }
 
-      // Bottom Sheet Modal
       function openSheet(html) {
         const backdrop = document.getElementById('sheetBackdrop');
-        const content = document.getElementById('sheetContent');
-        content.innerHTML = html;
+        document.getElementById('sheetContent').innerHTML = html;
         backdrop.classList.add('open');
         backdrop.setAttribute('aria-hidden', 'false');
       }
@@ -1715,101 +1881,725 @@
         backdrop.setAttribute('aria-hidden', 'true');
       }
 
-      // Apply Theme & Hand Mode
       function applySettings() {
         document.documentElement.setAttribute('data-theme', settings.theme);
-        document.getElementById('themeIcon').textContent = settings.theme === 'dark' ? '☀️' : '🌙';
-        document.getElementById('handModeLabel').textContent = settings.hand === 'left' ? '左手' : '右手';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', settings.theme === 'dark' ? '#0b0f17' : '#f6f3ec');
+        document.getElementById('themeToggleBtn').textContent = settings.theme === 'dark' ? '日間' : '夜間';
+        document.getElementById('soundToggleBtn').textContent = settings.sound ? '音效' : '靜音';
+        document.getElementById('soundToggleBtn').classList.toggle('active', !!settings.sound);
+        document.getElementById('handToggleBtn').textContent = settings.hand === 'left' ? '左手' : '右手';
         document.getElementById('handToggleBtn').classList.toggle('active', settings.hand === 'left');
-        renderKeypad();
+        renderWheel();
+        renderInlineKeypad();
       }
 
-      // Render Keypad
-      function renderKeypad() {
-        const grid = document.getElementById('keypadGrid');
+      // ==================== STOP-TO-CONFIRM POP-OUT SEMICIRCLE WHEEL ====================
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = (angleDeg - 90) * Math.PI / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function describeWedge(cx, cy, rInner, rOuter, startAngle, endAngle) {
+        const p1 = polarToCartesian(cx, cy, rOuter, endAngle);
+        const p2 = polarToCartesian(cx, cy, rOuter, startAngle);
+        const p3 = polarToCartesian(cx, cy, rInner, startAngle);
+        const p4 = polarToCartesian(cx, cy, rInner, endAngle);
+        const largeArc = Math.abs(endAngle - startAngle) > 180 ? 1 : 0;
+        return [
+          'M', p1.x.toFixed(2), p1.y.toFixed(2),
+          'A', rOuter, rOuter, 0, largeArc, 0, p2.x.toFixed(2), p2.y.toFixed(2),
+          'L', p3.x.toFixed(2), p3.y.toFixed(2),
+          'A', rInner, rInner, 0, largeArc, 1, p4.x.toFixed(2), p4.y.toFixed(2),
+          'Z'
+        ].join(' ');
+      }
+
+      let builtEntryType = '';
+      let builtCatIdForSub = '';
+      let lastCatActiveIdx = -1;
+      let lastSubActiveIdx = -1;
+
+      function getActiveCategoryIndex() {
+        const list = getCatList(entryType);
+        const step = 360 / list.length;
+        const rel = normAngle(-wheelAngle);
+        return Math.round(rel / step) % list.length;
+      }
+
+      function getCurrentSubItems() {
+        const cat = getCategoryById(entryType, selectedCategoryId);
+        return cat.notes.concat(['自訂']);
+      }
+
+      function getActiveSubIndex() {
+        const subs = getCurrentSubItems();
+        const step = 360 / subs.length;
+        const rel = normAngle(-subWheelAngle);
+        return Math.round(rel / step) % subs.length;
+      }
+
+      function snapWheelToCategory(catId) {
+        const list = getCatList(entryType);
+        const idx = list.findIndex(function (x) { return x.id === catId; });
+        const step = 360 / list.length;
+        wheelAngle = -(idx >= 0 ? idx : 0) * step;
+      }
+
+      function snapSubWheelToName(name) {
+        const subs = getCurrentSubItems();
+        const idx = subs.indexOf(name);
+        const step = 360 / subs.length;
+        subWheelAngle = -(idx >= 0 ? idx : 0) * step;
+      }
+
+      const DWELL_MS = 1200;
+      let dwellRaf = null;
+      let dwellStartTime = 0;
+      let dwellRing = null;
+
+      function cancelDwell() {
+        if (dwellRaf) {
+          cancelAnimationFrame(dwellRaf);
+          dwellRaf = null;
+        }
+        dwellRing = null;
+        const arc = document.getElementById('dwellProgressArc');
+        if (arc) {
+          arc.setAttribute('opacity', '0');
+          arc.setAttribute('d', '');
+        }
+      }
+
+      function describeArcStroke(cx, cy, r, startAngle, endAngle) {
+        const p1 = polarToCartesian(cx, cy, r, startAngle);
+        const p2 = polarToCartesian(cx, cy, r, endAngle);
+        const largeArc = Math.abs(endAngle - startAngle) > 180 ? 1 : 0;
+        return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
+      }
+
+      function startDwell(ring, onConfirm) {
+        cancelDwell();
+        dwellRing = ring;
+        dwellStartTime = performance.now();
+        const isSub = ring === 'sub';
+        const count = isSub ? getCurrentSubItems().length : getCatList(entryType).length;
+        const halfSpan = (360 / count) / 2;
+        const rArc = isSub ? 193 : 131;
+
+        function tick(nowT) {
+          if (dwellRing !== ring) return;
+          const elapsed = nowT - dwellStartTime;
+          const pct = Math.min(1, elapsed / DWELL_MS);
+          const arc = document.getElementById('dwellProgressArc');
+          if (arc) {
+            const curEnd = -halfSpan + (halfSpan * 2) * pct;
+            arc.setAttribute('d', describeArcStroke(190, 198, rArc, -halfSpan, curEnd));
+            arc.setAttribute('opacity', '0.95');
+          }
+          if (pct >= 1) {
+            cancelDwell();
+            if (onConfirm) onConfirm();
+            return;
+          }
+          dwellRaf = requestAnimationFrame(tick);
+        }
+        dwellRaf = requestAnimationFrame(tick);
+      }
+
+      function stopInertia() {
+        if (inertiaRaf) {
+          cancelAnimationFrame(inertiaRaf);
+          inertiaRaf = null;
+        }
+      }
+
+      // Build static SVG structure ONCE per entryType / category change (NEVER during drag!)
+      function buildWheelDom(forceRebuild) {
+        const svg = document.getElementById('wheelSvg');
+        const cx = 190, cy = 198;
+        const rIn = 48, rCatOut = 130, rSubIn = 136, rSubOut = 192;
+
+        if (!forceRebuild && builtEntryType === entryType && svg.querySelector('#catRingGroup')) {
+          if (builtCatIdForSub !== selectedCategoryId) {
+            rebuildSubRingDom();
+          }
+          return;
+        }
+
+        builtEntryType = entryType;
+        const list = getCatList(entryType);
+        const step = 360 / list.length;
+
+        let catHtml = '';
+        for (let i = 0; i < list.length; i++) {
+          const it = list[i];
+          const centerA = i * step;
+          const dPath = describeWedge(cx, cy, rIn, rCatOut, centerA - step / 2, centerA + step / 2);
+          const pos = polarToCartesian(cx, cy, (rIn + rCatOut) / 2 + 2, centerA);
+          const fs = it.name.length >= 4 ? '11' : (it.name.length === 3 ? '12' : '13');
+          catHtml += '<g class="wheel-sector' + (i % 2 === 1 ? ' alt' : '') + '" data-cat-idx="' + i + '" style="cursor:pointer;">' +
+            '<path d="' + dPath + '" />' +
+            '<circle cx="' + pos.x.toFixed(1) + '" cy="' + (pos.y - 10).toFixed(1) + '" r="3" fill="' + it.color + '" />' +
+            '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y + 6).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(it.name) + '</text>' +
+          '</g>';
+        }
+
+        svg.innerHTML =
+          '<defs>' +
+            '<clipPath id="innerCatClip"><path d="' + describeWedge(cx, cy, rIn, rCatOut + 1, -90, 90) + '" /></clipPath>' +
+            '<clipPath id="outerSubClip"><path d="' + describeWedge(cx, cy, rSubIn, rSubOut + 1, -90, 90) + '" /></clipPath>' +
+          '</defs>' +
+          '<g id="outerRingShell" class="outer-ring-shell">' +
+            '<path d="' + describeWedge(cx, cy, rSubIn, rSubOut + 1.5, -90, 90) + '" fill="var(--wheel-bg)" stroke="var(--wheel-stroke)" stroke-width="1.3" />' +
+            '<g clip-path="url(#outerSubClip)"><g id="subRingGroup"></g></g>' +
+            '<polygon points="190,' + (cy - rSubOut + 2) + ' 185,' + (cy - rSubOut - 5) + ' 195,' + (cy - rSubOut - 5) + '" fill="var(--primary)" />' +
+          '</g>' +
+          '<path d="' + describeWedge(cx, cy, rIn, rCatOut + 2, -90, 90) + '" fill="var(--wheel-bg)" stroke="var(--wheel-stroke)" stroke-width="1.3" />' +
+          '<g clip-path="url(#innerCatClip)"><g id="catRingGroup">' + catHtml + '</g></g>' +
+          '<path id="dwellProgressArc" d="" fill="none" stroke="var(--primary)" stroke-width="3.2" stroke-linecap="round" opacity="0" />' +
+          '<polygon points="190,' + (cy - rCatOut + 3) + ' 185,' + (cy - rCatOut - 6) + ' 195,' + (cy - rCatOut - 6) + '" fill="var(--primary)" />' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rIn - 2) + '" fill="var(--bg)" stroke="var(--wheel-stroke)" stroke-width="1.2" />';
+
+        lastCatActiveIdx = -1;
+        rebuildSubRingDom();
+      }
+
+      function rebuildSubRingDom() {
+        const subGroup = document.getElementById('subRingGroup');
+        if (!subGroup) return;
+        builtCatIdForSub = selectedCategoryId;
+        const cx = 190, cy = 198, rSubIn = 136, rSubOut = 192;
+        const subs = getCurrentSubItems();
+        const subStep = 360 / subs.length;
+
+        let subHtml = '';
+        for (let j = 0; j < subs.length; j++) {
+          const label = subs[j];
+          const centerA = j * subStep;
+          const dPath = describeWedge(cx, cy, rSubIn, rSubOut, centerA - subStep / 2, centerA + subStep / 2);
+          const pos = polarToCartesian(cx, cy, (rSubIn + rSubOut) / 2, centerA);
+          const fs = label.length >= 4 ? '10.5' : (label.length === 3 ? '11.5' : '12.5');
+          subHtml += '<g class="wheel-sector sub-sector' + (j % 2 === 1 ? ' alt' : '') + (label === '自訂' ? ' is-custom' : '') + '" data-sub-idx="' + j + '" style="cursor:pointer;">' +
+            '<path d="' + dPath + '" />' +
+            '<text x="' + pos.x.toFixed(1) + '" y="' + pos.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '">' + escapeHtml(label) + '</text>' +
+          '</g>';
+        }
+        subGroup.innerHTML = subHtml;
+        lastSubActiveIdx = -1;
+      }
+
+      // Ultra-fast 60fps transform-only update (ZERO innerHTML rebuild!)
+      function updateWheelVisuals() {
+        const catGroup = document.getElementById('catRingGroup');
+        const subGroup = document.getElementById('subRingGroup');
+        const outerShell = document.getElementById('outerRingShell');
+        if (!catGroup) return;
+
+        catGroup.setAttribute('transform', 'rotate(' + wheelAngle.toFixed(2) + ' 190 198)');
+        const activeCat = getActiveCategoryIndex();
+        if (activeCat !== lastCatActiveIdx) {
+          const nodes = catGroup.children;
+          if (lastCatActiveIdx >= 0 && nodes[lastCatActiveIdx]) nodes[lastCatActiveIdx].classList.remove('active');
+          if (nodes[activeCat]) nodes[activeCat].classList.add('active');
+          lastCatActiveIdx = activeCat;
+        }
+
+        if (outerShell) outerShell.classList.toggle('open', subRingOpen);
+
+        if (subGroup && subRingOpen) {
+          if (builtCatIdForSub !== selectedCategoryId) rebuildSubRingDom();
+          subGroup.setAttribute('transform', 'rotate(' + subWheelAngle.toFixed(2) + ' 190 198)');
+          const activeSub = getActiveSubIndex();
+          if (activeSub !== lastSubActiveIdx) {
+            const sNodes = subGroup.children;
+            if (lastSubActiveIdx >= 0 && sNodes[lastSubActiveIdx]) sNodes[lastSubActiveIdx].classList.remove('active');
+            if (sNodes[activeSub]) sNodes[activeSub].classList.add('active');
+            lastSubActiveIdx = activeSub;
+          }
+        }
+
+        const currentCat = getCategoryById(entryType, selectedCategoryId);
+        const hintEl = document.getElementById('wheelStepHint');
+        if (hintEl) {
+          hintEl.textContent = subRingOpen
+            ? ('已確認「' + currentCat.name + '」· 繼續滑動或停頓 1.2 秒選定細項')
+            : '按住滑動選種類，停頓 1.2 秒自動彈出外環細項（免抬手）';
+        }
+      }
+
+      function renderWheel() {
+        if (inputStage === 'keypad') return;
+        buildWheelDom(false);
+        updateWheelVisuals();
+      }
+
+      function syncCategoryFromWheel(withTick) {
+        const list = getCatList(entryType);
+        const item = list[getActiveCategoryIndex()];
+        if (item && item.id !== selectedCategoryId) {
+          selectedCategoryId = item.id;
+          selectedSubItem = '';
+          subWheelAngle = 0;
+          if (withTick) playMechanicalTick(false);
+          renderTopFields();
+        }
+      }
+
+      function syncSubItemFromWheel(withTick) {
+        const subs = getCurrentSubItems();
+        const name = subs[getActiveSubIndex()];
+        const nextVal = name === '自訂' ? '' : (name || '');
+        if (nextVal !== selectedSubItem) {
+          selectedSubItem = nextVal;
+          if (withTick) playMechanicalTick(false);
+          renderTopFields();
+        }
+      }
+
+      function confirmCategoryAndPopSubRing() {
+        subRingOpen = true;
+        rebuildSubRingDom();
+        const subs = getCurrentSubItems();
+        if (!selectedSubItem && subs.length > 0 && subs[0] !== '自訂') {
+          selectedSubItem = subs[0];
+        }
+        snapSubWheelToName(selectedSubItem || subs[0]);
+        playMechanicalTick(true);
+        document.getElementById('categoryFieldBtn').classList.remove('active');
+        document.getElementById('subitemFieldBtn').classList.add('active');
+        renderTopFields();
+        updateWheelVisuals();
+      }
+
+      function confirmSubItemAndOpenKeypad(chosenName) {
+        playMechanicalTick(true);
+        if (chosenName === '自訂') {
+          openCustomSubItemSheet();
+        } else {
+          selectedSubItem = chosenName;
+          renderTopFields();
+          setInputStage('keypad');
+        }
+      }
+
+      // Smooth spring animation to a target angle (used for crisp direct taps!)
+      function animateWheelTo(ring, targetAngle, onDone) {
+        stopInertia();
+        let lastT = performance.now();
+        function frame(nowT) {
+          const dt = Math.min(32, Math.max(4, nowT - lastT));
+          lastT = nowT;
+          const cur = ring === 'sub' ? subWheelAngle : wheelAngle;
+          let diff = targetAngle - cur;
+          while (diff > 180) diff -= 360;
+          while (diff < -180) diff += 360;
+
+          if (Math.abs(diff) < 0.45) {
+            if (ring === 'sub') { subWheelAngle = targetAngle; syncSubItemFromWheel(false); }
+            else { wheelAngle = targetAngle; syncCategoryFromWheel(false); }
+            updateWheelVisuals();
+            inertiaRaf = null;
+            if (onDone) onDone();
+            return;
+          }
+          const stepMove = diff * (1 - Math.pow(0.74, dt / 16));
+          if (ring === 'sub') { subWheelAngle += stepMove; syncSubItemFromWheel(false); }
+          else { wheelAngle += stepMove; syncCategoryFromWheel(false); }
+          updateWheelVisuals();
+          inertiaRaf = requestAnimationFrame(frame);
+        }
+        inertiaRaf = requestAnimationFrame(frame);
+      }
+
+      // Frame-rate-independent viscous deceleration + crisp magnetic detent snap!
+      function startInertia(ring, velDegPerMs) {
+        stopInertia();
+        inertiaRing = ring || 'cat';
+        // Clamp velocity so flicks feel brisk & controlled, never chaotic
+        wheelVelocity = Math.max(-1.6, Math.min(1.6, velDegPerMs || 0));
+        let lastT = performance.now();
+
+        function stepFrame(nowT) {
+          const dt = Math.min(32, Math.max(4, nowT - lastT));
+          lastT = nowT;
+          const isSub = inertiaRing === 'sub';
+          const count = isSub ? getCurrentSubItems().length : getCatList(entryType).length;
+          const step = 360 / count;
+          const curA = isSub ? subWheelAngle : wheelAngle;
+
+          // Once velocity drops below crisp threshold, immediately spring-snap to nearest detent
+          if (Math.abs(wheelVelocity) < 0.045) {
+            wheelVelocity = 0;
+            const target = Math.round(curA / step) * step;
+            animateWheelTo(inertiaRing, target, function () {
+              if (isSub) {
+                startDwell('sub', function () {
+                  const chosen = getCurrentSubItems()[getActiveSubIndex()];
+                  confirmSubItemAndOpenKeypad(chosen);
+                });
+              } else {
+                startDwell('cat', function () {
+                  confirmCategoryAndPopSubRing();
+                });
+              }
+            });
+            return;
+          }
+
+          const delta = wheelVelocity * dt;
+          // Smooth exponential friction (~0.91 per 16ms frame -> brisk, decisive stop!)
+          wheelVelocity *= Math.pow(0.91, dt / 16);
+
+          if (isSub) {
+            subWheelAngle += delta;
+            syncSubItemFromWheel(true);
+          } else {
+            wheelAngle += delta;
+            syncCategoryFromWheel(true);
+          }
+          updateWheelVisuals();
+          inertiaRaf = requestAnimationFrame(stepFrame);
+        }
+        inertiaRaf = requestAnimationFrame(stepFrame);
+      }
+
+      function setInputStage(stage, openSub) {
+        stopInertia();
+        cancelDwell();
+        inputStage = stage;
+        const ws = document.getElementById('wheelStage');
+        const ks = document.getElementById('inlineKeypadStage');
+
+        if (stage === 'keypad') {
+          ws.style.display = 'none';
+          ks.classList.add('active');
+          document.getElementById('categoryFieldBtn').classList.remove('active');
+          document.getElementById('subitemFieldBtn').classList.remove('active');
+          renderInlineKeypad();
+        } else {
+          ws.style.display = 'flex';
+          ks.classList.remove('active');
+          if (typeof openSub === 'boolean') subRingOpen = openSub;
+          snapWheelToCategory(selectedCategoryId);
+          buildWheelDom(false);
+          if (subRingOpen) {
+            rebuildSubRingDom();
+            const subs = getCurrentSubItems();
+            snapSubWheelToName(selectedSubItem || subs[0]);
+          }
+          document.getElementById('categoryFieldBtn').classList.toggle('active', !subRingOpen);
+          document.getElementById('subitemFieldBtn').classList.toggle('active', subRingOpen);
+          renderTopFields();
+          updateWheelVisuals();
+        }
+      }
+
+      function openCustomSubItemSheet() {
+        const cat = getCategoryById(entryType, selectedCategoryId);
+        openSheet(
+          '<h3 class="sheet-title"><span>自訂「' + escapeHtml(cat.name) + '」細項</span><button type="button" class="link-btn" id="closeSubSheet">取消</button></h3>' +
+          '<div class="form-field"><label>細項名稱</label><input type="text" id="customSubInput" value="' + escapeHtml(selectedSubItem) + '" placeholder="輸入品項名稱，例如：拉麵、咖啡..." maxlength="30" /></div>' +
+          '<button type="button" class="btn-primary" id="applyCustomSubBtn">確認並輸入金額</button>'
+        );
+        const inp = document.getElementById('customSubInput');
+        if (inp) setTimeout(function () { inp.focus(); }, 60);
+        document.getElementById('closeSubSheet').addEventListener('click', closeSheet);
+        document.getElementById('applyCustomSubBtn').addEventListener('click', function () {
+          selectedSubItem = (inp.value || '').trim() || cat.name;
+          closeSheet();
+          renderTopFields();
+          setInputStage('keypad');
+        });
+      }
+
+      function setupWheelPointerEvents() {
+        const svg = document.getElementById('wheelSvg');
+
+        function getPolar(clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return { r: 0, angle: 0 };
+          // Direct scale mapping (immune to SVG CTM & CSS transform quirks!)
+          const scaleX = 380 / rect.width;
+          const scaleY = 202 / rect.height;
+          const px = (clientX - rect.left) * scaleX;
+          const py = (clientY - rect.top) * scaleY;
+          const dx = px - 190;
+          const dy = py - 198;
+          let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+          if (angle > 180) angle -= 360;
+          return { r: Math.hypot(dx, dy), angle: angle };
+        }
+
+        function computeVelocity(samples) {
+          if (samples.length < 2) return 0;
+          const first = samples[0];
+          const last = samples[samples.length - 1];
+          const dt = last.t - first.t;
+          if (dt < 8) return 0;
+          return (last.cumDelta - first.cumDelta) / dt; // deg per ms
+        }
+
+        svg.addEventListener('pointerdown', function (e) {
+          stopInertia();
+          ensureAudio();
+          const pol = getPolar(e.clientX, e.clientY);
+          if (pol.r < 46) return;
+
+          const subEl = e.target && e.target.closest ? e.target.closest('[data-sub-idx]') : null;
+          const catEl = e.target && e.target.closest ? e.target.closest('[data-cat-idx]') : null;
+
+          let ring = null;
+          let tappedIdx = -1;
+          if (subRingOpen && (subEl || (pol.r >= 133 && pol.r <= 202))) {
+            ring = 'sub';
+            if (subEl) tappedIdx = parseInt(subEl.getAttribute('data-sub-idx'), 10);
+          } else if (catEl || (pol.r >= 46 && pol.r < 133)) {
+            ring = 'cat';
+            if (catEl) tappedIdx = parseInt(catEl.getAttribute('data-cat-idx'), 10);
+          }
+          if (!ring) return;
+
+          cancelDwell();
+          const nowT = performance.now();
+          dragState = {
+            pointerId: e.pointerId,
+            ring: ring,
+            tappedIdx: tappedIdx,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastAngle: pol.angle,
+            cumDelta: 0,
+            samples: [{ t: nowT, cumDelta: 0 }],
+            moved: false,
+            slidToOuter: false,
+            lastX: e.clientX,
+            lastY: e.clientY
+          };
+          try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+
+          // Start 2-second hold-still dwell right away (finger stays down — zero lift needed!)
+          armHoldDwell();
+        });
+
+        function armHoldDwell() {
+          if (!dragState) return;
+          const activeRing = dragState.ring;
+          if (activeRing === 'cat') {
+            startDwell('cat', function () {
+              if (!dragState || dragState.ring !== 'cat') return;
+              // Snap category cleanly & pop out outer sub-item wheel WHILE FINGER IS STILL DOWN!
+              const list = getCatList(entryType);
+              const step = 360 / list.length;
+              wheelAngle = Math.round(wheelAngle / step) * step;
+              syncCategoryFromWheel(false);
+              confirmCategoryAndPopSubRing();
+              // Seamlessly hand active drag control over to the outer sub-item wheel (no finger lift!)
+              dragState.ring = 'sub';
+              dragState.moved = true;
+              dragState.slidToOuter = true;
+              dragState.cumDelta = 0;
+              dragState.samples = [{ t: performance.now(), cumDelta: 0 }];
+              armHoldDwell();
+            });
+          } else if (activeRing === 'sub') {
+            startDwell('sub', function () {
+              if (!dragState || dragState.ring !== 'sub') return;
+              const subs = getCurrentSubItems();
+              const step = 360 / subs.length;
+              subWheelAngle = Math.round(subWheelAngle / step) * step;
+              syncSubItemFromWheel(false);
+              const chosen = subs[getActiveSubIndex()];
+              dragState = null;
+              confirmSubItemAndOpenKeypad(chosen);
+            });
+          }
+        }
+
+        svg.addEventListener('pointermove', function (e) {
+          if (!dragState || e.pointerId !== dragState.pointerId) return;
+          const pol = getPolar(e.clientX, e.clientY);
+          const nowT = performance.now();
+
+          if (!dragState.moved && Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 5) {
+            dragState.moved = true;
+            if (dragState.ring === 'cat' && subRingOpen && pol.r < 133) {
+              subRingOpen = false;
+              document.getElementById('categoryFieldBtn').classList.add('active');
+              document.getElementById('subitemFieldBtn').classList.remove('active');
+            }
+          }
+          if (!dragState.moved) return;
+
+          // Seamless continuous gesture: if dragging inner ring and sliding outward past r=136 -> pop out outer ring & switch control to outer ring immediately!
+          if (dragState.ring === 'cat' && pol.r >= 136) {
+            // Snap category cleanly & transition thumb directly onto outer sub-item ring!
+            const list = getCatList(entryType);
+            const step = 360 / list.length;
+            wheelAngle = Math.round(wheelAngle / step) * step;
+            syncCategoryFromWheel(false);
+            subRingOpen = true;
+            rebuildSubRingDom();
+            const subs = getCurrentSubItems();
+            if (!selectedSubItem && subs.length > 0 && subs[0] !== '自訂') selectedSubItem = subs[0];
+            snapSubWheelToName(selectedSubItem || subs[0]);
+            playMechanicalTick(true);
+            document.getElementById('categoryFieldBtn').classList.remove('active');
+            document.getElementById('subitemFieldBtn').classList.add('active');
+            dragState.ring = 'sub';
+            dragState.slidToOuter = true;
+            dragState.lastAngle = pol.angle;
+            dragState.cumDelta = 0;
+            dragState.samples = [{ t: nowT, cumDelta: 0 }];
+            renderTopFields();
+            updateWheelVisuals();
+            return;
+          }
+
+          let delta = pol.angle - dragState.lastAngle;
+          if (delta > 180) delta -= 360;
+          if (delta < -180) delta += 360;
+          dragState.lastAngle = pol.angle;
+          dragState.cumDelta += delta;
+
+          dragState.samples.push({ t: nowT, cumDelta: dragState.cumDelta });
+          while (dragState.samples.length > 2 && (nowT - dragState.samples[0].t) > 80) {
+            dragState.samples.shift();
+          }
+
+          if (dragState.ring === 'sub') {
+            subWheelAngle += delta;
+            syncSubItemFromWheel(true);
+          } else {
+            wheelAngle += delta;
+            syncCategoryFromWheel(true);
+          }
+          // If finger moved noticeably, restart the 2-second dwell countdown
+          if (Math.hypot(e.clientX - dragState.lastX, e.clientY - dragState.lastY) > 3.5) {
+            dragState.lastX = e.clientX;
+            dragState.lastY = e.clientY;
+            armHoldDwell();
+          }
+          updateWheelVisuals();
+        });
+
+        function finishDrag(e) {
+          if (!dragState || e.pointerId !== dragState.pointerId) return;
+          const st = dragState;
+          const pol = getPolar(e.clientX, e.clientY);
+          dragState = null;
+
+          if (!st.moved) {
+            if (st.ring === 'sub') {
+              const subs = getCurrentSubItems();
+              let idx = st.tappedIdx;
+              if (idx < 0 || idx >= subs.length) {
+                const step = 360 / subs.length;
+                idx = Math.round(normAngle(pol.angle - subWheelAngle) / step) % subs.length;
+              }
+              const chosen = subs[idx];
+              if (chosen) {
+                const step = 360 / subs.length;
+                animateWheelTo('sub', -idx * step, function () {
+                  confirmSubItemAndOpenKeypad(chosen);
+                });
+              }
+            } else {
+              const list = getCatList(entryType);
+              let idx = st.tappedIdx;
+              if (idx < 0 || idx >= list.length) {
+                const step = 360 / list.length;
+                idx = Math.round(normAngle(pol.angle - wheelAngle) / step) % list.length;
+              }
+              const chosen = list[idx];
+              if (chosen) {
+                selectedCategoryId = chosen.id;
+                selectedSubItem = '';
+                const step = 360 / list.length;
+                animateWheelTo('cat', -idx * step, function () {
+                  confirmCategoryAndPopSubRing();
+                });
+              }
+            }
+            return;
+          }
+
+          const vel = computeVelocity(st.samples);
+          startInertia(st.ring, vel);
+        }
+
+        svg.addEventListener('pointerup', finishDrag);
+        svg.addEventListener('pointercancel', function () { dragState = null; cancelDwell(); });
+      }
+
+      // ==================== TOP FIELDS & INLINE KEYPAD ====================
+      function renderTopFields() {
+        const cat = getCategoryById(entryType, selectedCategoryId);
+        document.getElementById('fieldCatDot').style.background = cat.color;
+        document.getElementById('fieldCatName').textContent = cat.name;
+
+        const subEl = document.getElementById('fieldSubName');
+        if (selectedSubItem) {
+          subEl.textContent = selectedSubItem;
+          subEl.classList.remove('placeholder');
+        } else {
+          subEl.textContent = '請選細項';
+          subEl.classList.add('placeholder');
+        }
+      }
+
+      function renderInlineKeypad() {
+        const grid = document.getElementById('inlineKeypadGrid');
+        if (!grid) return;
+        const cat = getCategoryById(entryType, selectedCategoryId);
+        document.getElementById('kpSummaryLabel').textContent = cat.name + ' · ' + (selectedSubItem || cat.name);
+
         const isLeft = settings.hand === 'left';
         const hasOp = /[+\-]/.test(expr.slice(1));
-        const submitLabel = hasOp ? '= 記帳' : '記帳';
+        const saveLabel = hasOp ? '= 記帳' : '記帳';
 
         const rows = isLeft
           ? [
               { k: 'BS', label: '⌫', cls: 'op' }, { k: '7', label: '7' }, { k: '8', label: '8' }, { k: '9', label: '9' },
               { k: '+', label: '+', cls: 'op' }, { k: '4', label: '4' }, { k: '5', label: '5' }, { k: '6', label: '6' },
               { k: '-', label: '−', cls: 'op' }, { k: '1', label: '1' }, { k: '2', label: '2' }, { k: '3', label: '3' },
-              { k: 'SAVE', label: submitLabel, cls: 'submit' + (entryType === 'income' ? ' income-mode' : '') }, { k: 'C', label: 'C', cls: 'op' }, { k: '0', label: '0' }, { k: '00', label: '00' }
+              { k: 'SAVE', label: saveLabel, cls: 'submit' + (entryType === 'income' ? ' income-mode' : '') }, { k: 'C', label: 'C', cls: 'op' }, { k: '0', label: '0' }, { k: '00', label: '00' }
             ]
           : [
               { k: '7', label: '7' }, { k: '8', label: '8' }, { k: '9', label: '9' }, { k: 'BS', label: '⌫', cls: 'op' },
               { k: '4', label: '4' }, { k: '5', label: '5' }, { k: '6', label: '6' }, { k: '+', label: '+', cls: 'op' },
               { k: '1', label: '1' }, { k: '2', label: '2' }, { k: '3', label: '3' }, { k: '-', label: '−', cls: 'op' },
-              { k: 'C', label: 'C', cls: 'op' }, { k: '0', label: '0' }, { k: '00', label: '00' }, { k: 'SAVE', label: submitLabel, cls: 'submit' + (entryType === 'income' ? ' income-mode' : '') }
+              { k: 'C', label: 'C', cls: 'op' }, { k: '0', label: '0' }, { k: '00', label: '00' }, { k: 'SAVE', label: saveLabel, cls: 'submit' + (entryType === 'income' ? ' income-mode' : '') }
             ];
 
         grid.innerHTML = rows.map(function (b) {
-          return '<button type="button" class="key-btn ' + (b.cls || '') + '" data-key="' + b.k + '">' + b.label + '</button>';
+          return '<button type="button" class="kp-btn ' + (b.cls || '') + '" data-kp="' + b.k + '">' + b.label + '</button>';
         }).join('');
       }
 
-      // Render Categories & Quick Item Chips
-      function renderCategories() {
-        const list = getCatList(entryType);
-        if (!list.some(function (c) { return c.id === selectedCategoryId; })) {
-          selectedCategoryId = list[0].id;
-        }
-        const grid = document.getElementById('categoryGrid');
-        grid.className = 'category-grid' + (entryType === 'income' ? ' income-grid' : '');
-        grid.innerHTML = list.map(function (c) {
-          const isSel = c.id === selectedCategoryId;
-          return '<button type="button" class="cat-btn' + (isSel ? ' selected' : '') + '" data-cat="' + c.id + '">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="' + (isSel ? 'currentColor' : c.color) + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + c.icon + '</svg>' +
-            '<span>' + c.name + '</span>' +
-            '</button>';
-        }).join('');
-
-        const currentCat = getCategoryById(entryType, selectedCategoryId);
-        document.getElementById('selectedCatName').textContent = entryType === 'income' ? ('收入 · ' + currentCat.name) : currentCat.name;
-        document.getElementById('selectedCatDot').style.background = currentCat.color;
-
-        const itemVal = document.getElementById('itemInput').value.trim();
-        const quickRow = document.getElementById('quickNotesRow');
-        quickRow.innerHTML = currentCat.notes.map(function (n) {
-          return '<button type="button" class="quick-note-chip' + (itemVal === n ? ' selected' : '') + '" data-note="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
-        }).join('');
-      }
-
-      // Render Entry Display
       function renderEntryDisplay() {
-        const amountEl = document.getElementById('amountDisplay');
-        const exprEl = document.getElementById('exprPreview');
         const val = evaluateExpr(expr);
         const hasOp = /[+\-]/.test(expr.slice(1));
+        document.getElementById('exprPreview').textContent = hasOp ? expr.replace(/-/g, ' − ').replace(/\+/g, ' + ') : '';
+        const amtEl = document.getElementById('amountDisplay');
+        amtEl.textContent = Math.round(val).toLocaleString('zh-TW');
+        amtEl.className = 'amount-num' + (entryType === 'income' ? ' is-income' : '');
 
-        exprEl.textContent = hasOp ? expr.replace(/-/g, ' − ').replace(/\+/g, ' + ') : '';
-        amountEl.textContent = formatMoney(val);
-        amountEl.className = 'amount-value ' + (entryType === 'expense' ? 'is-expense' : 'is-income');
+        const typeBtn = document.getElementById('typeToggleBtn');
+        typeBtn.textContent = entryType === 'expense' ? '支出' : '收入';
+        typeBtn.className = 'meta-link ' + (entryType === 'expense' ? 'type-expense' : 'type-income');
 
-        document.getElementById('typeExpenseBtn').className = 'seg-btn' + (entryType === 'expense' ? ' active-expense' : '');
-        document.getElementById('typeIncomeBtn').className = 'seg-btn' + (entryType === 'income' ? ' active-income' : '');
-
-        // Date label
         const today = getTodayStr();
-        const yest = new Date();
-        yest.setDate(yest.getDate() - 1);
+        const yest = new Date(); yest.setDate(yest.getDate() - 1);
         const yestStr = formatDateStr(yest);
-        let dLabel = entryDate.slice(5).replace('-', '/');
-        if (entryDate === today) dLabel = '今天';
-        else if (entryDate === yestStr) dLabel = '昨天';
-        document.getElementById('dateQuickLabel').textContent = dLabel;
+        const md = entryDate.slice(5).replace('-', '/');
+        document.getElementById('dateQuickBtn').textContent =
+          entryDate === today ? ('今天 ' + md) : (entryDate === yestStr ? ('昨天 ' + md) : md);
 
-        // Recorder label
-        const curRecorder = settings.recorders[settings.recorderIdx] || '爸爸';
-        document.getElementById('recorderLabel').textContent = curRecorder;
+        document.getElementById('recorderBtn').textContent = settings.recorders[settings.recorderIdx] || '爸爸';
 
-        // Top summary (excludes 學費 from monthly regular expense per #36)
         const curYm = today.slice(0, 7);
-        let todayExp = 0;
-        let monthExp = 0;
-        let unsyncedCount = 0;
+        let todayExp = 0, monthExp = 0, unsyncedCount = 0;
         for (let i = 0; i < transactions.length; i++) {
           const t = transactions[i];
           if (!t.synced) unsyncedCount++;
@@ -1824,26 +2614,21 @@
         const unsyncBtn = document.getElementById('unsyncedQuickBtn');
         if (unsyncedCount > 0) {
           unsyncBtn.style.display = 'inline-block';
-          unsyncBtn.textContent = '待匯出 ' + unsyncedCount + ' 筆';
+          unsyncBtn.textContent = '待匯出 ' + unsyncedCount;
         } else {
           unsyncBtn.style.display = 'none';
         }
-        renderKeypad();
+        renderTopFields();
+        renderInlineKeypad();
       }
 
       function handleKeyInput(key) {
-        if (key === 'C') {
-          expr = '';
-        } else if (key === 'BS') {
-          expr = expr.slice(0, -1);
-        } else if (key === '+' || key === '-') {
+        if (key === 'C') expr = '';
+        else if (key === 'BS') expr = expr.slice(0, -1);
+        else if (key === '+' || key === '-') {
           if (!expr) return;
           const last = expr.slice(-1);
-          if (last === '+' || last === '-') {
-            expr = expr.slice(0, -1) + key;
-          } else {
-            expr += key;
-          }
+          expr = (last === '+' || last === '-') ? (expr.slice(0, -1) + key) : (expr + key);
         } else if (key === 'SAVE') {
           commitTransaction();
           return;
@@ -1858,12 +2643,12 @@
       function commitTransaction() {
         const amount = evaluateExpr(expr);
         if (amount <= 0) {
-          showToast('請先輸入金額');
+          setInputStage('keypad');
+          showToast('請輸入大於 0 的金額');
           return;
         }
-        const itemInput = document.getElementById('itemInput');
         const cat = getCategoryById(entryType, selectedCategoryId);
-        const itemName = itemInput.value.trim() || cat.name;
+        const itemName = selectedSubItem || cat.name;
         const nowTs = Date.now();
         const id = 'offline_' + nowTs + '_' + Math.random().toString(36).slice(2, 6);
 
@@ -1890,14 +2675,14 @@
         saveData();
 
         expr = '';
-        itemInput.value = '';
+        selectedSubItem = '';
+        playConfirmChime();
+        setInputStage('wheel', false);
         renderEntryDisplay();
-        renderCategories();
         if (activeTab === 'history') renderHistory();
         if (activeTab === 'stats') renderStats();
 
-        const sheetCat = getSheetCategoryName(tx);
-        showToast('已記帳：' + sheetCat + ' · ' + tx.item + ' ' + formatMoney(tx.amount), function () {
+        showToast('已記帳：' + getSheetCategoryName(tx) + ' · ' + tx.item + ' ' + formatMoney(tx.amount), function () {
           transactions = transactions.filter(function (x) { return x.id !== lastAddedId; });
           saveData();
           renderEntryDisplay();
@@ -1907,47 +2692,90 @@
         });
       }
 
-      // ==================== HISTORY VIEW ====================
+      // ==================== HISTORY & CALENDAR VIEW ====================
       function getMonthTx(year, month) {
         const ym = year + '-' + String(month).padStart(2, '0');
-        return transactions.filter(function (t) {
-          return t.date && t.date.slice(0, 7) === ym;
-        });
+        return transactions.filter(function (t) { return t.date && t.date.slice(0, 7) === ym; });
+      }
+
+      function renderHistoryCalendar(monthList) {
+        const calWrap = document.getElementById('historyCalendarContainer');
+        if (historyViewMode !== 'calendar') {
+          calWrap.style.display = 'none';
+          return;
+        }
+        calWrap.style.display = 'block';
+
+        const dayExp = {}, dayInc = {};
+        for (let i = 0; i < monthList.length; i++) {
+          const t = monthList[i];
+          if (t.type === 'expense') dayExp[t.date] = (dayExp[t.date] || 0) + t.amount;
+          else dayInc[t.date] = (dayInc[t.date] || 0) + t.amount;
+        }
+
+        const firstDay = new Date(viewYear, viewMonth - 1, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+        const today = getTodayStr();
+        const ymPrefix = viewYear + '-' + String(viewMonth).padStart(2, '0') + '-';
+
+        let cellsHtml = '';
+        for (let b = 0; b < firstDay; b++) cellsHtml += '<div class="cal-cell empty"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = ymPrefix + String(d).padStart(2, '0');
+          const exp = dayExp[ds] || 0;
+          const inc = dayInc[ds] || 0;
+          const amtText = exp > 0 ? ('-' + (exp >= 10000 ? (Math.round(exp / 1000) + 'k') : exp)) : '';
+          cellsHtml += '<button type="button" class="cal-cell' + (ds === today ? ' today' : '') + (ds === selectedCalDate ? ' selected' : '') + '" data-cal-date="' + ds + '">' +
+            '<span class="cal-day-num">' + d + '</span>' +
+            (amtText ? '<span class="cal-day-amt">' + amtText + '</span>' : (inc > 0 ? '<span class="cal-day-inc"></span>' : '<span style="height:9px;"></span>')) +
+          '</button>';
+        }
+
+        const selBar = selectedCalDate
+          ? '<div class="cal-selected-bar"><span>已篩選：' + selectedCalDate + '</span><button type="button" class="link-btn" id="clearCalDateBtn">顯示整月</button></div>'
+          : '<div class="cal-selected-bar"><span>點擊日期篩選當天明細</span><span>數值為當日支出</span></div>';
+
+        calWrap.innerHTML = '<div class="cal-panel">' +
+          '<div class="cal-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>' +
+          '<div class="cal-grid">' + cellsHtml + '</div>' + selBar + '</div>';
+
+        const clearBtn = document.getElementById('clearCalDateBtn');
+        if (clearBtn) clearBtn.addEventListener('click', function () { selectedCalDate = ''; renderHistory(); });
       }
 
       function renderHistory() {
         document.getElementById('histMonthLabel').textContent = viewYear + ' 年 ' + viewMonth + ' 月';
+        document.getElementById('histModeListBtn').classList.toggle('active', historyViewMode === 'list');
+        document.getElementById('histModeCalBtn').classList.toggle('active', historyViewMode === 'calendar');
         const container = document.getElementById('historyListContainer');
 
-        let list = getMonthTx(viewYear, viewMonth);
-        if (historyFilter === 'expense') {
-          list = list.filter(function (t) { return t.type === 'expense'; });
-        } else if (historyFilter === 'income') {
-          list = list.filter(function (t) { return t.type === 'income'; });
-        } else if (historyFilter === 'unsynced') {
-          list = list.filter(function (t) { return !t.synced; });
-        }
+        const baseMonthList = getMonthTx(viewYear, viewMonth);
+        if (selectedCalDate && selectedCalDate.slice(0, 7) !== (viewYear + '-' + String(viewMonth).padStart(2, '0'))) selectedCalDate = '';
+        renderHistoryCalendar(baseMonthList);
+
+        let list = baseMonthList.slice();
+        if (historyViewMode === 'calendar' && selectedCalDate) list = list.filter(function (t) { return t.date === selectedCalDate; });
+        if (historyFilter === 'expense') list = list.filter(function (t) { return t.type === 'expense'; });
+        else if (historyFilter === 'income') list = list.filter(function (t) { return t.type === 'income'; });
+        else if (historyFilter === 'unsynced') list = list.filter(function (t) { return !t.synced; });
 
         if (historyQuery) {
           const q = historyQuery.toLowerCase();
           list = list.filter(function (t) {
-            const sheetCat = getSheetCategoryName(t).toLowerCase();
             return (t.item || '').toLowerCase().indexOf(q) !== -1 ||
               (t.note || '').toLowerCase().indexOf(q) !== -1 ||
-              sheetCat.indexOf(q) !== -1 ||
+              getSheetCategoryName(t).toLowerCase().indexOf(q) !== -1 ||
               (t.recorder || '').toLowerCase().indexOf(q) !== -1;
           });
         }
 
         if (list.length === 0) {
-          const hasAnyData = transactions.length > 0;
-          container.innerHTML = '<div class="empty-state">' +
-            '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text-subtle);"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>' +
-            '<p>' + (hasAnyData ? '本月或此篩選條件下尚無記錄。' : '目前尚無本機資料。<br>你可以直接單手記一筆，或到「統計」頁匯入《家庭帳本》CSV。') + '</p>' +
-            (!hasAnyData ? '<button type="button" class="btn-primary" id="emptyLoadSampleBtn">載入範例資料體驗</button>' : '') +
-            '</div>';
-          const sampleBtn = document.getElementById('emptyLoadSampleBtn');
-          if (sampleBtn) sampleBtn.addEventListener('click', loadSampleData);
+          const hasAny = transactions.length > 0;
+          container.innerHTML = '<div class="empty-state"><p>' +
+            (hasAny ? '此條件下尚無記錄。' : '目前尚無本機資料，可直接用轉盤記帳或載入範例資料預覽。') + '</p>' +
+            (!hasAny ? '<button type="button" class="btn-primary" id="emptyLoadSampleBtn">載入範例資料</button>' : '') + '</div>';
+          const sb = document.getElementById('emptyLoadSampleBtn');
+          if (sb) sb.addEventListener('click', loadSampleData);
           return;
         }
 
@@ -1956,35 +2784,28 @@
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
 
-        const groups = {};
-        const dates = [];
+        const groups = {}, dates = [];
         for (let i = 0; i < list.length; i++) {
           const t = list[i];
-          if (!groups[t.date]) {
-            groups[t.date] = [];
-            dates.push(t.date);
-          }
+          if (!groups[t.date]) { groups[t.date] = []; dates.push(t.date); }
           groups[t.date].push(t);
         }
 
         const today = getTodayStr();
-        const yest = new Date();
-        yest.setDate(yest.getDate() - 1);
+        const yest = new Date(); yest.setDate(yest.getDate() - 1);
         const yestStr = formatDateStr(yest);
         const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
 
         container.innerHTML = dates.map(function (dStr) {
           const items = groups[dStr];
-          let dayExp = 0;
-          let dayInc = 0;
+          let dayExp = 0, dayInc = 0;
           for (let j = 0; j < items.length; j++) {
             if (items[j].type === 'expense') dayExp += items[j].amount;
             else dayInc += items[j].amount;
           }
-          const parts = dStr.split('-');
-          const dObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-          const wk = weekdays[dObj.getDay()];
-          let label = parts[1] + '/' + parts[2] + ' (週' + wk + ')';
+          const p = dStr.split('-');
+          const wk = weekdays[new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)).getDay()];
+          let label = p[1] + '/' + p[2] + ' (週' + wk + ')';
           if (dStr === today) label = '今天 · ' + label;
           else if (dStr === yestStr) label = '昨天 · ' + label;
 
@@ -1995,18 +2816,14 @@
           const rowsHtml = items.map(function (tx) {
             const cat = getCategoryById(tx.type, tx.categoryId);
             const sign = tx.type === 'expense' ? '-' : '+';
-            const badges = [];
-            badges.push('<span class="tx-tag">' + escapeHtml(tx.recorder || '爸爸') + '</span>');
+            const badges = ['<span class="tx-tag">' + escapeHtml(tx.recorder || '爸爸') + '</span>'];
             if (isTuitionTx(tx)) badges.push('<span class="tx-tag tuition">另計</span>');
             if (!tx.synced) badges.push('<span class="tx-tag unsynced">待匯出</span>');
-
             const subText = [getSheetCategoryName(tx), tx.note, tx.source].filter(Boolean).join(' · ');
 
             return '<button type="button" class="tx-item" data-tx-id="' + escapeHtml(tx.id) + '">' +
               '<div class="tx-left">' +
-                '<div class="tx-icon" style="background:' + cat.color + ';">' +
-                  '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + cat.icon + '</svg>' +
-                '</div>' +
+                '<span class="cat-dot" style="background:' + cat.color + ';width:9px;height:9px;"></span>' +
                 '<div class="tx-info">' +
                   '<div class="tx-title"><span>' + escapeHtml(tx.item || cat.name) + '</span>' + badges.join('') + '</div>' +
                   '<div class="tx-note">' + escapeHtml(subText) + '</div>' +
@@ -2016,73 +2833,50 @@
             '</button>';
           }).join('');
 
-          return '<div class="day-group">' +
-            '<div class="day-header"><span>' + label + '</span><span>' + subParts.join(' · ') + '</span></div>' +
-            rowsHtml +
-          '</div>';
+          return '<div class="day-group"><div class="day-header"><span>' + label + '</span><span>' + subParts.join(' · ') + '</span></div>' + rowsHtml + '</div>';
         }).join('');
       }
 
-      // Edit Transaction Bottom Sheet
       function openEditTxSheet(txId) {
         const tx = transactions.find(function (t) { return t.id === txId; });
         if (!tx) return;
-        const cats = getCatList(tx.type);
-        const catOptions = cats.map(function (c) {
+        const catOptions = getCatList(tx.type).map(function (c) {
           return '<option value="' + c.id + '"' + (c.id === tx.categoryId ? ' selected' : '') + '>' + c.name + '</option>';
         }).join('');
 
         openSheet(
           '<h3 class="sheet-title"><span>編輯記錄</span><button type="button" class="link-btn" id="closeSheetBtn">關閉</button></h3>' +
-          '<div class="form-field"><label>金額 (NT$)</label><input type="number" inputmode="numeric" id="editAmount" value="' + tx.amount + '" min="1" /></div>' +
-          '<div class="form-field"><label>分類</label><select id="editCategory">' + catOptions + '</select></div>' +
-          '<div class="form-field"><label>品項</label><input type="text" id="editItem" value="' + escapeHtml(tx.item) + '" maxlength="40" /></div>' +
+          '<div class="form-field"><label>金額</label><input type="number" inputmode="numeric" id="editAmount" value="' + tx.amount + '" min="1" /></div>' +
+          '<div class="form-field"><label>種類</label><select id="editCategory">' + catOptions + '</select></div>' +
+          '<div class="form-field"><label>細項</label><input type="text" id="editItem" value="' + escapeHtml(tx.item) + '" maxlength="40" /></div>' +
           '<div class="form-field"><label>消費日期</label><input type="date" id="editDate" value="' + tx.date + '" /></div>' +
           '<div class="form-field"><label>記錄人</label><input type="text" id="editRecorder" value="' + escapeHtml(tx.recorder) + '" maxlength="20" /></div>' +
           '<div class="form-field"><label>備註</label><input type="text" id="editNote" value="' + escapeHtml(tx.note) + '" maxlength="60" /></div>' +
-          '<div class="sheet-actions">' +
-            '<button type="button" class="btn-danger" id="deleteTxBtn">刪除此筆</button>' +
-            '<button type="button" class="btn-primary" id="saveTxBtn">儲存變更</button>' +
-          '</div>'
+          '<div class="sheet-actions"><button type="button" class="btn-danger" id="deleteTxBtn">刪除</button><button type="button" class="btn-primary" id="saveTxBtn">儲存</button></div>'
         );
 
         document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
         document.getElementById('deleteTxBtn').addEventListener('click', function () {
           transactions = transactions.filter(function (item) { return item.id !== txId; });
-          saveData();
-          closeSheet();
-          renderEntryDisplay();
-          renderHistory();
-          renderStats();
+          saveData(); closeSheet(); renderEntryDisplay(); renderHistory(); renderStats();
           showToast(tx.synced && syncConfigured()
             ? '只刪了手機上的；已同步的帳請在 LINE 或試算表刪除，不然下次同步會再出現'
             : '已刪除記錄');
         });
         document.getElementById('saveTxBtn').addEventListener('click', function () {
           const newAmt = parseInt(document.getElementById('editAmount').value, 10);
-          if (!newAmt || newAmt <= 0) {
-            showToast('請輸入大於 0 的金額');
-            return;
-          }
+          if (!newAmt || newAmt <= 0) { showToast('請輸入大於 0 的金額'); return; }
           tx.amount = newAmt;
           tx.categoryId = document.getElementById('editCategory').value;
           tx.item = document.getElementById('editItem').value.trim() || getCategoryById(tx.type, tx.categoryId).name;
           tx.date = document.getElementById('editDate').value || tx.date;
           tx.recorder = document.getElementById('editRecorder').value.trim() || '爸爸';
           tx.note = document.getElementById('editNote').value.trim();
-          if (tx.syncError) {
-            delete tx.syncError;
-            scheduleSync(1000);
-          }
-          saveData();
-          closeSheet();
-          renderEntryDisplay();
-          renderHistory();
-          renderStats();
-          showToast(tx.synced ? '已更新本機記錄；已同步的帳請在試算表或 LINE 修改' : '已更新記錄');
+          if (tx.syncError) { delete tx.syncError; scheduleSync(1000); }
+          saveData(); closeSheet(); renderEntryDisplay(); renderHistory(); renderStats();
+          showToast(tx.synced ? '已更新手機上的記錄；已同步的帳請在 LINE 或試算表修改' : '已更新記錄');
         });
       }
-
 
       // ==================== AUTO SYNC TO GOOGLE SHEET (Apps Script) ====================
       // 網址與同步密碼只存在這支手機（localStorage），不會放進網頁原始碼。
@@ -2128,6 +2922,8 @@
           if (manual) openSyncSettings();
           return;
         }
+        // 按「立即同步」時，固定支出清單也重新讀一次
+        if (manual && activeTab === 'stats') loadRecurring(true);
         if (syncing) return;
         if (!navigator.onLine) {
           if (manual) showToast('目前離線，連上網路後會自動同步');
@@ -2294,7 +3090,144 @@
           renderSyncStatus();
           showToast(syncConfigured() ? '已儲存，開始同步' : '已儲存');
           scheduleSync(300);
+          loadRecurring(true);
         });
+      }
+
+
+      // ==================== RECURRING (固定支出／固定收入) ====================
+      // 直接改試算表的「固定支出」工作表：需要連線，改完 LINE 的提醒與自動記帳馬上照新設定。
+      let recurringItems = null;
+      let recurringLoadedAt = 0;
+      let recurringBusy = false;
+
+      function recurringCycleText(it) {
+        if (it.every === 12) return '每年 ' + (it.next ? Number(it.next.slice(5, 7)) + '/' : '') + it.day;
+        return (it.every === 1 ? '每月' : '每 ' + it.every + ' 個月') + ' ' + it.day + ' 號';
+      }
+
+      function renderRecurring(msg) {
+        const box = document.getElementById('recurringSection');
+        const sub = document.getElementById('recurringSub');
+        if (!box) return;
+        if (msg) { sub.textContent = msg; }
+        if (!recurringItems) { box.innerHTML = ''; return; }
+        let monthly = 0;
+        recurringItems.forEach(function (it) {
+          if (it.category !== '收入' && it.amount) monthly += it.amount / Math.max(1, it.every);
+        });
+        if (!msg) sub.textContent = recurringItems.length ? ('共 ' + recurringItems.length + ' 項 · 固定支出平均每月 ' + formatMoney(monthly) + ' · 點一下修改') : '還沒有設定，按「新增」';
+        const sorted = recurringItems.slice().sort(function (a, b) { return String(a.next).localeCompare(String(b.next)); });
+        box.innerHTML = sorted.map(function (it) {
+          const isIncome = it.category === '收入';
+          const label = it.name + (it.owner ? '（' + it.owner + '）' : '');
+          const amt = it.amount ? formatMoney(it.amount) : '不固定';
+          return '<button type="button" class="rank-item" data-rec-row="' + it.row + '">' +
+            '<div class="rank-left"><div style="min-width:0;flex:1;"><div class="tx-title"><span>' + escapeHtml(label) + '</span>' +
+            '<span class="tx-tag">' + (isIncome ? '固定收入' : escapeHtml(it.category)) + '</span></div>' +
+            '<div class="rank-meta">' + escapeHtml(recurringCycleText(it) + ' · 下次 ' + (it.next ? it.next.slice(5).replace('-', '/') : '—')) + '</div></div></div>' +
+            '<span class="tx-amount ' + (isIncome ? 'income' : 'expense') + '">' + amt + '</span></button>';
+        }).join('');
+        const btns = box.querySelectorAll('[data-rec-row]');
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            const row = Number(this.getAttribute('data-rec-row'));
+            openRecurringSheet(recurringItems.find(function (x) { return x.row === row; }) || null);
+          });
+        }
+      }
+
+      function loadRecurring(force) {
+        if (!syncConfigured()) { renderRecurring('先到下方「同步設定」填網址和密碼，才能讀取固定支出'); return; }
+        if (!navigator.onLine) { renderRecurring('目前離線，連上網路後才能讀取和修改'); return; }
+        if (recurringBusy) return;
+        if (!force && recurringItems && Date.now() - recurringLoadedAt < 120000) { renderRecurring(); return; }
+        recurringBusy = true;
+        if (!recurringItems) renderRecurring('讀取中…');
+        postToSheet({ action: 'webRecurringList', token: settings.syncToken })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error((res && res.error) || '讀取失敗');
+            recurringItems = res.items || [];
+            recurringLoadedAt = Date.now();
+            renderRecurring();
+          })
+          .catch(function (err) { renderRecurring('讀取失敗：' + (err && err.message ? err.message : err)); })
+          .then(function () { recurringBusy = false; });
+      }
+
+      function openRecurringSheet(it) {
+        if (!syncConfigured() || !navigator.onLine) { showToast('需要連上網路並完成同步設定'); return; }
+        const isNew = !it;
+        const cur = it || { name: '', amount: null, category: '其他', day: new Date().getDate(), every: 1, next: '', owner: '' };
+        const cats = EXPENSE_CATEGORIES.map(function (c) { return c.name; }).concat(['收入']);
+        const catOptions = cats.map(function (c) {
+          return '<option value="' + c + '"' + (c === cur.category ? ' selected' : '') + '>' + (c === '收入' ? '收入（固定收入）' : c) + '</option>';
+        }).join('');
+        const everyOptions = [[1, '每月'], [2, '每 2 個月'], [3, '每 3 個月'], [6, '每半年'], [12, '每年']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (o[0] === cur.every ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('');
+        openSheet(
+          '<h3 class="sheet-title"><span>' + (isNew ? '新增固定項目' : '修改固定項目') + '</span><button type="button" class="link-btn" id="closeRecSheet">關閉</button></h3>' +
+          '<div class="form-field"><label>名稱</label><input type="text" id="recName" maxlength="40" value="' + escapeHtml(cur.name) + '" placeholder="例如 房租、水費、薪水" /></div>' +
+          '<div class="form-field"><label>金額（每期不同就留空，只提醒不自動記帳）</label><input type="number" inputmode="numeric" id="recAmount" min="1" value="' + (cur.amount || '') + '" placeholder="不固定" /></div>' +
+          '<div class="form-field"><label>分類</label><select id="recCategory">' + catOptions + '</select></div>' +
+          '<div class="action-grid">' +
+            '<div class="form-field"><label>週期</label><select id="recEvery">' + everyOptions + '</select></div>' +
+            '<div class="form-field"><label>扣款日（幾號）</label><input type="number" inputmode="numeric" id="recDay" min="1" max="31" value="' + cur.day + '" /></div>' +
+          '</div>' +
+          '<div class="form-field"><label>下次扣款日</label><input type="date" id="recNext" value="' + escapeHtml(cur.next || '') + '" /></div>' +
+          '<div class="form-field"><label>成員（留空＝全家共用）</label><input type="text" id="recOwner" maxlength="30" value="' + escapeHtml(cur.owner || '') + '" /></div>' +
+          '<div class="sheet-actions">' +
+            (isNew ? '<button type="button" class="btn-secondary" id="cancelRecBtn">取消</button>' : '<button type="button" class="btn-danger" id="deleteRecBtn">刪除</button>') +
+            '<button type="button" class="btn-primary" id="saveRecBtn">儲存</button>' +
+          '</div>'
+        );
+        document.getElementById('closeRecSheet').addEventListener('click', closeSheet);
+        if (isNew) document.getElementById('cancelRecBtn').addEventListener('click', closeSheet);
+        // 改了扣款日就把下次扣款日清空，交給試算表重算
+        document.getElementById('recDay').addEventListener('change', function () {
+          if (!isNew && Number(this.value) !== cur.day) document.getElementById('recNext').value = '';
+        });
+
+        function send(payload, okMsg) {
+          if (recurringBusy) return;
+          recurringBusy = true;
+          postToSheet(Object.assign({ token: settings.syncToken }, payload))
+            .then(function (res) {
+              if (!res || !res.ok) throw new Error((res && res.error) || '儲存失敗');
+              recurringItems = res.items || [];
+              recurringLoadedAt = Date.now();
+              closeSheet();
+              renderRecurring();
+              showToast(okMsg);
+            })
+            .catch(function (err) { showToast('❌ ' + (err && err.message ? err.message : err)); })
+            .then(function () { recurringBusy = false; });
+        }
+
+        document.getElementById('saveRecBtn').addEventListener('click', function () {
+          const amountRaw = document.getElementById('recAmount').value.trim();
+          const item = {
+            name: document.getElementById('recName').value.trim(),
+            amount: amountRaw === '' ? '' : Number(amountRaw),
+            category: document.getElementById('recCategory').value,
+            every: Number(document.getElementById('recEvery').value),
+            day: Number(document.getElementById('recDay').value),
+            next: document.getElementById('recNext').value,
+            owner: document.getElementById('recOwner').value.trim()
+          };
+          if (!item.name) { showToast('請填名稱'); return; }
+          send(isNew ? { action: 'webRecurringSave', item: item }
+            : { action: 'webRecurringSave', row: cur.row, originalName: cur.name, item: item },
+            isNew ? '已新增「' + item.name + '」' : '已更新「' + item.name + '」');
+        });
+        if (!isNew) {
+          let armed = false;
+          document.getElementById('deleteRecBtn').addEventListener('click', function () {
+            if (!armed) { armed = true; this.textContent = '再按一次確認刪除'; return; }
+            send({ action: 'webRecurringDelete', row: cur.row, name: cur.name }, '已刪除「' + cur.name + '」');
+          });
+        }
       }
 
       // ==================== STATS VIEW ====================
@@ -2304,29 +3237,22 @@
         const unsyncedCount = transactions.filter(function (t) { return !t.synced; }).length;
         document.getElementById('totalCountLabel').textContent = '共 ' + transactions.length + ' 筆（待匯出 ' + unsyncedCount + '）';
         document.getElementById('copyTsvBtn').textContent = unsyncedCount > 0
-          ? ('複製待同步 ' + unsyncedCount + ' 筆（直接貼回 Google 試算表）')
-          : '複製全部記錄（直接貼回 Google 試算表）';
+          ? ('複製待同步 ' + unsyncedCount + ' 筆（貼回 Google 試算表）')
+          : '複製全部記錄（貼回 Google 試算表）';
 
         const list = getMonthTx(viewYear, viewMonth);
-        let totalExp = 0;       // excludes 學費 (#36)
-        let dailyBudgetExp = 0; // excludes 學費 & 固定支出 (#24)
-        let tuitionExp = 0;
-        let totalInc = 0;
+        let totalExp = 0, dailyBudgetExp = 0, tuitionExp = 0, totalInc = 0;
         const catTotals = {};
-
         for (let i = 0; i < list.length; i++) {
           const t = list[i];
           if (t.type === 'expense') {
-            if (isTuitionTx(t)) {
-              tuitionExp += t.amount;
-            } else {
+            if (isTuitionTx(t)) tuitionExp += t.amount;
+            else {
               totalExp += t.amount;
               if (!isRecurringTx(t)) dailyBudgetExp += t.amount;
               catTotals[t.categoryId] = (catTotals[t.categoryId] || 0) + t.amount;
             }
-          } else {
-            totalInc += t.amount;
-          }
+          } else totalInc += t.amount;
         }
         const net = totalInc - totalExp;
 
@@ -2340,578 +3266,468 @@
         if (tuitionExp > 0) {
           tBanner.style.display = 'flex';
           document.getElementById('tuitionAmountText').textContent = formatMoney(tuitionExp);
-        } else {
-          tBanner.style.display = 'none';
-        }
+        } else tBanner.style.display = 'none';
 
-        // Budget bar (daily spending only)
         const budget = Math.max(1, Number(settings.monthlyBudget) || 20000);
         const rawPct = Math.round((dailyBudgetExp / budget) * 100);
-        const pct = Math.min(100, rawPct);
         const fill = document.getElementById('budgetBarFill');
-        fill.style.width = pct + '%';
+        fill.style.width = Math.min(100, rawPct) + '%';
         fill.className = 'budget-bar-fill' + (dailyBudgetExp > budget ? ' over' : (rawPct >= 80 ? ' warn' : ''));
         document.getElementById('budgetUsedLabel').textContent = '日常已用 ' + formatMoney(dailyBudgetExp) + ' (' + rawPct + '%)';
         document.getElementById('budgetLimitLabel').textContent = '預算 ' + formatMoney(budget);
 
-        // Daily average
         const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
         const isCurrentMonth = (viewYear === now.getFullYear() && viewMonth === (now.getMonth() + 1));
-        const divisor = isCurrentMonth ? Math.max(1, now.getDate()) : daysInMonth;
-        document.getElementById('avgDailyLabel').textContent = '日均 ' + formatMoney(totalExp / divisor);
+        document.getElementById('avgDailyLabel').textContent = '日均 ' + formatMoney(totalExp / (isCurrentMonth ? Math.max(1, now.getDate()) : daysInMonth)) + '（不含學費）';
 
-        // Donut chart (Pure Inline SVG)
+        // Interactive Donut
         const donutBox = document.getElementById('donutSection');
         const entries = Object.keys(catTotals).map(function (cid) {
           return { cat: getCategoryById('expense', cid), amount: catTotals[cid] };
         }).sort(function (a, b) { return b.amount - a.amount; });
 
         if (totalExp <= 0 || entries.length === 0) {
-          donutBox.innerHTML = '<div style="text-align:center;padding:14px 0;font-size:13px;color:var(--text-muted);">本月尚無日常支出資料</div>';
+          donutBox.innerHTML = '<div style="text-align:center;padding:12px 0;font-size:12.5px;color:var(--text-muted);">本月尚無日常支出</div>';
         } else {
-          const r = 46;
-          const circ = 2 * Math.PI * r;
+          const r = 44, circ = 2 * Math.PI * r;
           let offset = 0;
           const arcs = entries.map(function (e) {
-            const frac = e.amount / totalExp;
-            const dash = frac * circ;
-            const seg = '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="' + e.cat.color + '" stroke-width="18" stroke-dasharray="' + dash.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 64 64)" />';
+            const dash = (e.amount / totalExp) * circ;
+            const seg = '<circle data-drill-cat="' + e.cat.id + '" style="cursor:pointer;" cx="60" cy="60" r="' + r + '" fill="none" stroke="' + e.cat.color + '" stroke-width="16" stroke-dasharray="' + dash.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 60 60)" />';
             offset += dash;
             return seg;
           }).join('');
 
           const legendHtml = entries.slice(0, 6).map(function (e) {
             const p = Math.round((e.amount / totalExp) * 100);
-            return '<div class="legend-row">' +
+            return '<button type="button" class="legend-row" data-drill-cat="' + e.cat.id + '">' +
               '<span class="legend-name"><span class="cat-dot" style="background:' + e.cat.color + ';"></span>' + escapeHtml(e.cat.name) + '</span>' +
-              '<span class="legend-val">' + p + '% · ' + formatMoney(e.amount) + '</span>' +
-            '</div>';
+              '<span class="legend-val">' + p + '% · ' + formatMoney(e.amount) + ' ›</span></button>';
           }).join('');
 
-          donutBox.innerHTML = '<div class="donut-wrap">' +
-            '<div class="donut-svg-box">' +
-              '<svg viewBox="0 0 128 128" width="128" height="128">' +
-                '<circle cx="64" cy="64" r="' + r + '" fill="none" stroke="var(--surface-soft)" stroke-width="18" />' +
-                arcs +
-              '</svg>' +
-              '<div class="donut-center"><span class="donut-center-label">本月支出</span><span class="donut-center-val">' + formatMoney(totalExp) + '</span></div>' +
-            '</div>' +
-            '<div class="legend-list">' + legendHtml + '</div>' +
-          '</div>';
+          donutBox.innerHTML = '<div class="donut-wrap"><div class="donut-svg-box">' +
+            '<svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--surface-soft)" stroke-width="16" />' + arcs + '</svg>' +
+            '<div class="donut-center"><span class="donut-center-label">總支出</span><span class="donut-center-val">' + formatMoney(totalExp) + '</span></div></div>' +
+            '<div class="legend-list">' + legendHtml + '</div></div>';
         }
 
-        // 7-Day Bar Chart (Pure Inline SVG)
+        // Top 5 Ranking
+        const top5Box = document.getElementById('top5Section');
+        const top5 = list.filter(function (t) { return t.type === 'expense' && !isTuitionTx(t); })
+          .sort(function (a, b) { return b.amount - a.amount; }).slice(0, 5);
+        if (top5.length === 0) {
+          top5Box.innerHTML = '<div style="text-align:center;padding:10px 0;font-size:12.5px;color:var(--text-muted);">本月尚無支出排行</div>';
+        } else {
+          top5Box.innerHTML = '<div class="rank-list">' + top5.map(function (tx, idx) {
+            const cat = getCategoryById('expense', tx.categoryId);
+            return '<button type="button" class="rank-item" data-tx-id="' + escapeHtml(tx.id) + '">' +
+              '<div class="rank-left"><span class="rank-badge' + (idx === 0 ? ' top1' : '') + '">' + (idx + 1) + '</span>' +
+              '<div style="min-width:0;flex:1;"><div class="tx-title"><span class="cat-dot" style="background:' + cat.color + ';"></span><span>' + escapeHtml(tx.item || cat.name) + '</span></div>' +
+              '<div class="rank-meta">' + escapeHtml(tx.date.slice(5).replace('-', '/') + ' · ' + cat.name + ' · ' + (tx.recorder || '爸爸')) + '</div></div></div>' +
+              '<div class="tx-amount expense">-' + formatMoney(tx.amount) + '</div></button>';
+          }).join('') + '</div>';
+        }
+
+        // 6-Month Trend + MoM
+        const sixBox = document.getElementById('sixMonthChartSection');
+        const months = [];
+        for (let mOff = 5; mOff >= 0; mOff--) {
+          const d = new Date(viewYear, viewMonth - 1 - mOff, 1);
+          const mList = getMonthTx(d.getFullYear(), d.getMonth() + 1);
+          let mExp = 0, mInc = 0;
+          for (let j = 0; j < mList.length; j++) {
+            if (mList[j].type === 'expense') { if (!isTuitionTx(mList[j])) mExp += mList[j].amount; }
+            else mInc += mList[j].amount;
+          }
+          months.push({ label: (d.getMonth() + 1) + '月', exp: mExp, inc: mInc });
+        }
+
+        const prevExp = months[4] ? months[4].exp : 0;
+        const curExp = months[5] ? months[5].exp : 0;
+        const momEl = document.getElementById('momDeltaBadge');
+        if (prevExp > 0) {
+          const diffPct = Math.round(((curExp - prevExp) / prevExp) * 100);
+          momEl.textContent = '較上月 ' + (diffPct > 0 ? '+' : '') + diffPct + '%';
+          momEl.className = 'mom-pill ' + (diffPct > 0 ? 'up' : (diffPct < 0 ? 'down' : ''));
+        } else {
+          momEl.textContent = curExp > 0 ? '上月無資料' : '較上月 —';
+          momEl.className = 'mom-pill';
+        }
+
+        const maxVal = Math.max(1000, Math.max.apply(null, months.map(function (x) { return Math.max(x.exp, x.inc); })));
+        const fmtShort = function (v) { return v >= 10000 ? ((v / 1000).toFixed(0) + 'k') : String(v); };
+        const sixSvg = months.map(function (mo, idx) {
+          const baseX = 12 + idx * 52;
+          const hInc = mo.inc > 0 ? Math.max(4, Math.round((mo.inc / maxVal) * 74)) : 3;
+          const hExp = mo.exp > 0 ? Math.max(4, Math.round((mo.exp / maxVal) * 74)) : 3;
+          const yInc = 90 - hInc, yExp = 90 - hExp;
+          return '<g>' +
+            (mo.inc > 0 ? '<text x="' + (baseX + 8) + '" y="' + (yInc - 4) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--income)">' + fmtShort(mo.inc) + '</text>' : '') +
+            '<rect x="' + baseX + '" y="' + yInc + '" width="15" height="' + hInc + '" rx="4" fill="var(--income)" opacity="' + (mo.inc > 0 ? '0.85' : '0.2') + '" />' +
+            (mo.exp > 0 ? '<text x="' + (baseX + 25) + '" y="' + (yExp - 4) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--expense)">' + fmtShort(mo.exp) + '</text>' : '') +
+            '<rect x="' + (baseX + 17) + '" y="' + yExp + '" width="15" height="' + hExp + '" rx="4" fill="var(--expense)" opacity="' + (mo.exp > 0 ? '0.9' : '0.2') + '" />' +
+            '<text x="' + (baseX + 16) + '" y="108" text-anchor="middle" font-size="10.5" font-weight="' + (idx === 5 ? '800' : '600') + '" fill="' + (idx === 5 ? 'var(--text)' : 'var(--text-muted)') + '">' + mo.label + '</text></g>';
+        }).join('');
+        sixBox.innerHTML = '<svg viewBox="0 0 322 116" style="width:100%;height:auto;display:block;">' + sixSvg + '</svg>';
+
+        // 7-Day Trend
         const barBox = document.getElementById('barChartSection');
         const days = [];
         for (let k = 6; k >= 0; k--) {
-          const d = new Date();
-          d.setDate(d.getDate() - k);
+          const d = new Date(); d.setDate(d.getDate() - k);
           const ds = formatDateStr(d);
           let sum = 0;
           for (let j = 0; j < transactions.length; j++) {
-            const t = transactions[j];
-            if (t.type === 'expense' && !isTuitionTx(t) && t.date === ds) {
-              sum += t.amount;
-            }
+            if (transactions[j].type === 'expense' && !isTuitionTx(transactions[j]) && transactions[j].date === ds) sum += transactions[j].amount;
           }
           days.push({ label: ds.slice(8), sum: sum });
         }
         const maxDay = Math.max(100, Math.max.apply(null, days.map(function (x) { return x.sum; })));
         const barsSvg = days.map(function (d, idx) {
           const x = 14 + idx * 44;
-          const h = Math.max(4, Math.round((d.sum / maxDay) * 82));
-          const y = 94 - h;
-          const fillCol = idx === 6 ? 'var(--primary)' : 'var(--text-subtle)';
+          const h = Math.max(4, Math.round((d.sum / maxDay) * 80));
+          const y = 92 - h;
           return '<g>' +
             (d.sum > 0 ? '<text x="' + (x + 14) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)">' + d.sum + '</text>' : '') +
-            '<rect x="' + x + '" y="' + y + '" width="28" height="' + h + '" rx="6" fill="' + fillCol + '" opacity="' + (d.sum > 0 ? '0.92' : '0.25') + '" />' +
-            '<text x="' + (x + 14) + '" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">' + d.label + '日</text>' +
-          '</g>';
+            '<rect x="' + x + '" y="' + y + '" width="26" height="' + h + '" rx="5" fill="' + (idx === 6 ? 'var(--primary)' : 'var(--text-subtle)') + '" opacity="' + (d.sum > 0 ? '0.92' : '0.25') + '" />' +
+            '<text x="' + (x + 13) + '" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">' + d.label + '日</text></g>';
         }).join('');
-
-        barBox.innerHTML = '<svg viewBox="0 0 322 120" style="width:100%;height:auto;display:block;">' + barsSvg + '</svg>';
+        barBox.innerHTML = '<svg viewBox="0 0 320 118" style="width:100%;height:auto;display:block;">' + barsSvg + '</svg>';
       }
 
-      // ==================== GOOGLE SHEET EXPORT / IMPORT ====================
+      // ==================== EXPORT / IMPORT ====================
       function txToSheetCols(t) {
         return [
           t.recordedAt || formatDateTimeStr(t.createdAt),
-          t.date,
-          getSheetCategoryName(t),
+          t.date, getSheetCategoryName(t),
           t.item || getCategoryById(t.type, t.categoryId).name,
-          t.amount,
-          t.recorder || '爸爸',
-          t.note || '',
-          t.source || '單手離線',
-          t.lineUserId || '',
-          t.messageId || t.id
+          t.amount, t.recorder || '爸爸', t.note || '',
+          t.source || '單手離線', t.lineUserId || '', t.messageId || t.id
         ];
       }
 
       function csvEscape(v) {
         const s = String(v == null ? '' : v);
-        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-        return s;
+        return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
       }
 
       function downloadFile(filename, content, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
 
       function exportCsv(onlyUnsynced) {
-        const target = onlyUnsynced
-          ? transactions.filter(function (t) { return !t.synced; })
-          : transactions;
-
-        if (target.length === 0) {
-          showToast(onlyUnsynced ? '目前沒有待匯出的新記錄' : '目前沒有可匯出的資料');
-          return;
-        }
-
+        const target = onlyUnsynced ? transactions.filter(function (t) { return !t.synced; }) : transactions;
+        if (!target.length) { showToast(onlyUnsynced ? '目前沒有待匯出的新記錄' : '尚無可匯出資料'); return; }
         const header = ['記錄時間', '消費日期', '分類', '品項', '金額', '記錄人', '備註', '來源', 'LINE userId', '訊息ID'];
-        const sorted = target.slice().sort(function (a, b) {
-          return (a.createdAt || 0) - (b.createdAt || 0);
-        });
-        const rows = sorted.map(function (t) {
-          return txToSheetCols(t).map(csvEscape).join(',');
-        });
-        const csv = '\uFEFF' + [header.join(',')].concat(rows).join('\n');
-        const tag = onlyUnsynced ? 'unsynced_' : 'all_';
-        downloadFile('家庭帳本_' + tag + getTodayStr() + '.csv', csv, 'text/csv;charset=utf-8;');
-
+        const rows = target.slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); })
+          .map(function (t) { return txToSheetCols(t).map(csvEscape).join(','); });
+        downloadFile('家庭帳本_' + (onlyUnsynced ? 'unsynced_' : 'all_') + getTodayStr() + '.csv', '\uFEFF' + [header.join(',')].concat(rows).join('\n'), 'text/csv;charset=utf-8;');
         if (onlyUnsynced) {
           for (let i = 0; i < target.length; i++) target[i].synced = true;
-          saveData();
-          renderEntryDisplay();
-          renderHistory();
-          renderStats();
-          showToast('已匯出 ' + target.length + ' 筆待同步 CSV 並標記為已匯出');
-        } else {
-          showToast('已匯出全部 ' + target.length + ' 筆 CSV（相容家庭帳本）');
-        }
+          saveData(); renderEntryDisplay(); renderHistory(); renderStats();
+          showToast('已匯出 ' + target.length + ' 筆待同步 CSV');
+        } else showToast('已匯出全部 ' + target.length + ' 筆 CSV');
       }
 
       function copyForGoogleSheets() {
         const unsynced = transactions.filter(function (t) { return !t.synced; });
         const target = unsynced.length > 0 ? unsynced : transactions;
-        if (target.length === 0) {
-          showToast('目前沒有可複製的記錄');
-          return;
-        }
-        const sorted = target.slice().sort(function (a, b) {
-          return (a.createdAt || 0) - (b.createdAt || 0);
-        });
-        const tsv = sorted.map(function (t) {
-          return txToSheetCols(t).map(function (c) {
-            return String(c == null ? '' : c).replace(/[\t\r\n]+/g, ' ');
-          }).join('\t');
-        }).join('\n');
-
-        function onCopied() {
+        if (!target.length) { showToast('目前沒有可複製的記錄'); return; }
+        const tsv = target.slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); })
+          .map(function (t) { return txToSheetCols(t).map(function (c) { return String(c == null ? '' : c).replace(/[\t\r\n]+/g, ' '); }).join('\t'); }).join('\n');
+        function done() {
           if (unsynced.length > 0) {
             for (let i = 0; i < unsynced.length; i++) unsynced[i].synced = true;
-            saveData();
-            renderEntryDisplay();
-            renderHistory();
-            renderStats();
-            showToast('已複製 ' + unsynced.length + ' 筆待同步列，可直接貼進《家庭帳本》最下方');
-          } else {
-            showToast('已複製全部 ' + target.length + ' 筆，可直接貼進《家庭帳本》');
-          }
+            saveData(); renderEntryDisplay(); renderHistory(); renderStats();
+            showToast('已複製 ' + unsynced.length + ' 筆待同步列，可直接貼進《家庭帳本》');
+          } else showToast('已複製全部 ' + target.length + ' 筆');
         }
-
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(tsv).then(onCopied).catch(function () {
-            fallbackCopy(tsv, onCopied);
-          });
-        } else {
-          fallbackCopy(tsv, onCopied);
-        }
+          navigator.clipboard.writeText(tsv).then(done).catch(function () { fallbackCopy(tsv, done); });
+        } else fallbackCopy(tsv, done);
       }
 
       function fallbackCopy(text, cb) {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try {
-          document.execCommand('copy');
-          cb();
-        } catch (e) {
-          showToast('無法自動複製，請改用「匯出 CSV」');
-        }
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy'); cb(); } catch (e) { showToast('請改用匯出 CSV'); }
         document.body.removeChild(ta);
       }
 
       function exportJson() {
-        const payload = {
-          version: 2,
-          exportedAt: new Date().toISOString(),
-          // 備份檔不帶同步密碼，傳給別人或存雲端都比較安全
-          settings: Object.assign({}, settings, { syncToken: '' }),
-          transactions: transactions
-        };
-        downloadFile('family_ledger_backup_' + getTodayStr() + '.json', JSON.stringify(payload, null, 2), 'application/json');
-        showToast('已匯出 JSON 備份檔');
+        downloadFile('family_ledger_backup_' + getTodayStr() + '.json', JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), settings: Object.assign({}, settings, { syncToken: '' }), transactions: transactions }, null, 2), 'application/json');
+        showToast('已匯出 JSON 備份');
       }
 
       function parseCsvRows(text) {
         const clean = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-        const rows = [];
-        let row = [];
-        let field = '';
-        let inQuotes = false;
+        const rows = []; let row = [], field = '', inQ = false;
         for (let i = 0; i < clean.length; i++) {
           const ch = clean[i];
-          if (inQuotes) {
-            if (ch === '"') {
-              if (clean[i + 1] === '"') {
-                field += '"';
-                i++;
-              } else {
-                inQuotes = false;
-              }
-            } else {
-              field += ch;
-            }
+          if (inQ) {
+            if (ch === '"') { if (clean[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
+            else field += ch;
           } else {
-            if (ch === '"') {
-              inQuotes = true;
-            } else if (ch === ',') {
-              row.push(field.trim());
-              field = '';
-            } else if (ch === '\n') {
-              row.push(field.trim());
-              if (row.some(function (c) { return c !== ''; })) rows.push(row);
-              row = [];
-              field = '';
-            } else {
-              field += ch;
-            }
+            if (ch === '"') inQ = true;
+            else if (ch === ',') { row.push(field.trim()); field = ''; }
+            else if (ch === '\n') { row.push(field.trim()); if (row.some(function (c) { return c !== ''; })) rows.push(row); row = []; field = ''; }
+            else field += ch;
           }
         }
-        if (field.length > 0 || row.length > 0) {
-          row.push(field.trim());
-          if (row.some(function (c) { return c !== ''; })) rows.push(row);
-        }
+        if (field.length > 0 || row.length > 0) { row.push(field.trim()); if (row.some(function (c) { return c !== ''; })) rows.push(row); }
         return rows;
       }
 
       function normalizeCsvDate(raw) {
-        const s = String(raw || '').trim().replace(/\//g, '-');
-        const m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
-        if (!m) return getTodayStr();
-        return m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
+        const m = String(raw || '').trim().replace(/\//g, '-').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+        return m ? (m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0')) : getTodayStr();
       }
 
       function parseCsvTransactions(text) {
         const rows = parseCsvRows(text);
-        if (rows.length === 0) return [];
+        if (!rows.length) return [];
         const first = rows[0].map(function (h) { return h.toLowerCase(); });
-        const hasHeader = first.some(function (h) {
-          return h.indexOf('日期') !== -1 || h.indexOf('金額') !== -1 || h.indexOf('date') !== -1 || h.indexOf('amount') !== -1;
-        });
-
-        let idxRecTime = -1, idxDate = 1, idxType = -1, idxCat = 2, idxItem = 3, idxAmt = 4, idxRec = 5, idxNote = 6, idxSrc = 7, idxUid = 8, idxMsgId = 9;
-        let startRow = 0;
-        if (hasHeader) {
-          startRow = 1;
-          const findIdx = function (keys, fallback) {
-            for (let k = 0; k < keys.length; k++) {
-              for (let i = 0; i < first.length; i++) {
-                if (first[i].indexOf(keys[k]) !== -1) return i;
-              }
-            }
-            return fallback;
+        const hasH = first.some(function (h) { return h.indexOf('日期') !== -1 || h.indexOf('金額') !== -1 || h.indexOf('date') !== -1 || h.indexOf('amount') !== -1; });
+        let idxRT = -1, idxD = 1, idxT = -1, idxC = 2, idxI = 3, idxA = 4, idxR = 5, idxN = 6, idxS = 7, idxU = 8, idxM = 9, start = 0;
+        if (hasH) {
+          start = 1;
+          const fi = function (keys, fb) {
+            for (let k = 0; k < keys.length; k++) for (let i = 0; i < first.length; i++) if (first[i].indexOf(keys[k]) !== -1) return i;
+            return fb;
           };
-          idxRecTime = findIdx(['記錄時間'], -1);
-          idxDate = findIdx(['消費日期', '日期', 'date'], 0);
-          idxType = findIdx(['類型', '收支', 'type'], -1);
-          idxCat = findIdx(['分類', '類別', 'category'], -1);
-          idxItem = findIdx(['品項', '項目', 'item'], -1);
-          idxAmt = findIdx(['金額', 'amount', '費用'], 4);
-          idxRec = findIdx(['記錄人', '成員', '付款', 'recorder'], -1);
-          idxNote = findIdx(['備註', '說明', 'note', 'memo'], -1);
-          idxSrc = findIdx(['來源', 'source'], -1);
-          idxUid = findIdx(['line userid', 'userid'], -1);
-          idxMsgId = findIdx(['訊息id', 'messageid'], -1);
+          idxRT = fi(['記錄時間'], -1); idxD = fi(['消費日期', '日期', 'date'], 0); idxT = fi(['類型', '收支', 'type'], -1);
+          idxC = fi(['分類', '類別', 'category'], -1); idxI = fi(['品項', '項目', 'item'], -1); idxA = fi(['金額', 'amount'], 4);
+          idxR = fi(['記錄人', '成員', 'recorder'], -1); idxN = fi(['備註', '說明', 'note'], -1);
+          idxS = fi(['來源', 'source'], -1); idxU = fi(['line userid', 'userid'], -1); idxM = fi(['訊息id', 'messageid'], -1);
         }
-
-        const parsed = [];
-        for (let r = startRow; r < rows.length; r++) {
-          const cols = rows[r];
-          const amtRaw = String(cols[idxAmt] || '').replace(/[^0-9.\-]/g, '');
-          const amtNum = Math.round(parseFloat(amtRaw));
-          if (!amtNum || isNaN(amtNum) || amtNum === 0) continue;
-
-          const catRaw = idxCat >= 0 ? String(cols[idxCat] || '').trim() : '';
-          const typeRaw = idxType >= 0 ? String(cols[idxType] || '').toLowerCase() : '';
-          let type = 'expense';
-          if (catRaw === '收入' || typeRaw.indexOf('收') !== -1 || typeRaw.indexOf('income') !== -1) {
-            type = 'income';
-          }
-
-          const itemRaw = idxItem >= 0 ? String(cols[idxItem] || '').trim() : '';
-          let categoryId = 'other';
+        const out = [];
+        for (let r = start; r < rows.length; r++) {
+          const c = rows[r];
+          const amt = Math.round(parseFloat(String(c[idxA] || '').replace(/[^0-9.\-]/g, '')));
+          if (!amt || isNaN(amt)) continue;
+          const catRaw = idxC >= 0 ? String(c[idxC] || '').trim() : '';
+          const typeRaw = idxT >= 0 ? String(c[idxT] || '').toLowerCase() : '';
+          const type = (catRaw === '收入' || typeRaw.indexOf('收') !== -1 || typeRaw.indexOf('income') !== -1) ? 'income' : 'expense';
+          const itemRaw = idxI >= 0 ? String(c[idxI] || '').trim() : '';
+          let cid = 'other';
           if (type === 'income') {
-            const matchedIn = INCOME_ITEMS.find(function (c) {
-              return itemRaw.indexOf(c.name) !== -1 || c.name === itemRaw;
-            });
-            categoryId = matchedIn ? matchedIn.id : 'salary';
+            const mi = INCOME_ITEMS.find(function (x) { return itemRaw.indexOf(x.name) !== -1; });
+            cid = mi ? mi.id : 'salary';
           } else {
-            const aliasMap = { '飲食': 'food', '飲料': 'food', '日用': 'daily', '購物': 'other', '帳單': 'other' };
-            const matchedEx = EXPENSE_CATEGORIES.find(function (c) { return c.name === catRaw || c.id === catRaw; });
-            categoryId = matchedEx ? matchedEx.id : (aliasMap[catRaw] || 'other');
+            const alias = { '飲食': 'food', '飲料': 'food', '日用': 'daily', '購物': 'other', '帳單': 'other' };
+            const me = EXPENSE_CATEGORIES.find(function (x) { return x.name === catRaw || x.id === catRaw; });
+            cid = me ? me.id : (alias[catRaw] || 'other');
           }
-
-          const note = idxNote >= 0 ? String(cols[idxNote] || '').trim() : '';
-          const recorder = (idxRec >= 0 && cols[idxRec]) ? String(cols[idxRec]).trim() : '爸爸';
-          const source = (idxSrc >= 0 && cols[idxSrc]) ? String(cols[idxSrc]).trim() : '試算表匯入';
-          const msgId = (idxMsgId >= 0 && cols[idxMsgId]) ? String(cols[idxMsgId]).trim() : ('csv_' + Date.now() + '_' + r);
-          const recTime = (idxRecTime >= 0 && cols[idxRecTime]) ? String(cols[idxRecTime]).trim() : formatDateTimeStr(Date.now() - r * 1000);
-
-          parsed.push({
-            id: msgId,
-            recordedAt: recTime,
-            date: normalizeCsvDate(cols[idxDate]),
-            type: type,
-            categoryId: categoryId,
-            item: itemRaw || catRaw || getCategoryById(type, categoryId).name,
-            amount: Math.abs(amtNum),
-            recorder: recorder,
-            note: note,
-            source: source,
-            lineUserId: (idxUid >= 0 && cols[idxUid]) ? String(cols[idxUid]).trim() : '',
-            messageId: msgId,
-            synced: true, // imported from spreadsheet = already in sheet
-            createdAt: Date.now() - r * 1000
+          const msgId = (idxM >= 0 && c[idxM]) ? String(c[idxM]).trim() : ('csv_' + Date.now() + '_' + r);
+          out.push({
+            id: msgId, recordedAt: (idxRT >= 0 && c[idxRT]) ? String(c[idxRT]).trim() : formatDateTimeStr(Date.now() - r * 1000),
+            date: normalizeCsvDate(c[idxD]), type: type, categoryId: cid,
+            item: itemRaw || catRaw || getCategoryById(type, cid).name, amount: Math.abs(amt),
+            recorder: (idxR >= 0 && c[idxR]) ? String(c[idxR]).trim() : '爸爸',
+            note: idxN >= 0 ? String(c[idxN] || '').trim() : '',
+            source: (idxS >= 0 && c[idxS]) ? String(c[idxS]).trim() : '試算表匯入',
+            lineUserId: (idxU >= 0 && c[idxU]) ? String(c[idxU]).trim() : '',
+            messageId: msgId, synced: true, createdAt: Date.now() - r * 1000
           });
         }
-        return parsed;
+        return out;
       }
 
       function loadSampleData() {
         const today = new Date();
-        function daysAgo(n) {
-          const d = new Date(today);
-          d.setDate(d.getDate() - n);
-          return formatDateStr(d);
-        }
+        function daysAgo(n) { const d = new Date(today); d.setDate(d.getDate() - n); return formatDateStr(d); }
         const samples = [
-          { id: 'sample_1', recordedAt: formatDateTimeStr(Date.now() - 1000), date: daysAgo(0), type: 'expense', categoryId: 'food', item: '午餐便當', amount: 120, recorder: '爸爸', note: '', source: '單手離線', lineUserId: '', messageId: 'sample_1', synced: false, createdAt: Date.now() - 1000 },
-          { id: 'sample_2', recordedAt: formatDateTimeStr(Date.now() - 2000), date: daysAgo(0), type: 'expense', categoryId: 'food', item: '冰美式咖啡', amount: 55, recorder: '爸爸', note: '', source: '單手離線', lineUserId: '', messageId: 'sample_2', synced: false, createdAt: Date.now() - 2000 },
+          { id: 'sample_1', recordedAt: formatDateTimeStr(Date.now() - 1000), date: daysAgo(0), type: 'expense', categoryId: 'food', item: '午餐', amount: 120, recorder: '爸爸', note: '', source: '單手離線', lineUserId: '', messageId: 'sample_1', synced: false, createdAt: Date.now() - 1000 },
+          { id: 'sample_2', recordedAt: formatDateTimeStr(Date.now() - 2000), date: daysAgo(0), type: 'expense', categoryId: 'food', item: '冰咖啡', amount: 55, recorder: '爸爸', note: '', source: '單手離線', lineUserId: '', messageId: 'sample_2', synced: false, createdAt: Date.now() - 2000 },
           { id: 'sample_3', recordedAt: formatDateTimeStr(Date.now() - 3000), date: daysAgo(0), type: 'expense', categoryId: 'transport', item: '捷運', amount: 25, recorder: '媽媽', note: '', source: '單手離線', lineUserId: '', messageId: 'sample_3', synced: false, createdAt: Date.now() - 3000 },
-          { id: 'sample_4', recordedAt: formatDateTimeStr(Date.now() - 4000), date: daysAgo(1), type: 'expense', categoryId: 'daily', item: '全聯日用品', amount: 420, recorder: '🏠 全家', note: '', source: '試算表匯入', lineUserId: '', messageId: 'sample_4', synced: true, createdAt: Date.now() - 4000 },
-          { id: 'sample_5', recordedAt: formatDateTimeStr(Date.now() - 5000), date: daysAgo(2), type: 'expense', categoryId: 'other', item: '健身房', amount: 880, recorder: '🔁 固定支出', note: '固定支出自動記帳', source: '固定支出', lineUserId: '', messageId: 'sample_5', synced: true, createdAt: Date.now() - 5000 },
+          { id: 'sample_4', recordedAt: formatDateTimeStr(Date.now() - 4000), date: daysAgo(1), type: 'expense', categoryId: 'daily', item: '全聯', amount: 420, recorder: '全家', note: '', source: '試算表匯入', lineUserId: '', messageId: 'sample_4', synced: true, createdAt: Date.now() - 4000 },
+          { id: 'sample_5', recordedAt: formatDateTimeStr(Date.now() - 5000), date: daysAgo(2), type: 'expense', categoryId: 'other', item: '健身房', amount: 880, recorder: '固定支出', note: '固定支出自動記帳', source: '固定支出', lineUserId: '', messageId: 'sample_5', synced: true, createdAt: Date.now() - 5000 },
           { id: 'sample_6', recordedAt: formatDateTimeStr(Date.now() - 6000), date: daysAgo(2), type: 'expense', categoryId: 'tuition', item: '學分費', amount: 12000, recorder: '爸爸', note: '另計測試', source: '試算表匯入', lineUserId: '', messageId: 'sample_6', synced: true, createdAt: Date.now() - 6000 },
           { id: 'sample_7', recordedAt: formatDateTimeStr(Date.now() - 7000), date: daysAgo(3), type: 'income', categoryId: 'salary', item: '薪水', amount: 65000, recorder: '爸爸', note: '', source: '試算表匯入', lineUserId: '', messageId: 'sample_7', synced: true, createdAt: Date.now() - 7000 }
         ];
-        const existingIds = new Set(transactions.map(function (t) { return t.messageId || t.id; }));
+        const existing = new Set(transactions.map(function (t) { return t.messageId || t.id; }));
         let added = 0;
-        for (let i = 0; i < samples.length; i++) {
-          if (!existingIds.has(samples[i].id)) {
-            transactions.push(samples[i]);
-            added++;
-          }
-        }
-        saveData();
-        viewYear = today.getFullYear();
-        viewMonth = today.getMonth() + 1;
-        renderEntryDisplay();
-        renderHistory();
-        renderStats();
-        showToast(added > 0 ? '已載入 ' + added + ' 筆範例資料' : '範例資料已存在');
+        for (let i = 0; i < samples.length; i++) if (!existing.has(samples[i].id)) { transactions.push(samples[i]); added++; }
+        saveData(); viewYear = today.getFullYear(); viewMonth = today.getMonth() + 1;
+        renderEntryDisplay(); renderHistory(); renderStats();
+        showToast(added > 0 ? ('已載入 ' + added + ' 筆範例資料') : '範例資料已存在');
       }
 
-      // Switch Tabs
       function switchTab(tab) {
         activeTab = tab;
         const views = ['add', 'history', 'stats'];
-        for (let i = 0; i < views.length; i++) {
-          const v = views[i];
-          document.getElementById('view-' + v).classList.toggle('active', v === tab);
-        }
+        for (let i = 0; i < views.length; i++) document.getElementById('view-' + views[i]).classList.toggle('active', views[i] === tab);
         const navBtns = document.querySelectorAll('.nav-btn');
-        for (let j = 0; j < navBtns.length; j++) {
-          navBtns[j].classList.toggle('active', navBtns[j].getAttribute('data-tab') === tab);
-        }
+        for (let j = 0; j < navBtns.length; j++) navBtns[j].classList.toggle('active', navBtns[j].getAttribute('data-tab') === tab);
         if (tab === 'history') renderHistory();
-        if (tab === 'stats') renderStats();
+        if (tab === 'stats') { renderStats(); loadRecurring(false); }
       }
 
       function shiftMonth(delta) {
         viewMonth += delta;
-        if (viewMonth < 1) {
-          viewMonth = 12;
-          viewYear -= 1;
-        } else if (viewMonth > 12) {
-          viewMonth = 1;
-          viewYear += 1;
-        }
-        renderHistory();
-        renderStats();
+        if (viewMonth < 1) { viewMonth = 12; viewYear -= 1; }
+        else if (viewMonth > 12) { viewMonth = 1; viewYear += 1; }
+        renderHistory(); renderStats();
       }
 
-      // Event Listeners
       function bindEvents() {
+        setupWheelPointerEvents();
+
+        document.getElementById('soundToggleBtn').addEventListener('click', function () {
+          settings.sound = !settings.sound; saveData(); applySettings();
+          if (settings.sound) playMechanicalTick(true);
+        });
         document.getElementById('handToggleBtn').addEventListener('click', function () {
-          settings.hand = settings.hand === 'right' ? 'left' : 'right';
-          saveData();
-          applySettings();
-          showToast(settings.hand === 'left' ? '已切換為左手單手配置' : '已切換為右手單手配置');
+          settings.hand = settings.hand === 'right' ? 'left' : 'right'; saveData(); applySettings();
+          showToast(settings.hand === 'left' ? '已切換左手配置' : '已切換右手配置');
         });
-
         document.getElementById('themeToggleBtn').addEventListener('click', function () {
-          settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
-          saveData();
-          applySettings();
+          settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveData(); applySettings();
         });
+        document.getElementById('unsyncedQuickBtn').addEventListener('click', function () { switchTab('stats'); });
 
-        document.getElementById('unsyncedQuickBtn').addEventListener('click', function () {
-          switchTab('stats');
-        });
-
-        document.getElementById('typeExpenseBtn').addEventListener('click', function () {
-          entryType = 'expense';
-          renderCategories();
-          renderEntryDisplay();
-        });
-
-        document.getElementById('typeIncomeBtn').addEventListener('click', function () {
-          entryType = 'income';
-          renderCategories();
+        document.getElementById('typeToggleBtn').addEventListener('click', function () {
+          entryType = entryType === 'expense' ? 'income' : 'expense';
+          selectedCategoryId = getCatList(entryType)[0].id;
+          selectedSubItem = '';
+          playMechanicalTick(false);
+          setInputStage('wheel', false);
           renderEntryDisplay();
         });
 
         document.getElementById('recorderBtn').addEventListener('click', function () {
           settings.recorderIdx = (settings.recorderIdx + 1) % settings.recorders.length;
-          saveData();
-          renderEntryDisplay();
+          saveData(); playMechanicalTick(false); renderEntryDisplay();
         });
 
         document.getElementById('dateQuickBtn').addEventListener('click', function () {
           const today = getTodayStr();
-          const yest = new Date();
-          yest.setDate(yest.getDate() - 1);
+          const yest = new Date(); yest.setDate(yest.getDate() - 1);
           const yestStr = formatDateStr(yest);
           openSheet(
             '<h3 class="sheet-title"><span>選擇消費日期</span><button type="button" class="link-btn" id="closeDateSheet">關閉</button></h3>' +
-            '<div class="action-grid">' +
-              '<button type="button" class="btn-secondary" id="pickTodayBtn">今天 (' + today.slice(5) + ')</button>' +
-              '<button type="button" class="btn-secondary" id="pickYestBtn">昨天 (' + yestStr.slice(5) + ')</button>' +
-            '</div>' +
+            '<div class="action-grid"><button type="button" class="btn-secondary" id="pickTodayBtn">今天 (' + today.slice(5) + ')</button><button type="button" class="btn-secondary" id="pickYestBtn">昨天 (' + yestStr.slice(5) + ')</button></div>' +
             '<div class="form-field"><label>自訂日期</label><input type="date" id="customDateInput" value="' + entryDate + '" /></div>' +
             '<button type="button" class="btn-primary" id="confirmDateBtn">套用日期</button>'
           );
           document.getElementById('closeDateSheet').addEventListener('click', closeSheet);
-          document.getElementById('pickTodayBtn').addEventListener('click', function () {
-            entryDate = today;
-            closeSheet();
-            renderEntryDisplay();
-          });
-          document.getElementById('pickYestBtn').addEventListener('click', function () {
-            entryDate = yestStr;
-            closeSheet();
-            renderEntryDisplay();
-          });
+          document.getElementById('pickTodayBtn').addEventListener('click', function () { entryDate = today; closeSheet(); renderEntryDisplay(); });
+          document.getElementById('pickYestBtn').addEventListener('click', function () { entryDate = yestStr; closeSheet(); renderEntryDisplay(); });
           document.getElementById('confirmDateBtn').addEventListener('click', function () {
-            const val = document.getElementById('customDateInput').value;
-            if (val) entryDate = val;
-            closeSheet();
-            renderEntryDisplay();
+            const v = document.getElementById('customDateInput').value;
+            if (v) entryDate = v;
+            closeSheet(); renderEntryDisplay();
           });
         });
 
-        document.getElementById('categoryGrid').addEventListener('click', function (e) {
-          const btn = e.target.closest('.cat-btn');
-          if (!btn) return;
-          selectedCategoryId = btn.getAttribute('data-cat');
-          renderCategories();
+        document.getElementById('amountTriggerBtn').addEventListener('click', function () {
+          playMechanicalTick(false); setInputStage('keypad');
+        });
+        document.getElementById('categoryFieldBtn').addEventListener('click', function () {
+          playMechanicalTick(false); setInputStage('wheel', false);
+        });
+        document.getElementById('subitemFieldBtn').addEventListener('click', function () {
+          playMechanicalTick(false); setInputStage('wheel', true);
         });
 
-        document.getElementById('quickNotesRow').addEventListener('click', function (e) {
-          const chip = e.target.closest('.quick-note-chip');
-          if (!chip) return;
-          const itemInput = document.getElementById('itemInput');
-          const txt = chip.getAttribute('data-note');
-          itemInput.value = itemInput.value.trim() === txt ? '' : txt;
-          renderCategories();
+
+
+        document.getElementById('backToSubWheelBtn').addEventListener('click', function () {
+          playMechanicalTick(false); setInputStage('wheel', true);
         });
 
-        document.getElementById('keypadGrid').addEventListener('click', function (e) {
-          const btn = e.target.closest('.key-btn');
+        document.getElementById('inlineKeypadGrid').addEventListener('click', function (e) {
+          const btn = e.target.closest('.kp-btn');
           if (!btn) return;
-          handleKeyInput(btn.getAttribute('data-key'));
+          playMechanicalTick(false);
+          handleKeyInput(btn.getAttribute('data-kp'));
         });
 
         const navBtns = document.querySelectorAll('.nav-btn');
-        for (let i = 0; i < navBtns.length; i++) {
-          navBtns[i].addEventListener('click', function () {
-            switchTab(this.getAttribute('data-tab'));
-          });
-        }
+        for (let i = 0; i < navBtns.length; i++) navBtns[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
 
         document.getElementById('histPrevMonth').addEventListener('click', function () { shiftMonth(-1); });
         document.getElementById('histNextMonth').addEventListener('click', function () { shiftMonth(1); });
         document.getElementById('statsPrevMonth').addEventListener('click', function () { shiftMonth(-1); });
         document.getElementById('statsNextMonth').addEventListener('click', function () { shiftMonth(1); });
 
-        document.getElementById('historySearch').addEventListener('input', function (e) {
-          historyQuery = e.target.value.trim();
-          renderHistory();
-        });
-
+        document.getElementById('historySearch').addEventListener('input', function (e) { historyQuery = e.target.value.trim(); renderHistory(); });
         document.getElementById('historyFilterStrip').addEventListener('click', function (e) {
           const pill = e.target.closest('.filter-pill');
           if (!pill) return;
           historyFilter = pill.getAttribute('data-filter');
-          const all = document.querySelectorAll('#historyFilterStrip .filter-pill');
-          for (let i = 0; i < all.length; i++) all[i].classList.remove('active');
-          pill.classList.add('active');
-          renderHistory();
+          document.querySelectorAll('#historyFilterStrip .filter-pill').forEach(function (x) { x.classList.remove('active'); });
+          pill.classList.add('active'); renderHistory();
         });
-
+        document.getElementById('histModeListBtn').addEventListener('click', function () { historyViewMode = 'list'; selectedCalDate = ''; renderHistory(); });
+        document.getElementById('histModeCalBtn').addEventListener('click', function () { historyViewMode = 'calendar'; renderHistory(); });
+        document.getElementById('historyCalendarContainer').addEventListener('click', function (e) {
+          const cell = e.target.closest('.cal-cell[data-cal-date]');
+          if (!cell) return;
+          const ds = cell.getAttribute('data-cal-date');
+          selectedCalDate = (selectedCalDate === ds) ? '' : ds; renderHistory();
+        });
         document.getElementById('historyListContainer').addEventListener('click', function (e) {
           const item = e.target.closest('.tx-item');
-          if (!item) return;
-          openEditTxSheet(item.getAttribute('data-tx-id'));
+          if (item) openEditTxSheet(item.getAttribute('data-tx-id'));
+        });
+
+        document.getElementById('donutSection').addEventListener('click', function (e) {
+          const target = e.target.closest('[data-drill-cat]');
+          if (!target) return;
+          const cid = target.getAttribute('data-drill-cat');
+          const cat = getCategoryById('expense', cid);
+          const items = getMonthTx(viewYear, viewMonth).filter(function (t) { return t.type === 'expense' && t.categoryId === cid; })
+            .sort(function (a, b) { return b.amount - a.amount; });
+          const sum = items.reduce(function (acc, t) { return acc + t.amount; }, 0);
+          const rowsHtml = items.map(function (tx) {
+            return '<button type="button" class="rank-item" data-drill-tx="' + escapeHtml(tx.id) + '">' +
+              '<div style="min-width:0;flex:1;"><div class="tx-title"><span>' + escapeHtml(tx.item || cat.name) + '</span><span class="tx-tag">' + escapeHtml(tx.recorder || '爸爸') + '</span></div>' +
+              '<div class="rank-meta">' + escapeHtml(tx.date + (tx.note ? (' · ' + tx.note) : '')) + '</div></div>' +
+              '<div class="tx-amount expense">-' + formatMoney(tx.amount) + '</div></button>';
+          }).join('');
+          openSheet(
+            '<h3 class="sheet-title"><span>' + escapeHtml(cat.name) + ' · ' + viewMonth + '月明細（' + items.length + ' 筆）</span><button type="button" class="link-btn" id="closeDrillBtn">關閉</button></h3>' +
+            '<div style="font-size:12.5px;color:var(--text-muted);font-weight:700;">分類合計：<strong style="color:var(--expense);">' + formatMoney(sum) + '</strong></div>' +
+            '<div class="drill-list" id="drillListBox">' + (rowsHtml || '<div style="text-align:center;padding:12px;color:var(--text-muted);">無明細</div>') + '</div>'
+          );
+          document.getElementById('closeDrillBtn').addEventListener('click', closeSheet);
+          document.getElementById('drillListBox').addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-drill-tx]');
+            if (btn) openEditTxSheet(btn.getAttribute('data-drill-tx'));
+          });
+        });
+
+        document.getElementById('top5Section').addEventListener('click', function (e) {
+          const item = e.target.closest('.rank-item[data-tx-id]');
+          if (item) openEditTxSheet(item.getAttribute('data-tx-id'));
         });
 
         document.getElementById('editBudgetBtn').addEventListener('click', function () {
           openSheet(
             '<h3 class="sheet-title"><span>設定每月日常預算</span><button type="button" class="link-btn" id="closeBudgetBtn">關閉</button></h3>' +
-            '<div class="form-field"><label>每月預算金額 (NT$，不含固定支出與學費)</label><input type="number" inputmode="numeric" id="budgetInput" value="' + (settings.monthlyBudget || 20000) + '" min="100" step="500" /></div>' +
+            '<div class="form-field"><label>預算金額（不含固定支出與學費）</label><input type="number" inputmode="numeric" id="budgetInput" value="' + (settings.monthlyBudget || 20000) + '" min="100" step="500" /></div>' +
             '<button type="button" class="btn-primary" id="saveBudgetBtn">儲存預算</button>'
           );
           document.getElementById('closeBudgetBtn').addEventListener('click', closeSheet);
           document.getElementById('saveBudgetBtn').addEventListener('click', function () {
             const val = parseInt(document.getElementById('budgetInput').value, 10);
-            if (!val || val <= 0) {
-              showToast('請輸入有效預算金額');
-              return;
-            }
-            settings.monthlyBudget = val;
-            saveData();
-            closeSheet();
-            renderStats();
-            showToast('已更新每月預算為 ' + formatMoney(val));
+            if (!val || val <= 0) { showToast('請輸入有效預算'); return; }
+            settings.monthlyBudget = val; saveData(); closeSheet(); renderStats();
+            showToast('已更新預算為 ' + formatMoney(val));
           });
         });
 
         document.getElementById('copyTsvBtn').addEventListener('click', copyForGoogleSheets);
         document.getElementById('syncNowBtn').addEventListener('click', function () { syncNow(true); });
         document.getElementById('syncSettingsBtn').addEventListener('click', openSyncSettings);
+        document.getElementById('addRecurringBtn').addEventListener('click', function () { openRecurringSheet(null); });
         window.addEventListener('online', function () { scheduleSync(1000); });
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'visible') scheduleSync(1500);
@@ -2920,14 +3736,8 @@
         document.getElementById('exportCsvBtn').addEventListener('click', function () { exportCsv(false); });
         document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
         document.getElementById('loadSampleBtn').addEventListener('click', loadSampleData);
-
-        document.getElementById('importJsonBtn').addEventListener('click', function () {
-          document.getElementById('importFileInput').click();
-        });
-
-        document.getElementById('importCsvBtn').addEventListener('click', function () {
-          document.getElementById('importCsvInput').click();
-        });
+        document.getElementById('importJsonBtn').addEventListener('click', function () { document.getElementById('importFileInput').click(); });
+        document.getElementById('importCsvBtn').addEventListener('click', function () { document.getElementById('importCsvInput').click(); });
 
         document.getElementById('importCsvInput').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
@@ -2935,48 +3745,26 @@
           const reader = new FileReader();
           reader.onload = function (ev) {
             const imported = parseCsvTransactions(ev.target.result);
-            if (!imported.length) {
-              showToast('未在 CSV 中找到有效的記帳資料');
-              return;
-            }
+            if (!imported.length) { showToast('未在 CSV 中找到有效資料'); return; }
             openSheet(
               '<h3 class="sheet-title"><span>匯入《家庭帳本》CSV</span><button type="button" class="link-btn" id="closeCsvSheet">取消</button></h3>' +
-              '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;">已解析 <strong>' + imported.length + ' 筆</strong>記錄（會自動以訊息 ID 去重）。請選擇匯入方式：</p>' +
-              '<div class="sheet-actions">' +
-                '<button type="button" class="btn-secondary" id="replaceCsvBtn">覆蓋現有資料</button>' +
-                '<button type="button" class="btn-primary" id="mergeCsvBtn">合併新增（去重）</button>' +
-              '</div>'
+              '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;">已解析 <strong>' + imported.length + ' 筆</strong>記錄（依訊息 ID 自動去重）：</p>' +
+              '<div class="sheet-actions"><button type="button" class="btn-secondary" id="replaceCsvBtn">覆蓋現有資料</button><button type="button" class="btn-primary" id="mergeCsvBtn">合併新增</button></div>'
             );
             document.getElementById('closeCsvSheet').addEventListener('click', closeSheet);
             document.getElementById('mergeCsvBtn').addEventListener('click', function () {
-              const existingIds = new Set(transactions.map(function (t) { return t.messageId || t.id; }));
+              const ex = new Set(transactions.map(function (t) { return t.messageId || t.id; }));
               let added = 0;
-              for (let i = 0; i < imported.length; i++) {
-                if (!existingIds.has(imported[i].messageId)) {
-                  transactions.push(imported[i]);
-                  existingIds.add(imported[i].messageId);
-                  added++;
-                }
-              }
-              saveData();
-              closeSheet();
-              renderEntryDisplay();
-              renderHistory();
-              renderStats();
-              showToast('已合併新增 ' + added + ' 筆（略過 ' + (imported.length - added) + ' 筆重複）');
+              for (let i = 0; i < imported.length; i++) if (!ex.has(imported[i].messageId)) { transactions.push(imported[i]); ex.add(imported[i].messageId); added++; }
+              saveData(); closeSheet(); renderEntryDisplay(); renderHistory(); renderStats();
+              showToast('已合併新增 ' + added + ' 筆');
             });
             document.getElementById('replaceCsvBtn').addEventListener('click', function () {
-              transactions = imported;
-              saveData();
-              closeSheet();
-              renderEntryDisplay();
-              renderHistory();
-              renderStats();
-              showToast('已覆蓋並匯入 ' + imported.length + ' 筆 CSV 資料');
+              transactions = imported; saveData(); closeSheet(); renderEntryDisplay(); renderHistory(); renderStats();
+              showToast('已覆蓋匯入 ' + imported.length + ' 筆');
             });
           };
-          reader.readAsText(file, 'utf-8');
-          e.target.value = '';
+          reader.readAsText(file, 'utf-8'); e.target.value = '';
         });
 
         document.getElementById('importFileInput').addEventListener('change', function (e) {
@@ -2985,63 +3773,42 @@
           const reader = new FileReader();
           reader.onload = function (ev) {
             try {
-              const parsed = JSON.parse(ev.target.result);
-              const imported = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.transactions) ? parsed.transactions : null);
-              if (!imported) {
-                showToast('檔案格式不正確');
-                return;
-              }
-              transactions = imported;
-              if (parsed.settings && typeof parsed.settings === 'object') {
+              const p = JSON.parse(ev.target.result);
+              const imp = Array.isArray(p) ? p : (Array.isArray(p.transactions) ? p.transactions : null);
+              if (!imp) { showToast('檔案格式不正確'); return; }
+              transactions = imp;
+              if (p.settings && typeof p.settings === 'object') {
                 const keepToken = settings.syncToken;
-                settings = Object.assign({}, settings, parsed.settings);
+                settings = Object.assign({}, settings, p.settings);
                 if (!settings.syncToken) settings.syncToken = keepToken;
               }
-              saveData();
-              applySettings();
-              renderEntryDisplay();
-              renderHistory();
-              renderStats();
-              showToast('已成功還原 ' + transactions.length + ' 筆資料');
-            } catch (err) {
-              showToast('無法解析 JSON 檔案');
-            }
+              saveData(); applySettings(); renderEntryDisplay(); renderHistory(); renderStats();
+              showToast('已還原 ' + transactions.length + ' 筆資料');
+            } catch (err) { showToast('無法解析 JSON 檔案'); }
           };
-          reader.readAsText(file);
-          e.target.value = '';
+          reader.readAsText(file); e.target.value = '';
         });
 
         document.getElementById('clearAllBtn').addEventListener('click', function () {
           openSheet(
             '<h3 class="sheet-title"><span>清除所有本機資料</span><button type="button" class="link-btn" id="closeClearBtn">取消</button></h3>' +
-            '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;">此動作會刪除所有本機記帳記錄且無法復原。建議先匯出 CSV 或 JSON 備份。</p>' +
-            '<div class="sheet-actions">' +
-              '<button type="button" class="btn-secondary" id="cancelClearBtn">先不要</button>' +
-              '<button type="button" class="btn-danger" id="confirmClearBtn">確認清除</button>' +
-            '</div>'
+            '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;">此動作會刪除所有本機記錄且無法復原，建議先匯出備份。</p>' +
+            '<div class="sheet-actions"><button type="button" class="btn-secondary" id="cancelClearBtn">取消</button><button type="button" class="btn-danger" id="confirmClearBtn">確認清除</button></div>'
           );
           document.getElementById('closeClearBtn').addEventListener('click', closeSheet);
           document.getElementById('cancelClearBtn').addEventListener('click', closeSheet);
           document.getElementById('confirmClearBtn').addEventListener('click', function () {
-            transactions = [];
-            saveData();
-            closeSheet();
-            renderEntryDisplay();
-            renderHistory();
-            renderStats();
+            transactions = []; saveData(); closeSheet(); renderEntryDisplay(); renderHistory(); renderStats();
             showToast('已清除所有資料');
           });
         });
 
-        document.getElementById('sheetBackdrop').addEventListener('click', function (e) {
-          if (e.target === this) closeSheet();
-        });
-
+        document.getElementById('sheetBackdrop').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
         document.addEventListener('keydown', function (e) {
           if (activeTab !== 'add') return;
           if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
           if (document.getElementById('sheetBackdrop').classList.contains('open')) return;
-          if (/^[0-9]$/.test(e.key)) handleKeyInput(e.key);
+          if (/^[0-9]$/.test(e.key)) { if (inputStage !== 'keypad') setInputStage('keypad'); handleKeyInput(e.key); }
           else if (e.key === '+' || e.key === '-') handleKeyInput(e.key);
           else if (e.key === 'Backspace') handleKeyInput('BS');
           else if (e.key === 'Escape') handleKeyInput('C');
@@ -3052,7 +3819,7 @@
       loadData();
       bindEvents();
       applySettings();
-      renderCategories();
+      setInputStage('wheel', false);
       renderEntryDisplay();
       renderSyncStatus();
       scheduleSync(1500);
