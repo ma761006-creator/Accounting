@@ -1654,6 +1654,20 @@ test('網頁記帳同步：密碼、寫入帳本、重送不重複、不影響 L
   const fuel = pulled.entries.filter((x) => x.item === '加油' || x.item === '停車');
   assert.strictEqual(fuel.length, 2);
   assert.notStrictEqual(fuel[0].key, fuel[1].key);
+  // 手機刪除：日期或金額不符不刪；對得上就刪掉那一列；再刪一次（已經不在）也算成功
+  const delKey = fuel.find((x) => x.item === '停車').key;
+  const fuelRow = fuel.find((x) => x.item === '停車');
+  assert.strictEqual(call({ action: 'webDelete', token: 'family-secret', key: delKey, date: fuelRow.date, amount: 999 }).ok, false);
+  assert.strictEqual(call({ action: 'webDelete', token: 'nope', key: delKey, date: fuelRow.date, amount: 60 }).ok, false);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '停車').length, 1);
+  const delRes = call({ action: 'webDelete', token: 'family-secret', key: delKey, date: fuelRow.date, amount: 60 });
+  assert.deepStrictEqual([delRes.ok, delRes.deleted], [true, true]);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '停車').length, 0);
+  assert.strictEqual(env.rows.slice(1).filter((r) => r[3] === '加油').length, 1);
+  assert.deepStrictEqual(call({ action: 'webDelete', token: 'family-secret', key: delKey, date: fuelRow.date, amount: 60 }), { ok: true, deleted: false });
+  const delWeb = call({ action: 'webDelete', token: 'family-secret', key: 'web:offline_1_ab', date: '2026-11-30', amount: 120 });
+  assert.strictEqual(delWeb.deleted, true);
+  assert.strictEqual(webRows().length, 1);
   assert.strictEqual(call({ action: 'webPull', token: 'nope' }).ok, false);
   assert.strictEqual(call({ action: 'webPull', token: 'family-secret', since: '2099-01-01' }).entries.length, 0);
 
