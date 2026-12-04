@@ -2266,18 +2266,7 @@
           if (Math.abs(wheelVelocity) < 0.045) {
             wheelVelocity = 0;
             const target = Math.round(curA / step) * step;
-            animateWheelTo(inertiaRing, target, function () {
-              if (isSub) {
-                startDwell('sub', function () {
-                  const chosen = getCurrentSubItems()[getActiveSubIndex()];
-                  confirmSubItemAndOpenKeypad(chosen);
-                });
-              } else {
-                startDwell('cat', function () {
-                  confirmCategoryAndPopSubRing();
-                });
-              }
-            });
+            animateWheelTo(inertiaRing, target);
             return;
           }
 
@@ -2416,39 +2405,8 @@
           armHoldDwell();
         });
 
-        function armHoldDwell() {
-          if (!dragState) return;
-          const activeRing = dragState.ring;
-          if (activeRing === 'cat') {
-            startDwell('cat', function () {
-              if (!dragState || dragState.ring !== 'cat') return;
-              // Snap category cleanly & pop out outer sub-item wheel WHILE FINGER IS STILL DOWN!
-              const list = getCatList(entryType);
-              const step = 360 / list.length;
-              wheelAngle = Math.round(wheelAngle / step) * step;
-              syncCategoryFromWheel(false);
-              confirmCategoryAndPopSubRing();
-              // Seamlessly hand active drag control over to the outer sub-item wheel (no finger lift!)
-              dragState.ring = 'sub';
-              dragState.moved = true;
-              dragState.slidToOuter = true;
-              dragState.cumDelta = 0;
-              dragState.samples = [{ t: performance.now(), cumDelta: 0 }];
-              armHoldDwell();
-            });
-          } else if (activeRing === 'sub') {
-            startDwell('sub', function () {
-              if (!dragState || dragState.ring !== 'sub') return;
-              const subs = getCurrentSubItems();
-              const step = 360 / subs.length;
-              subWheelAngle = Math.round(subWheelAngle / step) * step;
-              syncSubItemFromWheel(false);
-              const chosen = subs[getActiveSubIndex()];
-              dragState = null;
-              confirmSubItemAndOpenKeypad(chosen);
-            });
-          }
-        }
+        // 不用停頓確認：手指往外滑過種類輪盤就展開細項，往內滑回來就收起細項
+        function armHoldDwell() {}
 
         svg.addEventListener('pointermove', function (e) {
           if (!dragState || e.pointerId !== dragState.pointerId) return;
@@ -2466,7 +2424,7 @@
           if (!dragState.moved) return;
 
           // Seamless continuous gesture: if dragging inner ring and sliding outward past r=136 -> pop out outer ring & switch control to outer ring immediately!
-          if (dragState.ring === 'cat' && pol.r >= WHEEL.rSubIn) {
+          if (dragState.ring === 'cat' && pol.r >= WHEEL.rCatOut) {
             // Snap category cleanly & transition thumb directly onto outer sub-item ring!
             const list = getCatList(entryType);
             const step = 360 / list.length;
@@ -2485,6 +2443,22 @@
             dragState.lastAngle = pol.angle;
             dragState.cumDelta = 0;
             dragState.samples = [{ t: nowT, cumDelta: 0 }];
+            renderTopFields();
+            updateWheelVisuals();
+            return;
+          }
+
+          if (dragState.ring === 'sub' && pol.r < WHEEL.rCatOut - 6) {
+            subRingOpen = false;
+            selectedSubItem = '';
+            document.getElementById('categoryFieldBtn').classList.add('active');
+            document.getElementById('subitemFieldBtn').classList.remove('active');
+            dragState.ring = 'cat';
+            dragState.slidToOuter = false;
+            dragState.lastAngle = pol.angle;
+            dragState.cumDelta = 0;
+            dragState.samples = [{ t: nowT, cumDelta: 0 }];
+            playMechanicalTick(false);
             renderTopFields();
             updateWheelVisuals();
             return;
@@ -2558,6 +2532,15 @@
             return;
           }
 
+          if (st.ring === 'sub') {
+            const subs = getCurrentSubItems();
+            const step = 360 / subs.length;
+            const target = Math.round(subWheelAngle / step) * step;
+            animateWheelTo('sub', target, function () {
+              confirmSubItemAndOpenKeypad(subs[getActiveSubIndex()]);
+            });
+            return;
+          }
           const vel = computeVelocity(st.samples);
           startInertia(st.ring, vel);
         }
